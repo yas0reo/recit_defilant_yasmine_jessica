@@ -25,12 +25,12 @@ Une déesse veillait sur l’ancien royaume, guidant et protégeant son peuple. 
 
 | #   | Titre                    | Ce que le chapitre raconte                  | Animation signature                      | Technique           | Médias                          | Responsable |
 | --- | ------------------------ | ------------------------------------------- | ---------------------------------------- | ------------------- | ------------------------------- | ----------- |
-| 1   | [la légende...] | [Ex. On est ou, le lieu..] | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [jessica]    |
-| 2   |   Le Messager                     |                                             |                                          |                     |                                 |             |
-| 3   |                          |                                             |                                          |                     |                                 |             |
-| 4   |                          |                                             |                                          |                     |                                 |             |
-| 5   |                          |                                             |                                          |                     |                                 |             |
-| 6   |                          |                                             |                                          |                     |                                 |             |
+| 1   |Le royaume sous la Lune | On est ou, le lieu.. | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [jessica]    |
+| 2   |   L'Envoyée divine                     |   se quelle a fait, aider humain,...                                          |                                          |                     |                                 |             |
+| 3   |    Le cataclysme                      |   lunes en éclats,chute brutale et la ruine complète du royaume.                                      |                                          |                     |                                 |             |
+| 4   |    les sauver                      |    abrite les survivants et les guide vers un nouveau foyer.                                          |                                          |                     |                                 |             |
+| 5   |   le prix a payer                       |   Pour avoir défié la volonté divine, est condamnée à la prison céleste                                          |                                          |                     |                                 |             |
+| 6   |      ????                    |                                             |                                          |                     |                                 |             |
 | 7   |                          |                                             |                                          |                     |                                 |             |
 | 8   |                          |                                             |                                          |                     |                                 |             |
 
@@ -40,14 +40,14 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 
 | Élément                                                           | Responsable          | Ce que ça comprend               |
 | ----------------------------------------------------------------- | -------------------- | -------------------------------- |
-| Chapitres [numéros]                                               | [Prénom]             | Contenu, intégration, animations |
-| Chapitres [numéros]                                               | [Prénom]             | Contenu, intégration, animations |
-| Média animable 1 : [format]                                       | [Prénom]             | Préparation et intégration       |
-| Média animable 2 : [format]                                       | [Prénom]             | Préparation et intégration       |
+| Chapitres [numéros]                                               | jessica              | Contenu, intégration, animations |
+| Chapitres [numéros]                                               | yasmine              | Contenu, intégration, animations |
+| Média animable 1 : [format]                                       | jessica              | Préparation et intégration       |
+| Média animable 2 : [format]                                       | yasmine              | Préparation et intégration       |
 | Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom]             |                                  |
 | _Fetch_ externe et dataviz                                        | [Prénom]             |                                  |
 | Chargement des chapitres (JSON)                                   | [Prénom]             |                                  |
-| Structure commune (HTML, CSS de base, mise en page)               | [Ensemble ou Prénom] |                                  |
+| Structure commune (HTML, CSS de base, mise en page)               | Ensemble             |                                  |
 
 ## 5. Le modèle de données
 
