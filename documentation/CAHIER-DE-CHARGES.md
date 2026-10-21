@@ -26,7 +26,7 @@ Une déesse veillait sur l’ancien royaume, guidant et protégeant son peuple. 
 | #   | Titre                    | Ce que le chapitre raconte                  | Animation signature                      | Technique           | Médias                          | Responsable |
 | --- | ------------------------ | ------------------------------------------- | ---------------------------------------- | ------------------- | ------------------------------- | ----------- |
 | 1   | [la légende...] | [Ex. On est ou, le lieu..] | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [jessica]    |
-| 2   |                          |                                             |                                          |                     |                                 |             |
+| 2   |    gvhb                      |                                             |                                          |                     |                                 |             |
 | 3   |                          |                                             |                                          |                     |                                 |             |
 | 4   |                          |                                             |                                          |                     |                                 |             |
 | 5   |                          |                                             |                                          |                     |                                 |             |
