@@ -1,4 +1,4 @@
-# Cahier de charges : la légende de la déesse de la lune 
+# Cahier de charges : la légende de la déesse de la lune
 
 **Équipe** : Yasmine Onekeo et Jessica Theoret
 
@@ -11,7 +11,10 @@
 ## 1. Le concept
 
 Une déesse veillait sur l’ancien royaume, guidant et protégeant son peuple. Cependant, lorsque la corruption plongea le royaume dans la ruine, ses habitants furent condamnés à un terrible destin. Refusant d’obéir aux ordres, la déesse choisit de les sauver, mais fut punie pour sa désobéissance et scellée loin du monde.
-[ quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
+
+**Émotion recherchée** : Faire ressentir l'émerveillement, la mélancolie et l'injustice d'un sacrifice oublié. Montrer que protéger ceux qu'on aime peut parfois signifier tout perdre.
+
+**Public cible** : Adolescents et jeunes adultes qui aiment la fantasy, les mythologies, les univers de Genshin Impact et les histoires émotionnelles.
 
 **En une phrase** : Une déesse protectrice désobéit aux ordres divins pour sauver son peuple de la corruption, mais fut punie et scellée pour sa désobéissance.
 
@@ -19,35 +22,38 @@ Une déesse veillait sur l’ancien royaume, guidant et protégeant son peuple. 
 
 [Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
 
+Le lien Figma : https://www.figma.com/design/GxlVy2m7Tha1nxAwTBqD4L/StoryBoard?node-id=2-280&t=spxyDlLQmh66ddY6-1
+
 ## 3. Les chapitres
 
 6 à 8 chapitres, environ 100 à 250 mots chacun. Au plus 1 animation signature par chapitre, et au plus 2 sections épinglées dans tout le récit.
 
-| #   | Titre                    | Ce que le chapitre raconte                  | Animation signature                      | Technique           | Médias                          | Responsable |
-| --- | ------------------------ | ------------------------------------------- | ---------------------------------------- | ------------------- | ------------------------------- | ----------- |
-| 1   |Le royaume sous la Lune | On est ou, le lieu.. | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [jessica]    |
-| 2   |   L'Envoyée divine                     |   se quelle a fait, aider humain,...                                          |                                          |                     |                                 |             |
-| 3   |    Le cataclysme                      |   lunes en éclats,chute brutale et la ruine complète du royaume.                                      |                                          |                     |                                 |             |
-| 4   |    les sauver                      |    abrite les survivants et les guide vers un nouveau foyer.                                          |                                          |                     |                                 |             |
-| 5   |   le prix a payer                       |   Pour avoir défié la volonté divine, est condamnée à la prison céleste                                          |                                          |                     |                                 |             |
-| 6   |      ????                    |                                             |                                          |                     |                                 |             |
-| 7   |                          |                                             |                                          |                     |                                 |             |
-| 8   |                          |                                             |                                          |                     |                                 |             |
+| #                       | Titre                   | Ce que le chapitre raconte                                                                   | Animation signature                                                                                | Technique            | Médias                          | Responsable |
+| ----------------------- | ----------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------- | ----------- |
+| 1                       | Le royaume sous la Lune | Présentation d'un royaume paisible, entouré de montagnes, de bambous et de temples.          | Parallaxe des montagnes, des nuages et des temples pour découvrir progressivement le royaume.      | CSS au défilement    | [Ex. Image en calques, 3 plans] | [jessica]   |
+| 2                       | L'Envoyée divine        | Une déesse descend du ciel pour guider et protéger les humains.                              | La déesse apparaît dans une lumière dorée et descend doucement du ciel.                            | IntersectionObserver |                                 | [jessica]   |
+| 3                       | Le Cataclysme           | La corruption envahit le royaume. La lune se fissure et les bâtiments s'effondrent.          | La lune se fissure puis éclate en fragments, plongeant le royaume dans l'obscurité.                | GSAP + ScrollTrigger |                                 | [yasmine]   |
+| 4                       | Le Dernier Refuge       | Désobéissant aux dieux, la déesse protège les survivants et les guide vers un nouveau foyer. | Une barrière magique dorée se déploie autour des survivants et repousse la corruption.             | GSAP + ScrollTrigger |                                 | [yasmine]   |
+| 5                       | Le Prix à payer         | Les dieux condamnent la déesse pour avoir défié leur volonté.                                | Des chaînes célestes surgissent et s'enroulent autour de la déesse jusqu'à former un sceau.        | GSAP + ScrollTrigger |                                 | [yasmine]   |
+| 6                       | Le Silence éternel      | Scellée dans un sanctuaire oublié, la déesse disparaît du monde des humains.                 | La silhouette lumineuse de la déesse s'efface progressivement derrière le sceau céleste.           | CSS au défilement    |                                 | [jessica]   |
+| si nous avons le temps: |                         |                                                                                              |                                                                                                    |                      |                                 |             |
+| 7                       | Une légende oubliée     | Des siècles passent. Le royaume renaît, mais les habitants oublient leur protectrice.        | Les saisons défilent rapidement, transformant les ruines en un nouveau village prospère.           | GSAP + ScrollTrigger |                                 | [yasmnine]  |
+| 8                       | La Dernière Prière      | Une petite lumière apparaît près du sanctuaire. Quelqu'un se souvient encore de la déesse.   | Une lanterne s'illumine, sa lumière monte jusqu'au sanctuaire céleste et la déesse ouvre les yeux. | IntersectionObserver |                                 | [jessica]   |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
 ## 4. La matrice de responsabilités
 
-| Élément                                                           | Responsable          | Ce que ça comprend               |
-| ----------------------------------------------------------------- | -------------------- | -------------------------------- |
-| Chapitres [numéros]                                               | jessica              | Contenu, intégration, animations |
-| Chapitres [numéros]                                               | yasmine              | Contenu, intégration, animations |
-| Média animable 1 : [format]                                       | jessica              | Préparation et intégration       |
-| Média animable 2 : [format]                                       | yasmine              | Préparation et intégration       |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom]             |                                  |
-| _Fetch_ externe et dataviz                                        | [Prénom]             |                                  |
-| Chargement des chapitres (JSON)                                   | [Prénom]             |                                  |
-| Structure commune (HTML, CSS de base, mise en page)               | Ensemble             |                                  |
+| Élément                                                           | Responsable | Ce que ça comprend               |
+| ----------------------------------------------------------------- | ----------- | -------------------------------- |
+| Chapitres [1,2,6,8]                                               | jessica     | Contenu, intégration, animations |
+| Chapitres [3,4,5,7]                                               | yasmine     | Contenu, intégration, animations |
+| Média animable 1 : [format]                                       | jessica     | Préparation et intégration       |
+| Média animable 2 : [format]                                       | yasmine     | Préparation et intégration       |
+| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom]    |                                  |
+| _Fetch_ externe et dataviz                                        | [Prénom]    |                                  |
+| Chargement des chapitres (JSON)                                   | [Prénom]    |                                  |
+| Structure commune (HTML, CSS de base, mise en page)               | Ensemble    |                                  |
 
 ## 5. Le modèle de données
 
@@ -99,11 +105,12 @@ Médias animables choisis :
 
 | Semaine | [Prénom] | [Prénom] |
 | ------- | -------- | -------- |
-| 23 oct. |          |          |
+| 23 oct. | yasmine  | jessica  |
 | 28 oct. |          |          |
 | 4 nov.  |          |          |
 | 11 nov. |          |          |
 
 ## 10. Les risques et le plan B
-faire des illustration plus simple. 
+
+faire des illustration plus simple.
 [2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
