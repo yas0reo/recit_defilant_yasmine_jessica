@@ -20,7 +20,10 @@ Une déesse veillait sur l’ancien royaume, guidant et protégeant son peuple. 
 
 ## 2. Le storyboard
 
-[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
+Le récit commence dans un royaume paisible protégé par une déesse, jusqu'à ce qu'une mystérieuse corruption provoque sa destruction. Le point culminant survient lorsque la déesse défie les ordres divins pour sauver son peuple, entraînant son emprisonnement éternel.
+
+(si nous avons le temps...)
+Des siècles plus tard, son sacrifice est oublié, mais une petite fille découvre son sanctuaire et rallume une lumière, laissant une fin remplie d'espoir.
 
 Le lien Figma : https://www.figma.com/design/GxlVy2m7Tha1nxAwTBqD4L/StoryBoard?node-id=2-280&t=spxyDlLQmh66ddY6-1
 
@@ -58,28 +61,59 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 ## 5. Le modèle de données
 
 Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
+Utilisation d'exemple avec le chapitre 3
 
 ```json
 {
-  "id": 1,
-  "titre": "La forêt s'éveille",
-  "texte": "...",
+  "id": "le-cataclysme",
+  "numero": 3,
+  "titre": "Le Cataclysme",
+  "type": "cinematique",
+  "texte": [
+    "Autrefois, le royaume vivait en paix ...",
+    "Mais un jour, une étrange corruption commença à se répandre...",
+    "La lune se fissura, les terres s'assombrirent et le royaume sombra dans le chaos."
+  ],
   "medias": [
-    { "type": "image", "src": "assets/images/foret-fond.webp", "alt": "..." }
-  ]
+    {
+      "type": "calque",
+      "src": "assets/images/royaume.webp",
+      "alt": "Vue du royaume avant sa destruction"
+    },
+    {
+      "type": "calque",
+      "src": "assets/images/lune-fissuree.webp",
+      "alt": "Lune fissurée dans le ciel"
+    },
+    {
+      "type": "svg",
+      "src": "assets/images/corruption.svg",
+      "alt": "Corruption se propageant dans le royaume"
+    },
+    {
+      "type": "image",
+      "src": "assets/images/royaume-ruines.webp",
+      "alt": "Royaume détruit après le cataclysme"
+    }
+  ],
+  "animation": {
+    "technique": "GSAP + ScrollTrigger",
+    "effets": ["parallaxe", "fissure", "assombrissement", "transition"]
+  },
+  "responsable": "Yasmine"
 }
 ```
 
-[Ajoutez ou retirez des propriétés selon vos besoins, et expliquez en 1 ou 2 phrases vos choix.]
+Le JSON est structuré de cette façon pour faciliter l'organisation et la gestion des chapitres du scrollytelling. Le texte est séparé en paragraphes pour apparaître progressivement, les médias sont regroupés pour gérer plusieurs éléments visuels, et les animations sont définies séparément pour faciliter leur modification et leur réutilisation.
 
 ## 6. La dataviz
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : [numéro]
-- **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
-- **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases]
-- **Pistes d'API, si vous en avez trouvé** : [facultatif]
+- **Chapitre** : [3] - Le cataclysme
+- **Genre de données souhaitées** : La polution de l'air au fils des années pour représenter symboliquement la propagation de la corruption dans le royaume.
+- **Ce qu'elles racontent dans le récit** : Plus les données augmentent, plus le royaume s'assombrit et se dégrade. Là ou un environnement peut progressivement devenir inhabitable.
+- **Pistes d'API, si vous en avez trouvé** : Public API - environnement - [AirNow] US EPA air quality data and forecasts
 
 ## 7. L'inventaire des médias
 

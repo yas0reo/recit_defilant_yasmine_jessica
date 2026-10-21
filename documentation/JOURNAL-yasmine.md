@@ -36,3 +36,15 @@ Parcourez les exemples et inspirations. Individuellement, notez dans votre journ
 | https://www.sbs.com.au/theboat/                                                            | https://thebearandhisscarf.com/                                                                                                                                    |
 | plusieurs layers calques des Illustrations avec de differentes animations de calques       | plusieurs layers calques des Illustrations avec de differentes animations sur chaque layers de calques et un layer qui apparet un pardessu l'autre par flou (cute) |
 | le coté "water color" ainsi que des animations sur les calques animations lorsqu'on scroll | les differents "layers" de calques qui viennent en blur..                                                                                                          |
+
+---
+
+Rappel : ce que votre journal personnel doit contenir
+
+Chacun dans son propre journal (documentation/JOURNAL-prenom.md) :
+
+Toute utilisation de l'IA pour créer un média, citée : la date, le prompt, l'outil et le résultat, et ce que vous avez préparé vous-même.
+
+2 ou 3 animations qui vous inspirent, notées personnellement au cours 7.2 : pour chacune, le lien de l'exemple, ce qui bouge, ce qui le déclenche, et ce que vous aimeriez emprunter pour votre récit.
+
+Un lien vers le brainstorm de votre équipe, fait au cours 7.2 : le lien FigJam, ou un lien vers les photos dans documentation/brainstorm/.
