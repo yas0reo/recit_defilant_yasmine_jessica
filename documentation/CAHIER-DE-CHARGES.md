@@ -1,4 +1,4 @@
-# Cahier de charges : [Titre du récit]
+# Cahier de charges : la légende de la déesse de la lune 
 
 **Équipe** : Yasmine Onekeo et Jessica Theoret
 
@@ -10,9 +10,10 @@
 
 ## 1. Le concept
 
-[En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
+Une déesse veillait sur l’ancien royaume, guidant et protégeant son peuple. Cependant, lorsque la corruption plongea le royaume dans la ruine, ses habitants furent condamnés à un terrible destin. Refusant d’obéir aux ordres, la déesse choisit de les sauver, mais fut punie pour sa désobéissance et scellée loin du monde.
+[ quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
 
-**En une phrase** : [votre récit résumé en une seule phrase]
+**En une phrase** : Une déesse protectrice désobéit aux ordres divins pour sauver son peuple de la corruption, mais fut punie et scellée pour sa désobéissance.
 
 ## 2. Le storyboard
 
@@ -104,5 +105,5 @@ Médias animables choisis :
 | 11 nov. |          |          |
 
 ## 10. Les risques et le plan B
-
+faire des illustration plus simple. 
 [2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
