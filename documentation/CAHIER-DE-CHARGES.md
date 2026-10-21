@@ -2,7 +2,7 @@
 
 **Équipe** : Yasmine Onekeo et Jessica Theoret
 
-**Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
+**Thème** : Une fiction
 
 **Brainstorm FigJam** : https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-figjam?node-id=0-1&t=psHx8eD93DalnUjI-1
 
