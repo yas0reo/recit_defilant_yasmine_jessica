@@ -4,30 +4,28 @@ Lien FigJam : (https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-fig
 The boat <br>
 **Lien :** [The Bear and his Scarf | Club Bruges](https://www.sbs.com.au/theboat/) <br>
 **Ce que vous observez / ce qui bouge / est déclenché :** theres alot of paralax and the art is like a watercolor style, its really like a bd series <br>
-Ce que j'aimerais inclure dans le récit / la technique : paralax et taggscroll et le style water color <br>
+Ce que j'aimerais inclure dans le récit / la technique : J'aimerais inclure du paralax et taggscroll pour une expérience plus intéressante et un style water color pour donner l'impression de l'avoir fait de façon traditionelle. <br>
 
-A love story <br>
-**Lien :** https://pudding.cool/2026/06/love-story/ <br>
-https://thebearandhisscarf.com/
-**Ce que vous observez / ce qui bouge / est déclenché :** Les personnages et les éléments bougent en stopmotion. Les scènes change lorsque le lecteur scroll. <br>
-**Ce que j'aimerais inclure dans le récit / la technique :** J'aimerais inclure du stopmotion dans le récit pour le faire plus vivant et intéressant.
+The bear and his scarf <br>
+**Lien :** https://thebearandhisscarf.com/ <br>
+**Ce que vous observez / ce qui bouge / est déclenché :** Dans chaque chapitre, il y a une animation de blur et les animaux/evironnement bouge. <br>
+**Ce que j'aimerais inclure dans le récit / la technique :** J'aimerais inclure du stopmotion dans pour le faire plus vivant et intéressant et rajouter du blur pour mes plusieurs calques.
  
 
 
 **Les 5 questions du premier bloc**
 
 **1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)**
-...
+jai dessiner le storyboard pour notre histoire et fait mes inspirations d'animations.
 
 **2. Quelle a été ma principale difficulté et comment je l'ai surmontée?**
-le responsive pour le mobile,
+trouver des idee comment dessiner certaines scènes, pour le surmonter, je suis aller sur pinterest pour des inspirations du thème qu'on a choisi.
 
 **3. Qu'est-ce que j'ai appris que je ne savais pas avant?**
-...
+que les Api existaient.
 
 **4. Quelle est ma prochaine étape concrète?**
-...
+commencer mes illustrations pour ne pas stresser au manque de temps.
 
 **5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?**
-non je veux dessiner toute nos illustrations pour notre projets
----
+non, je ne veux pas utiliser l'IA, je vais dessiner toute mes illustration et calques par moi même.
