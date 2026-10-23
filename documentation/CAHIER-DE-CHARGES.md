@@ -112,9 +112,20 @@ L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
 ## 7. L'inventaire des médias
 
-| Média | Chapitre | Source (produit, banque, IA) | Format | Responsable |
-| ----- | -------- | ---------------------------- | ------ | ----------- |
-|       |          |                              |        |             |
+| Média            | Chapitre | Source (produit, banque, IA) | Format | Responsable |
+| ---------------- | -------- | ---------------------------- | ------ | ----------- |
+| lune             | 1        | photoshop                    | png    | jessica     |
+| royaume          | 1        | photoshop                    | png    | yasmine     |
+| déesse           | 2        | photoshop                    | png    | jessica     |
+| cadre            | 2        | photoshop                    | png    | yasmine     |
+| lune brisée      | 3        | photoshop                    | png    | jessica     |
+| bombe de feux    | 3        | photoshop                    | png    | jessica     |
+| feux             | 3        | photoshop                    | png    | jessica     |
+| éclaire          | 3        | photoshop                    | png    | yasmine     |
+| royaume détruit  | 3        | photoshop                    | png    | jessica     |
+| oeuil            | 5        | photoshop                    | png    | jessica     |
+| divins supérieur | 5        | photoshop                    | png    | yasmine     |
+| chaines          | 6        | photoshop                    | png    | yasmine     |
 
 Médias animables choisis :
 
