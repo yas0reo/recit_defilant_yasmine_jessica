@@ -29,3 +29,9 @@ commencer mes illustrations pour ne pas stresser au manque de temps.
 
 **5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?**
 non, je ne veux pas utiliser l'IA, je vais dessiner toute mes illustration et calques par moi même.
+
+
+
+### **brainstorm**
+
+https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-figjam?node-id=0-1&t=PfKZ6JoeOyT03eef-1
