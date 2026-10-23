@@ -2,8 +2,8 @@
 Lien FigJam : (https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-figjam?t=5gpp9K3aMgHC1XVg-0) <br>
 
 The boat <br>
-**Lien :** The Bear and his Scarf | Club Bruges <br>
-**Ce que vous observez / ce qui bouge / est déclenché :** .... <br>
+**Lien :** [The Bear and his Scarf | Club Bruges](https://www.sbs.com.au/theboat/) <br>
+**Ce que vous observez / ce qui bouge / est déclenché :** theres alot of paralax and the art is like a watercolor style, its really like a bd series <br>
 Ce que j'aimerais inclure dans le récit / la technique : .... <br>
 
 A love story <br>
