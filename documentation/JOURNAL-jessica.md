@@ -4,10 +4,11 @@ Lien FigJam : (https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-fig
 The boat <br>
 **Lien :** [The Bear and his Scarf | Club Bruges](https://www.sbs.com.au/theboat/) <br>
 **Ce que vous observez / ce qui bouge / est déclenché :** theres alot of paralax and the art is like a watercolor style, its really like a bd series <br>
-Ce que j'aimerais inclure dans le récit / la technique : .... <br>
+Ce que j'aimerais inclure dans le récit / la technique : paralax et taggscroll et le style water color <br>
 
 A love story <br>
 **Lien :** https://pudding.cool/2026/06/love-story/ <br>
+https://thebearandhisscarf.com/
 **Ce que vous observez / ce qui bouge / est déclenché :** Les personnages et les éléments bougent en stopmotion. Les scènes change lorsque le lecteur scroll. <br>
 **Ce que j'aimerais inclure dans le récit / la technique :** J'aimerais inclure du stopmotion dans le récit pour le faire plus vivant et intéressant.
  
