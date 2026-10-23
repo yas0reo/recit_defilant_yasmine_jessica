@@ -29,34 +29,29 @@ Le lien Figma : https://www.figma.com/design/GxlVy2m7Tha1nxAwTBqD4L/StoryBoard?n
 
 ## 3. Les chapitres
 
-6 à 8 chapitres, environ 100 à 250 mots chacun. Au plus 1 animation signature par chapitre, et au plus 2 sections épinglées dans tout le récit.
-
-| #                       | Titre                   | Ce que le chapitre raconte                                                                   | Animation signature                                                                                | Technique            | Médias                          | Responsable |
-| ----------------------- | ----------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------- | ----------- |
-| 1                       | Le royaume sous la Lune | Présentation d'un royaume paisible, entouré de montagnes, de bambous et de temples.          | Parallaxe des montagnes, des nuages et des temples pour découvrir progressivement le royaume.      | CSS au défilement    | [Ex. Image en calques, 3 plans] | [jessica]   |
-| 2                       | L'Envoyée divine        | Une déesse descend du ciel pour guider et protéger les humains.                              | La déesse apparaît dans une lumière dorée et descend doucement du ciel.                            | IntersectionObserver |                                 | [jessica]   |
-| 3                       | Le Cataclysme           | La corruption envahit le royaume. La lune se fissure et les bâtiments s'effondrent.          | La lune se fissure puis éclate en fragments, plongeant le royaume dans l'obscurité.                | GSAP + ScrollTrigger |                                 | [yasmine]   |
-| 4                       | Le Dernier Refuge       | Désobéissant aux dieux, la déesse protège les survivants et les guide vers un nouveau foyer. | Une barrière magique dorée se déploie autour des survivants et repousse la corruption.             | GSAP + ScrollTrigger |                                 | [yasmine]   |
-| 5                       | Le Prix à payer         | Les dieux condamnent la déesse pour avoir défié leur volonté.                                | Des chaînes célestes surgissent et s'enroulent autour de la déesse jusqu'à former un sceau.        | GSAP + ScrollTrigger |                                 | [yasmine]   |
-| 6                       | Le Silence éternel      | Scellée dans un sanctuaire oublié, la déesse disparaît du monde des humains.                 | La silhouette lumineuse de la déesse s'efface progressivement derrière le sceau céleste.           | CSS au défilement    |                                 | [jessica]   |
-| si nous avons le temps: |                         |                                                                                              |                                                                                                    |                      |                                 |             |
-| 7                       | Une légende oubliée     | Des siècles passent. Le royaume renaît, mais les habitants oublient leur protectrice.        | Les saisons défilent rapidement, transformant les ruines en un nouveau village prospère.           | GSAP + ScrollTrigger |                                 | [yasmnine]  |
-| 8                       | La Dernière Prière      | Une petite lumière apparaît près du sanctuaire. Quelqu'un se souvient encore de la déesse.   | Une lanterne s'illumine, sa lumière monte jusqu'au sanctuaire céleste et la déesse ouvre les yeux. | IntersectionObserver |                                 | [jessica]   |
+| #   | Titre                   | Ce que le chapitre raconte                                                                   | Animation signature                                                                           | Technique            | Médias                                                         | Responsable |
+| --- | ----------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------- | ----------- |
+| 1   | Le royaume sous la Lune | Présentation d'un royaume paisible, entouré de montagnes, de bambous et de temples.          | Parallaxe des montagnes, des nuages et des temples pour découvrir progressivement le royaume. | CSS au défilement    | Image en calques : montagnes, nuages, temples, lune            | [jessica]   |
+| 2   | L'Envoyée divine        | Une déesse descend du ciel pour guider et protéger les humains.                              | La déesse apparaît dans une lumière dorée et descend doucement du ciel.                       | IntersectionObserver | Illustration PNG transparente de la déesse, halo lumineux      | [jessica]   |
+| 3   | Le Cataclysme           | La corruption envahit le royaume. La lune se fissure et les bâtiments s'effondrent.          | La lune se fissure puis éclate en fragments, plongeant le royaume dans l'obscurité.           | GSAP + ScrollTrigger | SVG de la lune fissurée, fragments, calques de corruption      | [yasmine]   |
+| 4   | Le Dernier Refuge       | Désobéissant aux dieux, la déesse protège les survivants et les guide vers un nouveau foyer. | Une barrière magique dorée se déploie autour des survivants et repousse la corruption.        | GSAP + ScrollTrigger | Illustration des survivants, barrière magique SVG              | [yasmine]   |
+| 5   | Le Prix à payer         | Les dieux condamnent la déesse pour avoir défié leur volonté.                                | Des chaînes célestes surgissent et s'enroulent autour de la déesse jusqu'à former un sceau.   | GSAP + ScrollTrigger | Illustration de la déesse, chaînes célestes SVG                | [yasmine]   |
+| 6   | Le Silence éternel      | Scellée dans un sanctuaire oublié, la déesse disparaît du monde des humains.                 | La silhouette lumineuse de la déesse s'efface progressivement derrière le sceau céleste.      | CSS au défilement    | Sanctuaire en ruines, silhouette lumineuse transparente, sceau | [jessica]   |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
 ## 4. La matrice de responsabilités
 
-| Élément                                                           | Responsable | Ce que ça comprend               |
-| ----------------------------------------------------------------- | ----------- | -------------------------------- |
-| Chapitres [1,2,6,8]                                               | jessica     | Contenu, intégration, animations |
-| Chapitres [3,4,5,7]                                               | yasmine     | Contenu, intégration, animations |
-| Média animable 1 : [format]                                       | jessica     | Préparation et intégration       |
-| Média animable 2 : [format]                                       | yasmine     | Préparation et intégration       |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom]    |                                  |
-| _Fetch_ externe et dataviz                                        | [Prénom]    |                                  |
-| Chargement des chapitres (JSON)                                   | [Prénom]    |                                  |
-| Structure commune (HTML, CSS de base, mise en page)               | Ensemble    |                                  |
+| Élément                                                                | Responsable | Ce que ça comprend                                                                  |
+| ---------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| Chapitres [1,2,6]                                                      | jessica     | Contenu, intégration, animations                                                    |
+| Chapitres [3,4,5]                                                      | yasmine     | Contenu, intégration, animations                                                    |
+| Média animable 1 : [image en calques pour la parallaxe du chapitre 1.] | jessica     | Préparation et intégration                                                          |
+| Média animable 2 : [SVG de la lune fissurée pour le chapitre 3.]       | yasmine     | Préparation et intégration                                                          |
+| Composant Vue : [navigateur de chapitres ou barre de progression]      | jessica     | Barre de progression des chapitres.                                                 |
+| _Fetch_ externe et dataviz                                             | yasmine     | Récupération des données et graphique de l'évolution de la pollution atmosphérique. |
+| Chargement des chapitres (JSON)                                        | Ensemble    |                                                                                     |
+| Structure commune (HTML, CSS de base, mise en page)                    | Ensemble    |                                                                                     |
 
 ## 5. Le modèle de données
 
@@ -123,8 +118,8 @@ L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
 Médias animables choisis :
 
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
+- [yasmine] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
+- [jessica] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
 
 ## 8. Les choix technologiques
 

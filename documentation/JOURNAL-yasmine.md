@@ -2,23 +2,23 @@
 
 1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
 
-   créer tout ce qui est git, figma
+   Faite la mise en place les bases du projet, la création et la configuration du dépôt Git ainsi que la préparation des fichiers Figma. On a aussi commencé à développer notre concept et à organiser nos idées pour le scrollytelling.
 
 2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
 
-   le syndrome de la page blanche, ne sachant pas quel theme/genre faire
+   Ma principale difficulté a été le syndrome de la page blanche. Au début, on savait pas vraiment quel thème ou quel genre d'histoire quon voulais faire. En faisant du brainstorming et en explorant différentes idées on a développé un concept de fantasy qui nous plaisait quand-même bien.
 
 3. Qu'est-ce que j'ai appris que je ne savais pas avant?
 
-   que le scrolltelling est cool et cute oui mais que cest TELLEMENT long à créer..
+   Le scrollytelling, c'est vraiment cool et ça permet de créer des expériences visuelles super intéressantes, mais aussi que c'est BEAUCOUP plus long et complexe que ce que je pensait... Chaque scène demande TELLEMENT de réflexion et de préparation...
 
 4. Quelle est ma prochaine étape concrète?
 
-   la prochaine jsp trop pour l'instant
+   Préciser notre storyboard, de déterminer les scènes plus importantes et détaillées de chaque chapitre et de commencer à réfléchir encore aux animations. On va pouvoir avoir une meilleure idée de ce qu'on doit produire avant de commencer l'intégration.
 
 5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
 
-   non jess veux faire les dessins à la main.
+   Non moi et jess voulons faire tout à la mitenne, jess veux faire les dessins à la main pour donner une identité visuelle originale et personnelle à notre projet.
 
 ---
 
@@ -39,12 +39,6 @@ Parcourez les exemples et inspirations. Individuellement, notez dans votre journ
 
 ---
 
-Rappel : ce que votre journal personnel doit contenir
+### **brainstorm**
 
-Chacun dans son propre journal (documentation/JOURNAL-prenom.md) :
-
-Toute utilisation de l'IA pour créer un média, citée : la date, le prompt, l'outil et le résultat, et ce que vous avez préparé vous-même.
-
-2 ou 3 animations qui vous inspirent, notées personnellement au cours 7.2 : pour chacune, le lien de l'exemple, ce qui bouge, ce qui le déclenche, et ce que vous aimeriez emprunter pour votre récit.
-
-Un lien vers le brainstorm de votre équipe, fait au cours 7.2 : le lien FigJam, ou un lien vers les photos dans documentation/brainstorm/.
+https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-figjam?node-id=0-1&t=PfKZ6JoeOyT03eef-1
