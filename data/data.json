@@ -1,0 +1,43 @@
+[
+  {
+    "id": "la-foret",
+    "numero": 1,
+    "titre": "Dans la forêt",
+    "responsable": "Zoé",
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+    "contenu": {
+      "calques": [
+        { "src": "assets/images/foret-fond.webp", "vitesse": "lente" },
+        { "src": "assets/images/foret-avant.webp", "vitesse": "rapide" }
+      ]
+    }
+  },
+  {
+    "id": "la-tempete",
+    "numero": 2,
+    "titre": "La tempête",
+    "responsable": "Léo",
+    "texte": ["La mer est calme. Trop calme."],
+    "contenu": {
+      "plans": [
+        {
+          "id": "eclair",
+          "texte": "Un éclair déchire le ciel.",
+          "media": {
+            "src": "assets/images/eclair.svg",
+            "alt": "Un éclair zèbre le ciel"
+          }
+        },
+        {
+          "id": "bateau",
+          "texte": "Le bateau tangue, puis disparaît.",
+          "media": {
+            "src": "assets/images/bateau.webp",
+            "images": 12,
+            "alt": "Un bateau secoué par les vagues"
+          }
+        }
+      ]
+    }
+  }
+]
