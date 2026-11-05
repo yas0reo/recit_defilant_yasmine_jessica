@@ -1,5 +1,5 @@
 // Chapitre 3 — Le cataclysme
-
+// Animation test GSAP réalisée par Yasmine
 export function createMedia(chapter) {
   return "";
 }
