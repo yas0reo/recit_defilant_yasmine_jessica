@@ -25,11 +25,22 @@ import * as ch03 from "./chapitres/ch-03.js";
 gsap.registerPlugin(ScrollTrigger);
 
 const chapterModules = [ch01, ch02, ch03];
+async function loadChapters() {
+  const response = await fetch("./data/data.json");
 
+  if (!response.ok) {
+    throw new Error("Impossible de charger data.json");
+  }
+
+  return await response.json();
+}
 // Une section par chapitre : le texte (commun à tous),
 // puis le média, créé par le module du chapitre
 function createChapter(chapter, chapterModule) {
   // ... les paragraphes (voir « Du JSON aux chapitres », étape 3)
+  const paragraphs = (chapter.texte || [])
+    .map((paragraphe) => `<p>${paragraphe}</p>`)
+    .join("");
   return `
     <section class="chapitre" id="${chapter.id}">
       <h2>${chapter.titre}</h2>

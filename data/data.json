@@ -39,5 +39,18 @@
         }
       ]
     }
+  },
+  {
+    "id": "le-cataclysme",
+    "numero": 3,
+    "titre": "Le cataclysme",
+    "responsable": "À compléter",
+    "texte": [
+      "La lune commence à se fissurer.",
+      "Des météores traversent le ciel.",
+      "Des éclairs frappent le royaume.",
+      "Les flammes se propagent dans le royaume."
+    ],
+    "contenu": {}
   }
 ]
