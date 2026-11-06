@@ -1,0 +1,102 @@
+/* ====================================
+   CHAPITRE 3 — LE CATACLYSME
+   Scène 1 : La lune brisée
+   ==================================== */
+
+#le-cataclysme {
+  position: relative;
+  background: #211b3b;
+  color: #f5edff;
+}
+
+/* Conteneur de la scène */
+#le-cataclysme .moon-scene {
+  position: relative;
+  width: 100%;
+  min-height: 200vh;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(180deg, #18132c 0%, #42345f 55%, #8973a3 100%);
+}
+
+/* Lune temporaire */
+#le-cataclysme .moon {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle at 35% 30%, #fff9ed, #e4d5f4 65%, #aa94c9);
+
+  box-shadow:
+    0 0 35px rgba(235, 210, 255, 0.7),
+    0 0 100px rgba(191, 153, 255, 0.3);
+}
+
+/* Fissure */
+#le-cataclysme .moon-crack {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 7px;
+  height: 85%;
+
+  background: #514077;
+  clip-path: polygon(
+    35% 0%,
+    100% 20%,
+    45% 42%,
+    90% 65%,
+    20% 100%,
+    0% 60%,
+    30% 35%,
+    0% 15%
+  );
+
+  transform-origin: top center;
+  opacity: 0;
+}
+
+/* Fragments de lune */
+#le-cataclysme .moon-fragment {
+  position: absolute;
+  width: 45px;
+  height: 50px;
+
+  background: #e9ddff;
+  clip-path: polygon(50% 0%, 100% 35%, 75% 100%, 10% 80%, 0% 25%);
+
+  opacity: 0;
+}
+
+#le-cataclysme .fragment-1 {
+  top: 15%;
+  left: 12%;
+}
+
+#le-cataclysme .fragment-2 {
+  top: 40%;
+  left: 70%;
+}
+
+#le-cataclysme .fragment-3 {
+  top: 70%;
+  left: 30%;
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+  #le-cataclysme .moon {
+    width: 170px;
+    height: 170px;
+  }
+
+  #le-cataclysme .moon-fragment {
+    width: 30px;
+    height: 35px;
+  }
+}
