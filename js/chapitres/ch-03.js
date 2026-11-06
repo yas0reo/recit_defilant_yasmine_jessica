@@ -1,24 +1,55 @@
 // Chapitre 3 — Le cataclysme
+// Animation GSAP — La lune brisée
 
-import * as ch01 from "./chapitres/ch-01.js";
-import * as ch02 from "./chapitres/ch-02.js";
-import * as ch03 from "./chapitres/ch-03.js";
+export function createMedia(chapter) {
+  return "";
+}
 
-gsap.registerPlugin(ScrollTrigger);
+export function animate(section, chapter) {
+  const moon = section.querySelector(".moon");
+  const crack = section.querySelector(".moon-crack");
+  const fragments = section.querySelectorAll(".moon-fragment");
 
-// Phase 1 : les chapitres sont directement dans index.html.
-// Chaque module anime sa propre section.
+  if (!moon || !crack || fragments.length === 0) return;
 
-const chapitres = [
-  { id: "la-foret", module: ch01 },
-  { id: "la-tempete", module: ch02 },
-  { id: "le-cataclysme", module: ch03 },
-];
+  // Animation au chargement
+  gsap.from(moon, {
+    opacity: 0,
+    scale: 0.7,
+    duration: 1.5,
+    ease: "power2.out",
+  });
 
-chapitres.forEach(({ id, module }) => {
-  const section = document.getElementById(id);
+  // Animation liée au défilement
+  const timeline = gsap.timeline({
+    scrollTrigger: {
+      trigger: section.querySelector(".moon-scene"),
+      start: "top top",
+      end: "bottom bottom",
+      scrub: true,
+      markers: true,
+    },
+  });
 
-  if (section) {
-    module.animate(section);
-  }
-});
+  timeline
+    // Apparition de la fissure
+    .fromTo(
+      crack,
+      { scaleY: 0, opacity: 0 },
+      { scaleY: 1, opacity: 1, duration: 1 },
+    )
+
+    // Chute des fragments
+    .fromTo(
+      fragments,
+      { opacity: 0, y: 0, x: 0, rotation: 0 },
+      {
+        opacity: 1,
+        y: 180,
+        x: (index) => (index - 1) * 90,
+        rotation: (index) => (index - 1) * 35,
+        duration: 1.5,
+        stagger: 0.2,
+      },
+    );
+}
