@@ -42,3 +42,24 @@ Parcourez les exemples et inspirations. Individuellement, notez dans votre journ
 ### **brainstorm**
 
 https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-figjam?node-id=0-1&t=PfKZ6JoeOyT03eef-1
+
+### Les 5 questions du deuxieme bloc
+
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+
+   J'ai organisé les fichiers et fait des commits sur GitHub. J'ai aussi créé les animations du chapitre 3 avec GSAP et ScrollTrigger
+
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+
+   Le manque de disponibilité pour travailler sur le projet. Dès que je peux, j'essaie de travailler sur !
+
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+   GSAP et ScrollTrigger pour animer des éléments au défilement.
+
+4. Quelle est ma prochaine étape concrète?
+
+   Commencer les animations des chapitres 4 et 5 et améliorer celles du chapitre 3 en plus de faire les illustrations
+
+5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
+   nope aucune chance, on fait tout a la main...
