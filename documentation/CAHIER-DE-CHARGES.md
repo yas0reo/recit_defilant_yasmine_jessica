@@ -51,7 +51,8 @@ Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, Inte
 | Composant Vue : [navigateur de chapitres ou barre de progression]      | jessica     | Barre de progression des chapitres.                                                 |
 | _Fetch_ externe et dataviz                                             | yasmine     | Récupération des données et graphique de l'évolution de la pollution atmosphérique. |
 | Chargement des chapitres (JSON)                                        | Ensemble    |                                                                                     |
-| Structure commune (HTML, CSS de base, mise en page)                    | Ensemble    |                                                                                     |
+| Structure commune (HTML, CSS de base, mise en page)                    | yasmine     |                                                                                     |
+| Extension GSAP : splitText, chapitre [1,2,3,4,5,6]                     | yas & jess  | L'effet et son intégration                                                          |
 
 ## 5. Le modèle de données
 
