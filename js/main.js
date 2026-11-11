@@ -16,7 +16,7 @@ const chapitres = [
   { id: "la-tempete", module: ch02 },
   { id: "le-cataclysme", module: ch03 },
   { id: "le-dernier-refuge", module: ch04 },
-  // Ajouter les identifiants des chapitres 4, 5 et 6
+  { id: "le-prix-a-payer", module: ch05 },
   // lorsque leurs sections HTML seront créées.
 ];
 
