@@ -5,4 +5,4 @@
 @import url("chapitres/ch-1.css");
 @import url("chapitres/ch-2.css");
 @import url("chapitres/ch-3.css");
-/* ... un @import par chapitre */
+@import url("chapitres/ch-4.css");
