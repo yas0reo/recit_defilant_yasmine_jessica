@@ -1,9 +1,4 @@
-/* style.css ne contient que des @import, dans l'ordre : le commun, puis chaque chapitre. */
-
-/* Le CSS commun, puis un fichier par chapitre */
-@import url("commun.css");
 @import url("chapitres/ch-1.css");
-@import url("chapitres/ch-2.css");
 @import url("chapitres/ch-3.css");
 @import url("chapitres/ch-4.css");
 @import url("chapitres/ch-5.css");

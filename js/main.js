@@ -1,30 +1,16 @@
-// PHASE 1 — Intégration statique
+import { animate as animateCataclysme } from "./chapitres/ch-03.js";
+import { animate as animateRefuge } from "./chapitres/ch-04.js";
+import { animate as animatePunition } from "./chapitres/ch-05.js";
 
-import * as ch01 from "./chapitres/ch-01.js";
-import * as ch02 from "./chapitres/ch-02.js";
-import * as ch03 from "./chapitres/ch-03.js";
-import * as ch04 from "./chapitres/ch-04.js";
-import * as ch05 from "./chapitres/ch-05.js";
-import * as ch06 from "./chapitres/ch-06.js";
-
-// Enregistrer ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
-// Chapitres et leurs modules d'animation
 const chapitres = [
-  { id: "la-foret", module: ch01 },
-  { id: "la-tempete", module: ch02 },
-  { id: "le-cataclysme", module: ch03 },
-  { id: "le-dernier-refuge", module: ch04 },
-  { id: "le-prix-a-payer", module: ch05 },
-  // lorsque leurs sections HTML seront créées.
+  ["le-cataclysme", animateCataclysme],
+  ["le-dernier-refuge", animateRefuge],
+  ["le-prix-a-payer", animatePunition],
 ];
 
-// Lancer les animations des sections existantes
-chapitres.forEach(({ id, module }) => {
+for (const [id, animate] of chapitres) {
   const section = document.getElementById(id);
-
-  if (section) {
-    module.animate(section);
-  }
-});
+  if (section) animate(section);
+}

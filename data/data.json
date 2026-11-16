@@ -22,11 +22,7 @@
       "plans": [
         {
           "id": "eclair",
-          "texte": "Un éclair déchire le ciel.",
-          "media": {
-            "src": "assets/images/eclair.svg",
-            "alt": "Un éclair zèbre le ciel"
-          }
+          "texte": "Un éclair déchire le ciel."
         },
         {
           "id": "bateau",
