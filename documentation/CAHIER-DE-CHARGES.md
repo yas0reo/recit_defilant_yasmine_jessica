@@ -130,8 +130,8 @@ L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
 Médias animables choisis :
 
-- [yasmine] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
-- [jessica] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
+- yasmine : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [3]
+- jessica : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [2]
 
 ## 8. Les choix technologiques
 

@@ -1,6 +1,3 @@
-/* Dans le fichier d'un chapitre, ciblez toujours sa section, avec l'id du chapitre dans data.json. Ainsi, vos règles ne touchent jamais les chapitres des autres : */
-
-/* Chapitre 3 : responsable, Prénom */
 #la-foret h2 {
   color: #2e5e3a;
 }

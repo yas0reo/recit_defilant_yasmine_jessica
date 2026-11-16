@@ -1,0 +1,98 @@
+/* Chapitre 4 — Le dernier refuge */
+
+#le-dernier-refuge {
+  overflow: hidden;
+  background: #211b3b;
+  color: #f5edff;
+}
+
+#le-dernier-refuge .horizontal-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(90deg, #211932 0%, #563c65 45%, #8c6b91 75%, #c5a5b4 100%);
+}
+
+#le-dernier-refuge .horizontal-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+#le-dernier-refuge .refuge-scene-1,
+#le-dernier-refuge .refuge-scene-2 {
+  position: relative;
+  flex: 0 0 100vw;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Décor commun, déplacé par ScrollTrigger. */
+#le-dernier-refuge .clouds-loop,
+#le-dernier-refuge .ground-loop {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#le-dernier-refuge .clouds-loop {
+  top: 5%;
+  height: 35%;
+}
+
+#le-dernier-refuge .clouds-track,
+#le-dernier-refuge .ground-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+#le-dernier-refuge .clouds-track img,
+#le-dernier-refuge .ground-track img {
+  display: block;
+  flex: 0 0 100vw;
+  width: 100vw;
+  max-width: none;
+  height: 100%;
+}
+
+#le-dernier-refuge .clouds-track img {
+  object-fit: contain;
+  object-position: center top;
+}
+
+#le-dernier-refuge .ground-loop {
+  bottom: 0;
+  height: 45%;
+}
+
+#le-dernier-refuge .ground-track img {
+  object-fit: fill;
+}
+
+/* Illustration de la déesse. */
+#le-dernier-refuge .goddess-guide-image {
+  position: absolute;
+  height: auto;
+}
+
+#le-dernier-refuge .goddess-guide-image {
+  bottom: 10%;
+  left: 10%;
+  z-index: 5;
+  width: clamp(280px, 42vw, 550px);
+  max-width: none;
+}
+
+@media (max-width: 768px) {
+  #le-dernier-refuge .goddess-guide-image {
+    bottom: 12%;
+    left: 5%;
+    width: 75vw;
+  }
+}

@@ -1,16 +1,13 @@
-/* CHAPITRE 3 — LE CATACLYSME - Scène 1 : La lune brisée */
-
 #le-cataclysme {
   position: relative;
   background: #211b3b;
   color: #f5edff;
 }
 
-/* Conteneur de la scène */
 #le-cataclysme .moon-scene {
   position: relative;
   width: 100%;
-  min-height: 200vh;
+  min-height: 100vh;
   overflow: hidden;
 
   display: flex;
@@ -20,7 +17,6 @@
   background: linear-gradient(180deg, #18132c 0%, #42345f 55%, #8973a3 100%);
 }
 
-/* Lune temporaire */
 #le-cataclysme .moon {
   position: relative;
   width: 230px;
@@ -34,7 +30,6 @@
     0 0 100px rgba(191, 153, 255, 0.3);
 }
 
-/* Fissure */
 #le-cataclysme .moon-crack {
   position: absolute;
   top: 8%;
@@ -58,7 +53,6 @@
   opacity: 0;
 }
 
-/* Fragments de lune */
 #le-cataclysme .moon-fragment {
   position: absolute;
   width: 45px;
@@ -85,7 +79,6 @@
   left: 30%;
 }
 
-/* Adaptation mobile */
 @media (max-width: 768px) {
   #le-cataclysme .moon {
     width: 170px;
@@ -98,8 +91,6 @@
   }
 }
 
-/* CHAPITRE 3 - SCÈNE 2 - La pluie de météores */
-
 #le-cataclysme .meteor-scene {
   position: relative;
   width: 100%;
@@ -108,7 +99,6 @@
   background: linear-gradient(180deg, #18132c 0%, #45305d 65%, #865774 100%);
 }
 
-/* Météores temporaires */
 #le-cataclysme .meteor {
   position: absolute;
   width: 90px;
@@ -123,7 +113,6 @@
   transform: rotate(-35deg);
 }
 
-/* Positions initiales */
 #le-cataclysme .meteor-1 {
   top: 10%;
   left: 10%;
@@ -149,7 +138,6 @@
   left: 65%;
 }
 
-/* Flash d'impact */
 #le-cataclysme .meteor-flash {
   position: absolute;
   inset: 0;
@@ -158,7 +146,6 @@
   pointer-events: none;
 }
 
-/* Adaptation mobile */
 @media (max-width: 768px) {
   #le-cataclysme .meteor {
     width: 55px;
@@ -166,70 +153,31 @@
   }
 }
 
-/* CHAPITRE 3 — SCÈNE 3 Les éclairs */
-
-#le-cataclysme .lightning-scene {
-  position: relative;
-  width: 100%;
-  height: 150vh;
-  overflow: hidden;
-
-  background: linear-gradient(180deg, #18132c 0%, #34284e 55%, #66527f 100%);
-}
-
-/* Éclairs en zigzag */
 #le-cataclysme .lightning {
   position: absolute;
-  width: 65px;
-  height: 300px;
-
-  background: #f5eaff;
-
-  clip-path: polygon(
-    55% 0%,
-    15% 45%,
-    48% 45%,
-    20% 100%,
-    90% 35%,
-    55% 35%,
-    85% 0%
-  );
-
-  filter: drop-shadow(0 0 15px #d9baff);
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
   opacity: 0;
 }
 
-/* Positions des éclairs */
-#le-cataclysme .lightning-1 {
-  top: 10%;
-  left: 20%;
-  transform: rotate(-12deg);
+#le-cataclysme .lightning-left,
+#le-cataclysme .lightning-right {
+  width: 55%;
 }
 
-#le-cataclysme .lightning-2 {
-  top: 20%;
-  left: 55%;
-  transform: rotate(15deg);
+#le-cataclysme .lightning-left {
+  left: 0;
 }
 
-#le-cataclysme .lightning-3 {
-  top: 5%;
-  left: 80%;
-  transform: rotate(-8deg);
-}
-#le-cataclysme .lightning-4 {
-  top: 35%;
-  left: 35%;
-  transform: rotate(8deg);
+#le-cataclysme .lightning-right {
+  right: 0;
 }
 
-#le-cataclysme .lightning-5 {
-  top: 45%;
-  left: 70%;
-  transform: rotate(-18deg);
-}
-
-/* Flash lumineux */
 #le-cataclysme .lightning-flash {
   position: absolute;
   inset: 0;
@@ -239,16 +187,6 @@
   pointer-events: none;
 }
 
-/* Adaptation mobile */
-@media (max-width: 768px) {
-  #le-cataclysme .lightning {
-    width: 40px;
-    height: 180px;
-  }
-}
-
-/* CHAPITRE 3 — SCÈNE 4 Les flammes envahissent le royaume */
-
 #le-cataclysme .fire-scene {
   position: relative;
   width: 100%;
@@ -257,7 +195,6 @@
   background: linear-gradient(180deg, #211932 0%, #54344e 65%, #a46262 100%);
 }
 
-/* Village temporaire */
 #le-cataclysme .village {
   position: absolute;
   bottom: 35%;
@@ -269,7 +206,6 @@
   align-items: flex-end;
 }
 
-/* Maisons */
 #le-cataclysme .house {
   position: relative;
   width: 100px;
@@ -279,7 +215,6 @@
   border-radius: 5px;
 }
 
-/* Toits */
 #le-cataclysme .house::before {
   content: "";
   position: absolute;
@@ -291,7 +226,6 @@
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-/* Hauteurs différentes */
 #le-cataclysme .house-2,
 #le-cataclysme .house-4 {
   height: 170px;
@@ -301,7 +235,6 @@
   height: 110px;
 }
 
-/* Lueur orangée */
 #le-cataclysme .fire-glow {
   position: absolute;
   inset: 0;
@@ -314,7 +247,6 @@
   pointer-events: none;
 }
 
-/* Adaptation mobile */
 @media (max-width: 768px) {
   #le-cataclysme .house {
     width: 45px;
@@ -343,14 +275,10 @@
   }
 }
 
-/* SCÈNE 4 — IMMENSE MUR DE FLAMMES */
-
-/* Les maisons restent derrière les flammes */
 #le-cataclysme .village {
   z-index: 1;
 }
 
-/* Mur de feu au premier plan */
 #le-cataclysme .fire-wall {
   position: absolute;
   bottom: 0;
@@ -370,7 +298,6 @@
     #d64d72 100%
   );
 
-  /* Pointes irrégulières des flammes */
   clip-path: polygon(
     0% 18%,
     5% 8%,
@@ -393,12 +320,63 @@
     0% 100%
   );
 
-  /* Invisible au départ : GSAP le fera monter */
   transform: scaleY(0);
   transform-origin: bottom center;
 }
 
-/* Lueur derrière le mur de feu */
 #le-cataclysme .fire-glow {
   z-index: 2;
+}
+
+#le-cataclysme .cataclysm-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  background: linear-gradient(180deg, #18132c 0%, #42345f 55%, #8973a3 100%);
+}
+
+#le-cataclysme .moon-scene,
+#le-cataclysme .meteor-scene,
+#le-cataclysme .lightning-scene,
+#le-cataclysme .fire-scene {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: transparent;
+  overflow: hidden;
+}
+
+#le-cataclysme .moon-scene {
+  z-index: 1;
+}
+
+#le-cataclysme .meteor-scene {
+  z-index: 2;
+}
+
+#le-cataclysme .lightning-scene {
+  z-index: 3;
+  background: #18132c url("../../assets/img/chapitres/desktop/3/background.png")
+    center / cover no-repeat;
+}
+
+#le-cataclysme .fire-scene {
+  z-index: 4;
+}
+
+#le-cataclysme .meteor-scene,
+#le-cataclysme .lightning-scene,
+#le-cataclysme .fire-scene {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#le-cataclysme .moon-scene {
+  opacity: 1;
+  visibility: visible;
 }
