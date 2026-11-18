@@ -1,0 +1,245 @@
+#le-cataclysme {
+  position: relative;
+  background: #211b3b;
+  color: #f5edff;
+}
+
+#le-cataclysme .moon-red-background {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+#le-cataclysme .moon-light {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+#le-cataclysme .moon {
+  position: relative;
+  width: min(72vw, 48vh, 460px);
+}
+
+#le-cataclysme .moon-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#le-cataclysme .moon-shadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+#le-cataclysme .meteor {
+  position: absolute;
+  width: clamp(190px, 36vw, 520px);
+  height: clamp(180px, 42vh, 440px);
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#le-cataclysme .meteor-1 {
+  top: 10%;
+  left: 10%;
+}
+
+#le-cataclysme .meteor-2 {
+  top: 20%;
+  left: 45%;
+}
+
+#le-cataclysme .meteor-3 {
+  top: 5%;
+  left: 75%;
+}
+
+#le-cataclysme .meteor-4 {
+  top: 35%;
+  left: 25%;
+}
+
+#le-cataclysme .meteor-5 {
+  top: 40%;
+  left: 65%;
+}
+
+#le-cataclysme .meteor-6 {
+  top: 12%;
+  left: 32%;
+}
+
+#le-cataclysme .meteor-observer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: min(58vw, clamp(190px, 36vw, 560px));
+  max-height: 55%;
+  object-fit: contain;
+  object-position: left bottom;
+  pointer-events: none;
+}
+
+#le-cataclysme .meteor-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 230, 255, 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#le-cataclysme .lightning {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#le-cataclysme .lightning-left,
+#le-cataclysme .lightning-right {
+  width: 55%;
+}
+
+#le-cataclysme .lightning-left {
+  left: 0;
+}
+
+#le-cataclysme .lightning-right {
+  right: 0;
+}
+
+#le-cataclysme .lightning-flash {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(240, 220, 255, 0.75);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#le-cataclysme .village {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#le-cataclysme .fire-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at bottom,
+    rgba(255, 137, 95, 0.5),
+    transparent 75%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  #le-cataclysme .flame {
+    width: 40px;
+    height: 100px;
+  }
+}
+
+#le-cataclysme .fire-wall {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+}
+
+#le-cataclysme .fire-glow {
+  z-index: 2;
+}
+
+#le-cataclysme .cataclysm-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  background: linear-gradient(180deg, #18132c 0%, #42345f 55%, #8973a3 100%);
+}
+
+#le-cataclysme .moon-scene,
+#le-cataclysme .meteor-scene,
+#le-cataclysme .lightning-scene,
+#le-cataclysme .fire-scene {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: transparent;
+  overflow: hidden;
+}
+
+#le-cataclysme .moon-scene {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #34284e url("../../assets/img/chapitres/desktop/3/backgroundMoon.png")
+    center / cover no-repeat;
+}
+
+#le-cataclysme .meteor-scene {
+  z-index: 2;
+}
+
+#le-cataclysme .moon-red-background,
+#le-cataclysme .meteor-scene {
+  background: #561b2e url("../../assets/img/chapitres/desktop/3/backhgroundMoonRouge.png")
+    center / cover no-repeat;
+}
+
+#le-cataclysme .lightning-scene {
+  z-index: 3;
+  background: #18132c url("../../assets/img/chapitres/desktop/3/background.png")
+    center / cover no-repeat;
+}
+
+#le-cataclysme .fire-scene {
+  z-index: 4;
+  background: #211932 url("../../assets/img/chapitres/desktop/3/backgroundHouses.PNG")
+    center / cover no-repeat;
+}
+
+#le-cataclysme .meteor-scene,
+#le-cataclysme .lightning-scene,
+#le-cataclysme .fire-scene {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#le-cataclysme .moon-scene {
+  opacity: 1;
+  visibility: visible;
+}
