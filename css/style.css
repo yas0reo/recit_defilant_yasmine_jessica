@@ -3,3 +3,44 @@
 @import url("chapitres/ch-3.css");
 @import url("chapitres/ch-4.css");
 @import url("chapitres/ch-5.css");
+@import url("chapitres/ch-6.css");
+
+
+@font-face {
+  font-family: "Spell of Asia";
+  src: url("../assets/font/Spell of Asia.ttf") format("truetype");
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Gyosho";
+  src: url("../assets/font/Gyosho.ttf") format("truetype");
+  font-display: swap;
+}
+ 
+body {
+  margin: 0;
+  font-family: "Gyosho", serif;
+}
+ 
+.chapitre > h2 {
+  margin: 0;
+  padding-block: 0.75rem;
+}
+ 
+.chapter-title {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+ 
+.chapter-title h2 {
+  font-family: "Spell of Asia", serif;
+  position: relative;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+}
