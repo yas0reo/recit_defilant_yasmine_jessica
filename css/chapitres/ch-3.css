@@ -252,7 +252,6 @@
   margin: 0 auto;
   padding: 0.5em 0.9em;
   border-radius: 0.5rem;
-  background: rgba(24, 19, 44, 0.78);
   font-size: clamp(1rem, 2.4vw, 1.5rem);
   text-align: center;
   pointer-events: none;
@@ -260,4 +259,23 @@
 
 #le-cataclysme .moon-break-caption {
   visibility: hidden;
+}
+
+#le-cataclysme .moon-break-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280%;
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#le-cataclysme .moon-break-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: 0;
 }

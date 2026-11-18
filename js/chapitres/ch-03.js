@@ -4,6 +4,9 @@ export function animate(section) {
   const moonScene = section.querySelector(".moon-scene");
   const title = moonScene?.querySelector(".chapter-title");
   const moon = section.querySelector(".moon");
+  const moonArt = moon?.querySelector(".moon-art");
+  const crackedMoon = moon?.querySelector(".moon-cracked");
+  const fragments = moon?.querySelectorAll(".moon-fragment");
   const moonShadow = moonScene?.querySelector(".moon-shadow");
   const moonLight = moonScene?.querySelector(".moon-light");
   const moonRedBackground = moonScene?.querySelector(".moon-red-background");
@@ -24,6 +27,9 @@ export function animate(section) {
     !scene ||
     !moonScene ||
     !moon ||
+    !moonArt ||
+    !crackedMoon ||
+    !fragments?.length ||
     !moonShadow ||
     !moonLight ||
     !moonRedBackground ||
@@ -70,8 +76,20 @@ export function animate(section) {
     .set(firstCaption, { autoAlpha: 0 })
     .set(moonScene.querySelector(".moon-break-caption"), { autoAlpha: 1 })
     .to(moonShadow, { opacity: 1, duration: 1 })
-    .to(moonLight, { opacity: 1, duration: 1.9 })
-    .to(moonRedBackground, { opacity: 1, duration: 1 }, "<0.45");
+    .addLabel("moonBreak")
+    .to([moonArt, moonShadow], { opacity: 0, duration: 0.25 }, "moonBreak")
+    .to(crackedMoon, { opacity: 1, duration: 0.25 }, "moonBreak")
+    .set(crackedMoon, { opacity: 0 }, "moonBreak+=0.65")
+    .set(fragments, { opacity: 1 }, "moonBreak+=0.65")
+    .to(fragments, {
+      x: (i) => moon.clientWidth * [0.4, -0.45, -0.23, -0.35, 0.48, 0.27][i],
+      y: (i) => moon.clientHeight * [0.5, -0.25, 0.55, 0.24, 0.3, -0.32][i],
+      opacity: 0,
+      duration: 1.25,
+      ease: "power1.in",
+    }, "moonBreak+=0.65")
+    .to(moonLight, { opacity: 1, duration: 1.9 }, "moonBreak")
+    .to(moonRedBackground, { opacity: 1, duration: 1 }, "moonBreak+=0.45");
 
   timeline
     .to(meteorScene, { autoAlpha: 1, duration: 0.7 })

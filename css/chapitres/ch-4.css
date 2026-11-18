@@ -7,7 +7,13 @@
 #le-dernier-refuge .refuge-stage {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(90deg, #211932 0%, #563c65 45%, #8c6b91 75%, #c5a5b4 100%);
+  background: linear-gradient(
+    90deg,
+    #211932 0%,
+    #563c65 45%,
+    #8c6b91 75%,
+    #c5a5b4 100%
+  );
 }
 
 #le-dernier-refuge .refuge-stage.is-pinned .refuge-scene-2 {
@@ -85,7 +91,6 @@
   margin: 0 auto;
   padding: 0.5em 0.9em;
   border-radius: 0.5rem;
-  background: rgba(24, 19, 44, 0.78);
   font-size: clamp(1rem, 2.4vw, 1.5rem);
   text-align: center;
   pointer-events: none;

@@ -38,6 +38,7 @@ body {
 
 .chapter-title h2 {
   font-family: "Spell of Asia", serif;
+  font-size: clamp(2.5rem, 4vw, 3rem);
   position: relative;
   margin: 0;
   padding: 1rem;
