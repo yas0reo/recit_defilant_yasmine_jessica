@@ -1,4 +1,5 @@
 export function animate(section) {
+<<<<<<< HEAD
   const track = section.querySelector(".punishment-main-scene");
   const scenes = [
     section.querySelector(".punishment-scene-1"),
@@ -90,4 +91,7 @@ export function animate(section) {
     .to(scenes[4], { autoAlpha: 1, duration: 0.6 })
     .to(darkness, { opacity: 1, duration: 0.8, ease: "none" })
     .set(darkness, { opacity: 1 }, "+=0.8"); // Maintient le noir en fin de défilement.
+=======
+	return section;
+>>>>>>> origin/main
 }

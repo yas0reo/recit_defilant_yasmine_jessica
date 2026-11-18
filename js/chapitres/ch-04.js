@@ -1,4 +1,5 @@
 export function animate(section) {
+<<<<<<< HEAD
   const stage = section.querySelector(".refuge-stage");
   const title = stage?.querySelector(".chapter-title");
   const firstCaption = stage?.querySelector(".refuge-scene-1 .refuge-caption");
@@ -33,4 +34,7 @@ export function animate(section) {
     .fromTo(goddess, { x: () => stage.clientWidth }, { x: 0 }, "sceneChange")
     .to(firstCaption, { autoAlpha: 0, duration: 0.2 }, "sceneChange+=0.3")
     .fromTo(secondCaption, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, "sceneChange+=0.5");
+=======
+	return section;
+>>>>>>> origin/main
 }

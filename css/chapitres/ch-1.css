@@ -1,3 +1,87 @@
-#la-foret h2 {
-  color: #2e5e3a;
+
+#le-royaume-sous-la-lune {
+  min-height: 100vh;
 }
+
+.intro > h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.parallax-container {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.royaume-texts {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.9rem, 2vh, 1.4rem);
+  width: min(88vw, 900px);
+  margin: 0 auto;
+  top: -700px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.royaume-texts h1,
+.royaume-texts p {
+  margin: 0;
+  color: #f4ead5;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(26px);
+  will-change: opacity, transform;
+}
+
+.royaume-texts h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  text-transform: uppercase;
+}
+
+.royaume-texts p {
+  max-width: 42ch;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  line-height: 1.55;
+}
+
+.parallax-layer {
+  position: absolute;
+  inset: -1%;
+  z-index: 1;
+  width: 103%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.layer-background {
+  z-index: 1;
+}
+
+.layer-mountains {
+  z-index: 2;
+}
+
+.layer-city {
+  z-index: 3;
+}
+
+.layer-mountain {
+  z-index: 4;
+}
+
+.layer-foreground {
+  z-index: 5;
+}
+

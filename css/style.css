@@ -4,6 +4,7 @@
 @import url("chapitres/ch-4.css");
 @import url("chapitres/ch-5.css");
 @import url("chapitres/ch-6.css");
+<<<<<<< HEAD
 
 @font-face {
   font-family: "Spell of Asia";
@@ -17,16 +18,39 @@
   font-display: swap;
 }
 
+=======
+ 
+@font-face {
+  font-family: "Spell of Asia";
+  src: url("../assets/fonts/Spell of Asia.ttf") format("truetype");
+  font-display: swap;
+}
+ 
+@font-face {
+  font-family: "Gyosho";
+  src: url("../assets/fonts/Gyosho.ttf") format("truetype");
+  font-display: swap;
+}
+ 
+>>>>>>> origin/main
 body {
   margin: 0;
   font-family: "Gyosho", serif;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> origin/main
 .chapitre > h2 {
   margin: 0;
   padding-block: 0.75rem;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> origin/main
 .chapter-title {
   position: absolute;
   inset: 0;
@@ -35,7 +59,11 @@ body {
   place-items: center;
   pointer-events: none;
 }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> origin/main
 .chapter-title h2 {
   font-family: "Spell of Asia", serif;
   font-size: clamp(2.5rem, 4vw, 3rem);
