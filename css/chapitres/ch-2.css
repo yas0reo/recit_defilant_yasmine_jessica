@@ -2,6 +2,7 @@
   min-height: 100vh;
   padding: 8vh 5vw;
   box-sizing: border-box;
+  background: linear-gradient(to bottom, #2A5877 0%, #C3E4D7 100%);
 }
 
 .divine-layout {
