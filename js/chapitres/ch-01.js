@@ -7,6 +7,32 @@ export function createMedia(chapter) {
 
 export function animate(section) {
   const layers = [...section.querySelectorAll("[data-parallax-depth]")];
+  const container = section.querySelector(".parallax-container");
+  const textItems = section.querySelectorAll(".royaume-texts p");
+
+  if (container && textItems.length) {
+    gsap.set(textItems, { autoAlpha: 0, y: 26 });
+
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: container,
+        start: "top top",
+        end: "+=280%",
+        scrub: true,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    textItems.forEach((item) => {
+      timeline.to(item, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.7,
+      });
+    });
+  }
 
   if (
     !layers.length ||
