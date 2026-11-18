@@ -1,3 +1,4 @@
+import { animate as animateRoyaume } from "./chapitres/ch-01.js";
 import { animate as animateCataclysme } from "./chapitres/ch-03.js";
 import { animate as animateRefuge } from "./chapitres/ch-04.js";
 import { animate as animatePunition } from "./chapitres/ch-05.js";
@@ -5,6 +6,7 @@ import { animate as animatePunition } from "./chapitres/ch-05.js";
 gsap.registerPlugin(ScrollTrigger);
 
 const chapitres = [
+  ["le-royaume-sous-la-lune", animateRoyaume],
   ["le-cataclysme", animateCataclysme],
   ["le-dernier-refuge", animateRefuge],
   ["le-prix-a-payer", animatePunition],

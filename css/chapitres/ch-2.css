@@ -1,0 +1,67 @@
+#lenvoyee-divine {
+  min-height: 100vh;
+  padding: 8vh 5vw;
+  box-sizing: border-box;
+}
+
+.divine-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 6vh, 6rem);
+  min-height: 84vh;
+}
+
+.divine-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 45%);
+  align-items: center;
+  width: 100%;
+}
+
+.divine-row-left {
+  grid-template-columns: minmax(280px, 45%) minmax(0, 1fr);
+}
+
+.recolte{
+  width: 110vh;
+  max-height: 90vh;
+  height: auto;
+  object-fit: contain;
+
+}
+
+
+.vetements {
+  width: 90vh;
+  max-height: 120vh;
+  height: auto;
+  object-fit: contain;
+}
+
+.recolte {
+  justify-self: end;
+}
+
+.vetements {
+  justify-self: start;
+}
+
+.text-left,
+.text-right {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  line-height: 1.5;
+}
+
+.text-left {
+  justify-self: end;
+  margin-right: clamp(4rem, 4vw, 9rem);
+  text-align: right;
+}
+
+.text-right {
+  justify-self: start;
+  margin-left: clamp(1.5rem, 4vw, 5rem);
+}
