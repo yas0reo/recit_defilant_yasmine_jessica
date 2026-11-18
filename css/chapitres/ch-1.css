@@ -16,9 +16,9 @@
 
 .parallax-layer {
   position: absolute;
-  inset: -2%;
+  inset: -1%;
   z-index: 1;
-  width: 104%;
+  width: 103%;
   height: 100%;
   object-fit: cover;
   pointer-events: none;
@@ -44,3 +44,4 @@
 .layer-foreground {
   z-index: 5;
 }
+
