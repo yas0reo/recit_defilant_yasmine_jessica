@@ -1,89 +1,36 @@
 export function animate(section) {
-  const container = section.querySelector(".horizontal-container");
-  const track = section.querySelector(".horizontal-track");
+  const stage = section.querySelector(".refuge-stage");
+  const title = stage?.querySelector(".chapter-title");
+  const firstCaption = stage?.querySelector(".refuge-scene-1 .refuge-caption");
+  const secondCaption = stage?.querySelector(".refuge-scene-2 .refuge-caption");
+  const goddess = stage?.querySelector(".goddess-guide-image");
 
-  const scene1 = section.querySelector(".refuge-scene-1");
-  const scene2 = section.querySelector(".refuge-scene-2");
+  if (!firstCaption || !secondCaption || !goddess) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  if (!container || !track || !scene1 || !scene2) return;
+  const landscape = stage.querySelectorAll(".refuge-landscape");
+  stage.classList.add("is-pinned");
 
-  const landscape = section.querySelectorAll(".clouds-track, .ground-track");
-
-  // =====================================
-  // DÉFILEMENT HORIZONTAL PRINCIPAL
-  // =====================================
-
-  const horizontalScroll = gsap.to(track, {
-    x: () => -(track.scrollWidth - container.clientWidth),
-    ease: "none",
+  const transition = gsap.timeline({
+    defaults: { duration: 1, ease: "none" },
     scrollTrigger: {
-      trigger: container,
+      trigger: stage,
       start: "top top",
-      end: () => "+=" + (track.scrollWidth - container.clientWidth),
+      end: () => `+=${stage.clientHeight}`,
       scrub: true,
       pin: true,
       invalidateOnRefresh: true,
-      markers: false,
     },
   });
 
-  // =====================================
-  // DÉCOR COMMUN — SCÈNES 1 ET 2
-  // =====================================
+  gsap.set(firstCaption, { autoAlpha: 0 });
+  if (title) transition.to(title, { autoAlpha: 0, duration: 0.4 });
 
-  const landscapeTimeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: container,
-      start: "top top",
-      end: () => "+=" + (track.scrollWidth - container.clientWidth),
-      scrub: true,
-      invalidateOnRefresh: true,
-      markers: false,
-    },
-  });
-
-  if (landscape.length) {
-    landscapeTimeline.fromTo(
-      landscape,
-      { x: 0 },
-      {
-        x: () => -window.innerWidth,
-        ease: "none",
-        duration: 1,
-      },
-      0,
-    );
-  }
-
-  // =====================================
-  // SCÈNE 2 — LA DÉESSE MONTRE LE CHEMIN
-  // =====================================
-
-  const goddessPointer = scene2.querySelector(".goddess-guide-image");
-
-  const timeline2 = gsap.timeline({
-    scrollTrigger: {
-      trigger: scene2,
-      containerAnimation: horizontalScroll,
-      start: "left 100%",
-      end: "left 0%",
-      scrub: true,
-      invalidateOnRefresh: true,
-      markers: false,
-    },
-  });
-
-  // La déesse avance vers la droite
-  if (goddessPointer) {
-    timeline2.fromTo(
-      goddessPointer,
-      { x: 0 },
-      {
-        x: () => window.innerWidth * 0.25,
-        duration: 3,
-        ease: "none",
-      },
-      0,
-    );
-  }
+  transition
+    .to(firstCaption, { autoAlpha: 1, duration: 0.2 })
+    .addLabel("sceneChange")
+    .fromTo(landscape, { xPercent: 0 }, { xPercent: -50 }, "sceneChange")
+    .fromTo(goddess, { x: () => stage.clientWidth }, { x: 0 }, "sceneChange")
+    .to(firstCaption, { autoAlpha: 0, duration: 0.2 }, "sceneChange+=0.3")
+    .fromTo(secondCaption, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, "sceneChange+=0.5");
 }

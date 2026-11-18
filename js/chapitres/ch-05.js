@@ -26,70 +26,34 @@ export function animate(section) {
   gsap.set([goddess, ...divines], { autoAlpha: 0 });
   gsap.set(aura, { autoAlpha: 0 });
 
+  const title = scenes[0].querySelector(".chapter-title");
+  timeline.set(scenes[0], { autoAlpha: 1 });
+  if (title) timeline.to(title, { autoAlpha: 0, duration: 0.6 });
+
   timeline
-    .set(scenes[0], { autoAlpha: 1 })
-    .fromTo(
-      goddess,
-      { autoAlpha: 0, y: 80 },
-      { autoAlpha: 1, y: 0, duration: 1 },
-    )
+    .fromTo(goddess, { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 1 })
     .fromTo(
       divines,
       { autoAlpha: 0, y: -100 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        stagger: 0.3,
-        duration: 1,
-      },
+      { autoAlpha: 1, y: 0, stagger: 0.3, duration: 1 },
     )
-    .to(aura, {
-      autoAlpha: 1,
-      duration: 1,
-    })
-    .to([goddess, ...divines, aura], {
-      autoAlpha: 0,
-      duration: 0.8,
-    })
+    .to(aura, { autoAlpha: 1, duration: 1 })
+    .to([goddess, ...divines, aura], { autoAlpha: 0, duration: 0.8 })
     .set(scenes[0], { autoAlpha: 0 });
 
   const punished = section.querySelector(".goddess-punished");
   const judges = section.querySelectorAll(".judge");
   const energy = section.querySelector(".punishment-energy");
 
-  gsap.set([punished, ...judges, energy], {
-    autoAlpha: 0,
-  });
+  gsap.set([punished, ...judges, energy], { autoAlpha: 0 });
 
   timeline
     .set(scenes[1], { autoAlpha: 1 })
-    .to([punished, ...judges], {
-      autoAlpha: 1,
-      duration: 0.8,
-    })
-    .to(judges, {
-      x: (index) => (index === 0 ? 70 : index === 1 ? -70 : 0),
-      y: 40,
-      duration: 1.5,
-    })
-    .fromTo(
-      energy,
-      { autoAlpha: 0, scale: 0.4 },
-      {
-        autoAlpha: 1,
-        scale: 1.4,
-        duration: 1,
-      },
-    )
-    .to(punished, {
-      y: 70,
-      scaleY: 0.8,
-      duration: 1,
-    })
-    .to([punished, ...judges, energy], {
-      autoAlpha: 0,
-      duration: 0.8,
-    })
+    .to([punished, ...judges], { autoAlpha: 1, duration: 0.8 })
+    .to(judges, { x: (index) => [70, -70, 0][index] ?? 0, y: 40, duration: 1.5 })
+    .fromTo(energy, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1.4, duration: 1 })
+    .to(punished, { y: 70, scaleY: 0.8, duration: 1 })
+    .to([punished, ...judges, energy], { autoAlpha: 0, duration: 0.8 })
     .set(scenes[1], { autoAlpha: 0 });
 
   const face = section.querySelector(".goddess-face");
@@ -99,32 +63,10 @@ export function animate(section) {
 
   timeline
     .set(scenes[2], { autoAlpha: 1 })
-    .fromTo(
-      face,
-      { autoAlpha: 0, scale: 0.7 },
-      {
-        autoAlpha: 1,
-        scale: 1,
-        duration: 1,
-      },
-    )
-    .to(face, {
-      scale: 4,
-      duration: 3,
-      ease: "power1.inOut",
-    })
-    .to(
-      eye,
-      {
-        scale: 1.3,
-        duration: 1,
-      },
-      "<",
-    )
-    .to(face, {
-      autoAlpha: 0,
-      duration: 0.8,
-    })
+    .fromTo(face, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 1 })
+    .to(face, { scale: 4, duration: 3, ease: "power1.inOut" })
+    .to(eye, { scale: 1.3, duration: 1 }, "<")
+    .to(face, { autoAlpha: 0, duration: 0.8 })
     .set(scenes[2], { autoAlpha: 0 });
 
   const closingFace = section.querySelector(".goddess-face-closing");
@@ -136,28 +78,10 @@ export function animate(section) {
 
   timeline
     .set(scenes[3], { autoAlpha: 1 })
-    .to(closingFace, {
-      autoAlpha: 1,
-      duration: 0.8,
-    })
-    .to(topLid, {
-      scaleY: 1,
-      duration: 2,
-      ease: "none",
-    })
-    .to(
-      bottomLid,
-      {
-        scaleY: 1,
-        duration: 2,
-        ease: "none",
-      },
-      "<",
-    )
-    .to(closingFace, {
-      autoAlpha: 0,
-      duration: 1,
-    })
+    .to(closingFace, { autoAlpha: 1, duration: 0.8 })
+    .to(topLid, { scaleY: 1, duration: 2, ease: "none" })
+    .to(bottomLid, { scaleY: 1, duration: 2, ease: "none" }, "<")
+    .to(closingFace, { autoAlpha: 0, duration: 1 })
     .set(scenes[3], { autoAlpha: 0 });
 
   const darkness = section.querySelector(".darkness-overlay");

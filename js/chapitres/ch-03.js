@@ -2,6 +2,7 @@ export function animate(section) {
   const scene = section.querySelector(".cataclysm-scene");
 
   const moonScene = section.querySelector(".moon-scene");
+  const title = moonScene?.querySelector(".chapter-title");
   const moon = section.querySelector(".moon");
   const moonShadow = moonScene?.querySelector(".moon-shadow");
   const moonLight = moonScene?.querySelector(".moon-light");
@@ -38,19 +39,16 @@ export function animate(section) {
   )
     return;
 
+  const firstCaption = moonScene.querySelector(".moon-caption");
+  gsap.set(firstCaption, { autoAlpha: 0 });
   gsap.set(moonScene, { autoAlpha: 1 });
-  gsap.set([meteorScene, lightningScene, fireScene], {
-    autoAlpha: 0,
-  });
+  gsap.set([meteorScene, lightningScene, fireScene], { autoAlpha: 0 });
 
   gsap.set([moonShadow, moonLight, moonRedBackground], { opacity: 0 });
   gsap.set(meteors, { opacity: 0 });
   gsap.set(lightnings, { opacity: 0 });
   gsap.set([meteorFlash, lightningFlash, fireGlow], { opacity: 0 });
-  gsap.set(fireWall, {
-    scaleY: 0,
-    transformOrigin: "bottom center",
-  });
+  gsap.set(fireWall, { scaleY: 0, transformOrigin: "bottom center" });
 
   const timeline = gsap.timeline({
     scrollTrigger: {
@@ -64,12 +62,13 @@ export function animate(section) {
     },
   });
 
+  if (title) timeline.to(title, { autoAlpha: 0, duration: 0.6 });
+
   timeline
-    .fromTo(
-      moon,
-      { scale: 0.8, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 1 },
-    )
+    .set(firstCaption, { autoAlpha: 1 })
+    .fromTo(moon, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 1 })
+    .set(firstCaption, { autoAlpha: 0 })
+    .set(moonScene.querySelector(".moon-break-caption"), { autoAlpha: 1 })
     .to(moonShadow, { opacity: 1, duration: 1 })
     .to(moonLight, { opacity: 1, duration: 1.9 })
     .to(moonRedBackground, { opacity: 1, duration: 1 }, "<0.45");
@@ -91,88 +90,40 @@ export function animate(section) {
         ease: "power2.in",
       },
     )
-    .to(meteors, {
-      opacity: 0,
-      duration: 0.4,
-    })
-    .to(meteorFlash, {
-      opacity: 0.8,
-      duration: 0.1,
-    })
-    .to(meteorFlash, {
-      opacity: 0,
-      duration: 0.3,
-    });
+    .to(meteors, { opacity: 0, duration: 0.4 })
+    .to(meteorFlash, { opacity: 0.8, duration: 0.1 })
+    .to(meteorFlash, { opacity: 0, duration: 0.3 });
 
   timeline
-    .to(meteorScene, {
-      autoAlpha: 0,
-      duration: 0.7,
-    })
+    .to(meteorScene, { autoAlpha: 0, duration: 0.7 })
     .to(
       lightningScene,
-      {
-        autoAlpha: 1,
-        duration: 0.7,
-      },
+      { autoAlpha: 1, duration: 0.7 },
       "<",
     );
 
   lightnings.forEach((lightning) => {
     timeline
-      .to(lightning, {
-        opacity: 1,
-        duration: 0.08,
-      })
+      .to(lightning, { opacity: 1, duration: 0.08 })
+      .to(lightningFlash, { opacity: 0.65, duration: 0.05 }, "<")
+      .to(lightning, { opacity: 0, duration: 0.12 })
       .to(
         lightningFlash,
-        {
-          opacity: 0.65,
-          duration: 0.05,
-        },
-        "<",
-      )
-      .to(lightning, {
-        opacity: 0,
-        duration: 0.12,
-      })
-      .to(
-        lightningFlash,
-        {
-          opacity: 0,
-          duration: 0.15,
-        },
+        { opacity: 0, duration: 0.15 },
         "<",
       );
   });
 
   timeline
-    .to(lightningScene, {
-      autoAlpha: 0,
-      duration: 0.7,
-    })
+    .to(lightningScene, { autoAlpha: 0, duration: 0.7 })
     .to(
       fireScene,
-      {
-        autoAlpha: 1,
-        duration: 0.7,
-      },
+      { autoAlpha: 1, duration: 0.7 },
       "<",
     );
 
   timeline
-    .to(fireWall, {
-      scaleY: 1,
-      duration: 3,
-      ease: "none",
-    })
-    .to(
-      fireGlow,
-      {
-        opacity: 1,
-        duration: 2,
-      },
-      "<",
-    )
+    .to(fireWall, { scaleY: 1, duration: 3, ease: "none" })
+    .to(fireGlow, { opacity: 1, duration: 2 }, "<")
     .to({}, { duration: 1 });
 }
