@@ -8,7 +8,9 @@ export function createMedia(chapter) {
 export function animate(section) {
   const layers = [...section.querySelectorAll("[data-parallax-depth]")];
   const container = section.querySelector(".parallax-container");
-  const textItems = section.querySelectorAll(".royaume-texts p");
+  const textItems = section.querySelectorAll(
+    ".royaume-texts p, .parallax-container > p",
+  );
 
   if (container && textItems.length) {
     gsap.set(textItems, { autoAlpha: 0, y: 26 });
