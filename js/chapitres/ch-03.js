@@ -3,8 +3,9 @@ export function animate(section) {
 
   const moonScene = section.querySelector(".moon-scene");
   const moon = section.querySelector(".moon");
-  const crack = section.querySelector(".moon-crack");
-  const fragments = section.querySelectorAll(".moon-fragment");
+  const moonShadow = moonScene?.querySelector(".moon-shadow");
+  const moonLight = moonScene?.querySelector(".moon-light");
+  const moonRedBackground = moonScene?.querySelector(".moon-red-background");
 
   const meteorScene = section.querySelector(".meteor-scene");
   const meteors = section.querySelectorAll(".meteor");
@@ -22,8 +23,9 @@ export function animate(section) {
     !scene ||
     !moonScene ||
     !moon ||
-    !crack ||
-    !fragments.length ||
+    !moonShadow ||
+    !moonLight ||
+    !moonRedBackground ||
     !meteorScene ||
     !meteors.length ||
     !meteorFlash ||
@@ -41,8 +43,7 @@ export function animate(section) {
     autoAlpha: 0,
   });
 
-  gsap.set(crack, { scaleY: 0, opacity: 0 });
-  gsap.set(fragments, { opacity: 0, x: 0, y: 0, rotation: 0 });
+  gsap.set([moonShadow, moonLight, moonRedBackground], { opacity: 0 });
   gsap.set(meteors, { opacity: 0 });
   gsap.set(lightnings, { opacity: 0 });
   gsap.set([meteorFlash, lightningFlash, fireGlow], { opacity: 0 });
@@ -69,44 +70,24 @@ export function animate(section) {
       { scale: 0.8, opacity: 0 },
       { scale: 1, opacity: 1, duration: 1 },
     )
-    .to(crack, {
-      scaleY: 1,
-      opacity: 1,
-      duration: 1,
-    })
-    .to(fragments, {
-      opacity: 1,
-      y: 180,
-      x: (i) => (i - 1) * 90,
-      rotation: (i) => (i - 1) * 35,
-      duration: 1.5,
-      stagger: 0.2,
-    });
+    .to(moonShadow, { opacity: 1, duration: 1 })
+    .to(moonLight, { opacity: 1, duration: 1.9 })
+    .to(moonRedBackground, { opacity: 1, duration: 1 }, "<0.45");
 
   timeline
-    .to(moonScene, {
-      autoAlpha: 0,
-      duration: 0.7,
-    })
-    .to(
-      meteorScene,
-      {
-        autoAlpha: 1,
-        duration: 0.7,
-      },
-      "<",
-    );
+    .to(meteorScene, { autoAlpha: 1, duration: 0.7 })
+    .set(moonScene, { autoAlpha: 0 });
 
   timeline
     .fromTo(
       meteors,
       { x: -250, y: -300, opacity: 0 },
       {
-        x: 450,
-        y: 550,
+        x: () => Math.min(450, section.clientWidth * 0.35),
+        y: () => Math.min(550, meteorScene.clientHeight * 0.6),
         opacity: 1,
         duration: 2,
-        stagger: 0.25,
+        stagger: 0.2,
         ease: "power2.in",
       },
     )
