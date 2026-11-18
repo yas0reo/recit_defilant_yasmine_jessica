@@ -4,17 +4,16 @@
 @import url("chapitres/ch-4.css");
 @import url("chapitres/ch-5.css");
 @import url("chapitres/ch-6.css");
-
-
+ 
 @font-face {
   font-family: "Spell of Asia";
-  src: url("../assets/font/Spell of Asia.ttf") format("truetype");
+  src: url("../assets/fonts/Spell of Asia.ttf") format("truetype");
   font-display: swap;
 }
  
 @font-face {
   font-family: "Gyosho";
-  src: url("../assets/font/Gyosho.ttf") format("truetype");
+  src: url("../assets/fonts/Gyosho.ttf") format("truetype");
   font-display: swap;
 }
  
@@ -39,6 +38,7 @@ body {
  
 .chapter-title h2 {
   font-family: "Spell of Asia", serif;
+  font-size: clamp(2.5rem, 4vw, 3rem);
   position: relative;
   margin: 0;
   padding: 1rem;

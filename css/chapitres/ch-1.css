@@ -1,9 +1,12 @@
-#la-foret h2 {
-  color: #2e5e3a;
-}
 
 #le-royaume-sous-la-lune {
   min-height: 100vh;
+}
+
+.intro > h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
 .parallax-container {
@@ -25,6 +28,7 @@
   gap: clamp(0.9rem, 2vh, 1.4rem);
   width: min(88vw, 900px);
   margin: 0 auto;
+  top: -700px;
   text-align: center;
   pointer-events: none;
 }
@@ -46,7 +50,7 @@
 
 .royaume-texts p {
   max-width: 42ch;
-  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
   line-height: 1.55;
 }
 

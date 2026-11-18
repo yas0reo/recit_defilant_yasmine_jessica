@@ -13,6 +13,12 @@
   min-height: 84vh;
 }
 
+.divine-layout > h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
 .divine-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 45%);
@@ -51,18 +57,16 @@
 .text-left,
 .text-right {
   max-width: 40rem;
-  margin: 0;
-  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  margin: 0 auto;
+  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
   line-height: 1.5;
+  text-align: center;
 }
 
 .text-left {
-  justify-self: end;
-  margin-right: clamp(4rem, 4vw, 9rem);
-  text-align: right;
+  justify-self: center;
 }
 
 .text-right {
-  justify-self: start;
-  margin-left: clamp(1.5rem, 4vw, 5rem);
+  justify-self: center;
 }
