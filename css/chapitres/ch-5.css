@@ -1,0 +1,281 @@
+#le-prix-a-payer .divine-3,
+#le-prix-a-payer .judge-3 {
+  bottom: 55%;
+  left: 40%;
+}
+
+#le-prix-a-payer .divine-2,
+#le-prix-a-payer .judge-2 {
+  bottom: 45%;
+  left: 70%;
+}
+
+#le-prix-a-payer .divine-1,
+#le-prix-a-payer .judge-1 {
+  bottom: 35%;
+  left: 15%;
+}
+
+#le-prix-a-payer .divine-beings,
+#le-prix-a-payer .judges {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+#le-prix-a-payer .divine-being,
+#le-prix-a-payer .judge {
+  position: absolute;
+  width: 110px;
+  height: 260px;
+  border-radius: 50% 50% 15% 15%;
+}
+
+#le-prix-a-payer .goddess-trial,
+#le-prix-a-payer .goddess-punished {
+  position: absolute;
+  left: 50%;
+  width: 90px;
+  height: 220px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 15% 15%;
+  z-index: 3;
+}
+
+#le-prix-a-payer {
+  background: #1c1630;
+  color: #f5edff;
+}
+
+#le-prix-a-payer .goddess-trial {
+  bottom: 25%;
+
+  background: linear-gradient(180deg, #f5d9ef, #a58cce);
+
+  box-shadow: 0 0 35px rgba(235, 195, 255, 0.5);
+}
+
+#le-prix-a-payer .divine-being {
+
+  background: linear-gradient(180deg, #b9a2d7, #453052);
+
+  box-shadow: 0 0 45px rgba(185, 162, 215, 0.5);
+}
+
+#le-prix-a-payer .divine-aura {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 75%;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(180, 125, 225, 0.45) 0%,
+    rgba(100, 55, 150, 0.25) 45%,
+    transparent 75%
+  );
+
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#le-prix-a-payer .goddess-punished {
+  bottom: 20%;
+  background: linear-gradient(#f5d9ef, #a58cce);
+  box-shadow: 0 0 30px rgba(235, 195, 255, 0.5);
+}
+
+#le-prix-a-payer .judge {
+  background: linear-gradient(180deg, #9e83bf, #382542);
+  box-shadow: 0 0 40px rgba(165, 110, 195, 0.4);
+}
+
+#le-prix-a-payer .punishment-energy {
+  position: absolute;
+  bottom: 15%;
+  left: 35%;
+  width: 30%;
+  height: 350px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 100, 170, 0.65) 0%,
+    rgba(160, 65, 180, 0.35) 45%,
+    transparent 75%
+  );
+
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@media (max-width: 768px) {
+  #le-prix-a-payer .goddess-trial,
+  #le-prix-a-payer .goddess-punished {
+    width: 60px;
+    height: 150px;
+  }
+
+  #le-prix-a-payer .divine-being,
+  #le-prix-a-payer .judge {
+    width: 65px;
+    height: 170px;
+  }
+
+  #le-prix-a-payer .divine-1,
+  #le-prix-a-payer .judge-1 {
+    left: 5%;
+  }
+
+  #le-prix-a-payer .divine-2,
+  #le-prix-a-payer .judge-2 {
+    left: 75%;
+  }
+
+  #le-prix-a-payer .punishment-energy {
+    left: 20%;
+    width: 60%;
+    height: 250px;
+  }
+}
+
+#le-prix-a-payer .goddess-face,
+#le-prix-a-payer .goddess-face-closing {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  border-radius: 48% 48% 45% 45%;
+
+  background: linear-gradient(180deg, #f9e4e8, #d7a6c8);
+
+  box-shadow: 0 0 50px rgba(245, 190, 240, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#le-prix-a-payer .goddess-eye,
+#le-prix-a-payer .goddess-eye-closing {
+  position: relative;
+  width: 180px;
+  height: 90px;
+
+  border-radius: 50%;
+  background: #fff4fa;
+  border: 5px solid #614568;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#le-prix-a-payer .eye-iris,
+#le-prix-a-payer .eye-iris-closing {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #bba2e2 0%, #8a69b5 65%, #594078 100%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#le-prix-a-payer .eye-pupil,
+#le-prix-a-payer .eye-pupil-closing {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #24172e;
+}
+
+@media (max-width: 768px) {
+  #le-prix-a-payer .goddess-face,
+#le-prix-a-payer .goddess-face-closing {
+    width: 220px;
+    height: 300px;
+  }
+
+  #le-prix-a-payer .goddess-eye,
+#le-prix-a-payer .goddess-eye-closing {
+    width: 140px;
+    height: 70px;
+  }
+
+  #le-prix-a-payer .eye-iris,
+#le-prix-a-payer .eye-iris-closing {
+    width: 65px;
+    height: 65px;
+  }
+
+  #le-prix-a-payer .eye-pupil,
+#le-prix-a-payer .eye-pupil-closing {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+#le-prix-a-payer .punishment-main-scene {
+  height: 600vh;
+  height: 600dvh;
+}
+
+#le-prix-a-payer .punishment-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #171124 0%, #38264f 55%, #76527b 100%);
+}
+
+#le-prix-a-payer .punishment-stage > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#le-prix-a-payer .punishment-scene-3,
+#le-prix-a-payer .punishment-scene-4 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#le-prix-a-payer .eyelid {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #d7a6c8;
+}
+
+#le-prix-a-payer .eyelid-top {
+  top: 0;
+  transform-origin: top;
+}
+
+#le-prix-a-payer .eyelid-bottom {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+#le-prix-a-payer .darkness-background,
+#le-prix-a-payer .darkness-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+#le-prix-a-payer .darkness-overlay {
+  opacity: 0;
+}

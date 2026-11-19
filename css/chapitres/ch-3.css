@@ -206,8 +206,9 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  background: #34284e url("../../assets/img/chapitres/desktop/3/backgroundMoon.png")
-    center / cover no-repeat;
+  background: #34284e
+    url("../../assets/img/chapitres/desktop/3/backgroundMoon.png") center /
+    cover no-repeat;
 }
 
 #le-cataclysme .meteor-scene {
@@ -216,7 +217,8 @@
 
 #le-cataclysme .moon-red-background,
 #le-cataclysme .meteor-scene {
-  background: #561b2e url("../../assets/img/chapitres/desktop/3/backhgroundMoonRouge.png")
+  background: #561b2e
+    url("../../assets/img/chapitres/desktop/3/backhgroundMoonRouge.png")
     center / cover no-repeat;
 }
 
@@ -228,8 +230,9 @@
 
 #le-cataclysme .fire-scene {
   z-index: 4;
-  background: #211932 url("../../assets/img/chapitres/desktop/3/backgroundHouses.PNG")
-    center / cover no-repeat;
+  background: #211932
+    url("../../assets/img/chapitres/desktop/3/backgroundHouses.PNG") center /
+    cover no-repeat;
 }
 
 #le-cataclysme .meteor-scene,
@@ -242,4 +245,43 @@
 #le-cataclysme .moon-scene {
   opacity: 1;
   visibility: visible;
+}
+
+#le-cataclysme .cataclysm-caption {
+  position: absolute;
+  top: 7%;
+  inset-inline: 0;
+  z-index: 4;
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 0.5em 0.9em;
+  border-radius: 0.5rem;
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+#le-cataclysme .moon-break-caption {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#le-cataclysme .moon-break-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280%;
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#le-cataclysme .moon-break-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  opacity: 0;
 }
