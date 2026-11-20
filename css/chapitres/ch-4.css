@@ -8,7 +8,7 @@
   position: relative;
   height: 100vh;
   overflow: hidden;
-  background: linear-gradient(90deg, #211932, #563c65 45%, #8c6b91 75%, #c5a5b4);
+  background: url("../../assets/img/chapitres/desktop/4/backgroundBeige.PNG") center / cover no-repeat;
 }
 
 #le-dernier-refuge .refuge-scene-1,
