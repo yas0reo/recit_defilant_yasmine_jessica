@@ -94,6 +94,20 @@
     height: auto;
   }
 
+  .moon-cracked,
+  .moon-fragment {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .moon-cracked,
+  .moon-fragment {
+    opacity: 0;
+  }
+
   .meteor {
     width: clamp(190px, 36vw, 520px);
     height: clamp(180px, 42vh, 440px);

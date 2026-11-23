@@ -14,8 +14,10 @@ export function animate(section) {
     scrollTrigger: {
       trigger: track,
       start: "top top",
-      end: "bottom bottom",
+      end: "+=500%",
       scrub: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
     },
   });
 
