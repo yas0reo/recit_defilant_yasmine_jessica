@@ -52,24 +52,6 @@
   object-fit: fill;
 }
 
-#le-dernier-refuge .goddess-guide-image {
-  position: absolute;
-  height: auto;
-  bottom: 10%;
-  left: 10%;
-  z-index: 5;
-  width: clamp(280px, 42vw, 550px);
-  max-width: none;
-}
-
-@media (max-width: 768px) {
-  #le-dernier-refuge .goddess-guide-image {
-    bottom: 12%;
-    left: 5%;
-    width: 75vw;
-  }
-}
-
 #le-dernier-refuge .refuge-caption {
   position: absolute;
   top: 7%;
