@@ -1,5 +1,7 @@
 #le-dernier-refuge {
-  color: #fff;
+  overflow: hidden;
+  background: #211b3b;
+  color: #f5edff;
 
   .refuge-scene-1,
   .refuge-scene-2,

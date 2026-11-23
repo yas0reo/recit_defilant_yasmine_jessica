@@ -28,7 +28,7 @@
   gap: clamp(0.9rem, 2vh, 1.4rem);
   width: min(88vw, 900px);
   margin: 0 auto;
-  top: -700px;
+  top: -500px;
   text-align: center;
   pointer-events: none;
 }
