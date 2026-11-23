@@ -1,98 +1,100 @@
 #le-dernier-refuge {
-  overflow: hidden;
-  background: #211b3b;
-  color: #f5edff;
-}
+  color: #fff;
 
-#le-dernier-refuge .refuge-stage {
-  position: relative;
-  height: 100vh;
-  overflow: hidden;
-  background: url("../../assets/img/chapitres/desktop/4/backgroundBeige.PNG") center / cover no-repeat;
-}
-
-#le-dernier-refuge .refuge-scene-1,
-#le-dernier-refuge .refuge-scene-2 {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-#le-dernier-refuge .refuge-landscape {
-  position: absolute;
-  left: 0;
-  display: flex;
-  width: 200%;
-  pointer-events: none;
-}
-
-#le-dernier-refuge .refuge-landscape img {
-  flex: 0 0 50%;
-  width: 50%;
-  max-width: none;
-  height: 100%;
-}
-
-#le-dernier-refuge .refuge-clouds {
-  top: 5%;
-  height: 35%;
-}
-
-#le-dernier-refuge .refuge-clouds img {
-  object-fit: contain;
-  object-position: center top;
-}
-
-#le-dernier-refuge .refuge-ground {
-  bottom: 0;
-  height: 45%;
-}
-
-#le-dernier-refuge .refuge-ground img {
-  object-fit: fill;
-}
-
-#le-dernier-refuge .goddess-guide-image {
-  position: absolute;
-  height: auto;
-  bottom: 10%;
-  left: 10%;
-  z-index: 5;
-  width: clamp(280px, 42vw, 550px);
-  max-width: none;
-}
-
-@media (max-width: 768px) {
-  #le-dernier-refuge .goddess-guide-image {
-    bottom: 12%;
-    left: 5%;
-    width: 75vw;
-  }
-}
-
-#le-dernier-refuge .refuge-caption {
-  position: absolute;
-  top: 7%;
-  inset-inline: 0;
-  z-index: 6;
-  width: fit-content;
-  max-width: 90%;
-  margin: 0 auto;
-  padding: 0.5em 0.9em;
-  border-radius: 0.5rem;
-  background: rgba(24, 19, 44, 0.78);
-  font-size: clamp(1rem, 2.4vw, 1.5rem);
-  text-align: center;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #le-dernier-refuge .refuge-stage {
-    height: auto;
+  .refuge-scene-1,
+  .refuge-scene-2,
+  .refuge-landscape,
+  .goddess-guide-image {
+    position: absolute;
   }
 
-  #le-dernier-refuge .refuge-scene-1,
-  #le-dernier-refuge .refuge-scene-2 {
+  .refuge-stage {
     position: relative;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    background: url("../../assets/img/chapitres/desktop/4/backgroundBeige.PNG")
+      center / cover no-repeat;
+  }
+
+  .refuge-scene-1,
+  .refuge-scene-2 {
+    inset: 0;
+    z-index: 1;
+  }
+
+  .refuge-landscape {
+    left: 0;
+    display: flex;
+    width: 200%;
+    pointer-events: none;
+  }
+
+  .refuge-landscape img {
+    flex: 0 0 50%;
+    width: 50%;
+    max-width: none;
+    height: 100%;
+  }
+
+  .refuge-clouds {
+    top: 5%;
+    height: 35%;
+  }
+
+  .refuge-clouds img {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .refuge-ground {
+    bottom: 0;
+    height: 45%;
+    z-index: 2;
+  }
+
+  .refuge-ground img {
+    object-fit: fill;
+  }
+
+  .goddess-guide-image {
+    height: auto;
+    bottom: 10%;
+    left: 10%;
+    z-index: 5;
+    width: clamp(350px, 55vw, 750px);
+    max-width: none;
+  }
+
+  @media (max-width: 768px) {
+    .goddess-guide-image {
+      bottom: 12%;
+      left: 5%;
+      width: 95vw;
+    }
+  }
+  .refuge-caption {
+    position: absolute;
+    top: 7%;
+    inset-inline: 0;
+    z-index: 6;
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 0.5em 0.9em;
+    border-radius: 0.5rem;
+    font-size: clamp(1rem, 2.4vw, 1.5rem);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .refuge-stage {
+      height: auto;
+    }
+
+    .refuge-scene-1,
+    .refuge-scene-2 {
+      position: relative;
+      min-height: 100vh;
+    }
   }
 }
