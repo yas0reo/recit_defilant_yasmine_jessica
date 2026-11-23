@@ -1,6 +1,31 @@
 // Chapitre 1
 // test merge branch lol
 
+export function animateIntro() {
+  const intro = document.querySelector(".intro");
+  if (!intro) return;
+
+  const moon = intro.querySelector(".intro-moon");
+  const bamboo = intro.querySelector(".intro-bamboo");
+  const title = intro.querySelector("h1");
+  if (!moon || !bamboo || !title) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: intro,
+      start: "top top",
+      end: "bottom top",
+      scrub: true,
+      invalidateOnRefresh: true,
+    },
+  })
+    .to(moon, { yPercent: 18, scale: 1.08, ease: "none" }, 0)
+    .to(bamboo, { yPercent: 8, scale: 1.12, ease: "none" }, 0)
+    .to(title, { y: 80, autoAlpha: 0.85, ease: "none" }, 0);
+}
+
 export function createMedia(chapter) {
   return "";
 }
