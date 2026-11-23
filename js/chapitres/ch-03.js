@@ -3,6 +3,9 @@ export function animate(section) {
 
   const moonScene = section.querySelector(".moon-scene");
   const moon = section.querySelector(".moon");
+  const moonArt = moon?.querySelector(".moon-art");
+  const crackedMoon = moon?.querySelector(".moon-cracked");
+  const fragments = moon?.querySelectorAll(".moon-fragment");
   const moonShadow = moonScene?.querySelector(".moon-shadow");
   const moonLight = moonScene?.querySelector(".moon-light");
   const moonRedBackground = moonScene?.querySelector(".moon-red-background");
@@ -23,6 +26,9 @@ export function animate(section) {
     !scene ||
     !moonScene ||
     !moon ||
+    !moonArt ||
+    !crackedMoon ||
+    !fragments?.length ||
     !moonShadow ||
     !moonLight ||
     !moonRedBackground ||
@@ -37,6 +43,10 @@ export function animate(section) {
     !fireGlow
   )
     return;
+
+  const moonCaption = moonScene.querySelector(".moon-caption");
+  const breakCaption = moonScene.querySelector(".moon-break-caption");
+  gsap.set(breakCaption, { autoAlpha: 0 });
 
   gsap.set(moonScene, { autoAlpha: 1 });
   gsap.set([meteorScene, lightningScene, fireScene], {
@@ -56,7 +66,7 @@ export function animate(section) {
     scrollTrigger: {
       trigger: scene,
       start: "top top",
-      end: "+=400%",
+      end: "+=480%",
       scrub: true,
       pin: true,
       anticipatePin: 1,
@@ -71,8 +81,24 @@ export function animate(section) {
       { scale: 1, opacity: 1, duration: 1 },
     )
     .to(moonShadow, { opacity: 1, duration: 1 })
-    .to(moonLight, { opacity: 1, duration: 1.9 })
-    .to(moonRedBackground, { opacity: 1, duration: 1 }, "<0.45");
+    .addLabel("redFade")
+    .to(moonRedBackground, { opacity: 1, duration: 3, ease: "none" }, "redFade")
+    .addLabel("moonBreak", "redFade+=1.5")
+    .set(moonCaption, { autoAlpha: 0 }, "moonBreak")
+    .set(breakCaption, { autoAlpha: 1 }, "moonBreak")
+    .to([moonArt, moonShadow], { opacity: 0, duration: 0.8 }, "moonBreak")
+    .to(crackedMoon, { opacity: 1, duration: 0.8 }, "moonBreak")
+    .addLabel("moonShatters", "moonBreak+=1.5")
+    .set(crackedMoon, { opacity: 0 }, "moonShatters")
+    .set(fragments, { opacity: 1 }, "moonShatters")
+    .to(fragments, {
+      x: (i) => moon.clientWidth * [0.4, -0.45, -0.23, -0.35, 0.48, 0.27][i],
+      y: (i) => moon.clientHeight * [0.5, -0.25, 0.55, 0.24, 0.3, -0.32][i],
+      opacity: 0,
+      duration: 3,
+      ease: "power1.in",
+    }, "moonShatters")
+    .to(moonLight, { opacity: 1, duration: 4.5 }, "moonBreak");
 
   timeline
     .to(meteorScene, { autoAlpha: 1, duration: 0.7 })
