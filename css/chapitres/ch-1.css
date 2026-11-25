@@ -1,12 +1,121 @@
-
 #le-royaume-sous-la-lune {
   min-height: 100vh;
 }
 
-.intro > h1 {
+.intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #30305e;
+}
+
+.intro-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  isolation: isolate;
+}
+
+.intro-moon,
+.intro-bamboo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-moon {
+  z-index: 1;
+  object-fit: contain;
+  width: 70%;
+  height: 50%;
+  left: 15%;
+  top: 25%;
+  padding: 0;
+  object-position: center;
+}
+
+.intro-bamboo {
+  z-index: 4;
+  inset: -8% -4%;
+  width: 108%;
+  height: 116%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.intro-fish {
+  position: absolute;
+  z-index: 3;
+  width: 50%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-fish-right {
+  right: 21%;
+  top: 28%;
+}
+
+.intro-fish-left {
+  left: 20%;
+  bottom: 20%;
+}
+
+.intro h1 {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  width: 92%;
   margin: 0;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: "Spell of Asia", serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1;
   text-align: center;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  text-shadow: 0 4px 24px rgba(16, 16, 45, 0.6);
+}
+
+.intro-text {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  width: min(82vw, 760px);
+  margin: 0;
+  translate: -50% 0;
+  color: #fff;
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
+  line-height: 1.45;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(16, 16, 45, 0.75);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.intro-text:first-of-type {
+  top: 76%;
+}
+
+.intro-text:last-of-type {
+  top: 80%;
+}
+
+.intro + .background-gradient {
+  margin-top: -5px;
+}
+
+.background-gradient {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 30vh;
+  margin-bottom: -5px;
+  background: linear-gradient(180deg, #30305e 0%, #CCD6A7 100%);
 }
 
 .parallax-container {
@@ -16,6 +125,22 @@
   isolation: isolate;
   touch-action: pan-y;
 }
+
+.parallax-container::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  height: 18%;
+  background: linear-gradient(
+    to bottom,
+    rgba(204, 214, 167, 0.85) 0%,
+    rgba(204, 214, 167, 0.45) 35%,
+    rgba(204, 214, 167, 0) 100%
+  );
+}
+
+
 
 .royaume-texts {
   position: absolute;
