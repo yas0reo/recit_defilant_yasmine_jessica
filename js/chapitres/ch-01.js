@@ -5,25 +5,39 @@ export function animateIntro() {
   const intro = document.querySelector(".intro");
   if (!intro) return;
 
+  const scene = intro.querySelector(".intro-scene");
   const moon = intro.querySelector(".intro-moon");
   const bamboo = intro.querySelector(".intro-bamboo");
+  const fishRight = intro.querySelector(".intro-fish-right");
+  const fishLeft = intro.querySelector(".intro-fish-left");
   const title = intro.querySelector("h1");
-  if (!moon || !bamboo || !title) return;
+  const textItems = [...intro.querySelectorAll(".intro-text")];
+
+  if (!scene || !moon || !bamboo || !fishRight || !fishLeft || !title || textItems.length < 2) return;
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  gsap.set(fishRight, { opacity: 0, y: -180 });
+  gsap.set(fishLeft, { opacity: 0, y: 180 });
+  gsap.set(textItems, { opacity: 0, y: 24 });
 
   gsap.timeline({
     scrollTrigger: {
       trigger: intro,
       start: "top top",
-      end: "bottom top",
+      end: "+=260%",
       scrub: true,
+      pin: true,
+      anticipatePin: 1,
       invalidateOnRefresh: true,
     },
   })
-    .to(moon, { yPercent: 18, scale: 1.08, ease: "none" }, 0)
-    .to(bamboo, { yPercent: 8, scale: 1.12, ease: "none" }, 0)
-    .to(title, { y: 80, autoAlpha: 0.85, ease: "none" }, 0);
+    .to(title, { y: 80, autoAlpha: 0, ease: "none" }, 0)
+    .to(fishRight, { opacity: 1, y: 0, ease: "none" }, 0.08)
+    .to(fishLeft, { opacity: 1, y: 0, ease: "none" }, 0.08)
+    .to(textItems[0], { opacity: 1, y: 0, ease: "none" }, 0.48)
+    .to(textItems[1], { opacity: 1, y: 0, ease: "none" }, 0.66)
+    .to([moon, bamboo], { yPercent: 3, ease: "none" }, 0.66);
 }
 
 export function createMedia(chapter) {
