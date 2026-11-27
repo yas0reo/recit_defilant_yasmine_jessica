@@ -80,11 +80,11 @@
     inset-inline: 0;
     z-index: 6;
     width: fit-content;
-    max-width: 90%;
+    max-width: min(90%, 55rem);
     margin: 0 auto;
     padding: 0.5em 0.9em;
     border-radius: 0.5rem;
-    font-size: clamp(1rem, 2.4vw, 1.5rem);
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
     text-align: center;
   }
 
