@@ -1,4 +1,6 @@
 #le-silence-eternel {
+	position: relative;
+	min-height: 100vh;
 	background-color: #100F15;
 }
 
@@ -8,11 +10,33 @@
 }
 
 
+.chains,
+.trapped {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 100%;
+	height: auto;
+	transform: translate(-50%, -50%);
+}
+
+
 .chains {
-	z-index: 1;
+	z-index: 2;
 }
 
 
 .trapped {
-	z-index: 2;
+	z-index: 1;
 }
+
+.trapped-text {
+	position: relative;
+	z-index: 3;
+	margin: 0 auto;
+	padding-top: 5vh;
+	font-size: 20px;
+	color: #fff;
+	text-align: center;
+}
+

@@ -30,7 +30,7 @@
   grid-template-columns: minmax(280px, 45%) minmax(0, 1fr);
 }
 
-.recolte{
+.recolte {
   width: 110vh;
   max-height: 90vh;
   height: auto;
