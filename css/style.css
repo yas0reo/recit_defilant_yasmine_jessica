@@ -4,30 +4,86 @@
 @import url("chapitres/ch-4.css");
 @import url("chapitres/ch-5.css");
 @import url("chapitres/ch-6.css");
- 
+
 @font-face {
   font-family: "Spell of Asia";
   src: url("../assets/fonts/Spell of Asia.ttf") format("truetype");
   font-display: swap;
 }
- 
+
 @font-face {
   font-family: "Gyosho";
   src: url("../assets/fonts/Gyosho.ttf") format("truetype");
   font-display: swap;
 }
- 
+
 body {
   margin: 0;
   font-family: "Gyosho", serif;
 }
 
- 
+.intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #30305e;
+}
+
+.intro-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  isolation: isolate;
+}
+
+.intro-moon,
+.intro-bamboo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.intro-moon {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center 62%;
+  padding: 12vh 20vw 8vh;
+  box-sizing: border-box;
+  opacity: 0.95;
+}
+
+.intro-bamboo {
+  z-index: 2;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+}
+
+.intro h1 {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  width: 92%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: "Spell of Asia", serif;
+  font-size: clamp(3.25rem, 9vw, 8rem);
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 4px 24px rgba(16, 16, 45, 0.6);
+}
+
 .chapitre > h2 {
   margin: 0;
   padding-block: 0.75rem;
 }
- 
+
 .chapter-title {
   position: absolute;
   inset: 0;
@@ -36,7 +92,7 @@ body {
   place-items: center;
   pointer-events: none;
 }
- 
+
 .chapter-title h2 {
   font-family: "Spell of Asia", serif;
   font-size: clamp(2.5rem, 4vw, 3rem);
@@ -44,4 +100,60 @@ body {
   margin: 0;
   padding: 1rem;
   text-align: center;
+}
+
+[v-cloak] {
+  display: none;
+}
+
+.chapitres-nav {
+  position: fixed;
+  top: 50%;
+  right: 1rem;
+  z-index: 100;
+  max-width: 12rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  transform: translateY(-50%);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(24, 19, 44, 0.85);
+}
+
+.chapitres-nav ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #fff;
+}
+
+.chapitres-nav li + li {
+  margin-top: 0.6rem;
+}
+
+.chapitres-nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.chapitres-nav a.actif {
+  color: #f4df9e;
+  text-decoration: underline;
+}
+
+.chapitres-nav a:focus-visible {
+  outline: 2px solid #f4df9e;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .chapitres-nav {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+    max-width: 65vw;
+  }
+
+  .chapitres-nav li:has(a:not(.actif)) {
+    display: none;
+  }
 }
