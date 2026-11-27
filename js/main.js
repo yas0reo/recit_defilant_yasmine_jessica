@@ -1,9 +1,11 @@
+import { createProgressBar } from "./progression.js";
 import { animateIntro, animate as animateRoyaume } from "./chapitres/ch-01.js";
 import { animate as animateDivine } from "./chapitres/ch-02.js";
 import { animate as animateCataclysme } from "./chapitres/ch-03.js";
 import { animate as animateRefuge } from "./chapitres/ch-04.js";
 import { animate as animatePunition } from "./chapitres/ch-05.js";
 import { createNavigation } from "./navigation.js";
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,3 +50,5 @@ createNavigation([
     titre: "Le silence éternel",
   },
 ]);
+
+createProgressBar();

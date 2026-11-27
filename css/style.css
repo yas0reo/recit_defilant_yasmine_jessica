@@ -89,15 +89,16 @@ body {
   outline-offset: 4px;
 }
 
-@media (max-width: 768px) {
-  .chapitres-nav {
-    top: auto;
-    bottom: 1rem;
-    transform: none;
-    max-width: 65vw;
-  }
-
-  .chapitres-nav li:has(a:not(.actif)) {
-    display: none;
-  }
+.progression {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 6px;
+  background: #f4df9e;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
 }
+ 
