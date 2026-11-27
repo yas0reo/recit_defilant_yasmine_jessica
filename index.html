@@ -1,436 +1,266 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Notre récit</title>
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <div id="navigation" v-cloak>
-      <nav class="chapitres-nav" aria-label="Navigation des chapitres">
-        <ol>
-          <li v-for="(chapter, index) in chapters" :key="chapter.id">
-            <a
-              :href="'#' + chapter.id"
-              :class="{ actif: index === activeChapterIndex }"
-              :aria-current="index === activeChapterIndex ? 'location' : null"
-              @click.prevent="goTo(chapter.id)"
-            >
-              {{ chapter.titre }}
-            </a>
-          </li>
-        </ol>
-      </nav>
-    </div>
 
-    <main id="recit">
-      <!-- CHAPITRE 1 — LE ROYAUME SOUS LA LUNE -->
-      <section class="intro">
-        <div class="intro-scene">
-          <img
-            src="assets/img/chapitres/desktop/1/Moon 1.png"
-            class="intro-moon"
-            alt=""
-          />
-          <img
-            src="assets/img/chapitres/desktop/1/bamboos.png"
-            class="intro-bamboo"
-            alt=""
-          />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notre récit</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
 
-          <img
-            src="assets/img/chapitres/desktop/1/fish right.png"
-            class="intro-fish intro-fish-right"
-            alt=""
-          />
-          <img
-            src="assets/img/chapitres/desktop/1/fish left.png"
-            class="intro-fish intro-fish-left"
-            alt=""
-          />
+<body>
+  <div id="navigation" v-cloak>
+    <nav class="chapitres-nav" aria-label="Navigation des chapitres">
+      <ol>
+        <li v-for="(chapter, index) in chapters" :key="chapter.id">
+          <a :href="'#' + chapter.id" :class="{ actif: index === activeChapterIndex }"
+            :aria-current="index === activeChapterIndex ? 'location' : null" @click.prevent="goTo(chapter.id)">
+            {{ chapter.titre }}
+          </a>
+        </li>
+      </ol>
+    </nav>
+  </div>
 
-          <h1>L'envoyée divine</h1>
-          <p class="intro-text">Il y a très très longtemps..</p>
-          <p class="intro-text">
-            Une lune lumineuse se suspendait haut dans le ciel, enveloppée d'un
-            léger voile de brume, faisant scintiller les étoiles qui
-            l'entouraient et donnant à la nuit une atmosphère mystérieuse et
-            envoûtante.
+  <div id="barre-progression" v-cloak>
+    <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }" aria-hidden="true"></div>
+  </div>
+
+
+
+
+
+  <main id="recit">
+    <!-- CHAPITRE 1 — LE ROYAUME SOUS LA LUNE -->
+    <section class="intro">
+      <div class="intro-scene">
+        <img src="assets/img/chapitres/desktop/1/Moon 1.png" class="intro-moon" alt="" />
+        <img src="assets/img/chapitres/desktop/1/bamboos.png" class="intro-bamboo" alt="" />
+
+        <img src="assets/img/chapitres/desktop/1/fish right.png" class="intro-fish intro-fish-right" alt="" />
+        <img src="assets/img/chapitres/desktop/1/fish left.png" class="intro-fish intro-fish-left" alt="" />
+
+        <h1>L'envoyée divine</h1>
+        <p class="intro-text">Il y a très très longtemps..</p>
+        <p class="intro-text">
+          Une lune lumineuse se suspendait haut dans le ciel, enveloppée d'un
+          léger voile de brume, faisant scintiller les étoiles qui
+          l'entouraient et donnant à la nuit une atmosphère mystérieuse et
+          envoûtante.
+        </p>
+      </div>
+    </section>
+
+    <section class="background-gradient"></section>
+
+    <section class="chapitre" id="le-royaume-sous-la-lune">
+      <div class="parallax-container">
+        <div class="royaume-texts">
+          <p>
+            Baignée par sa lumière, il y avait une ancienne nation appelée
+            xxxxx.
+          </p>
+          <p>Xxx était le foyer d'un envoyé divin</p>
+          <p>qui offrait les bienfaits de la nature à la terre.</p>
+        </div>
+        <!-- Background -->
+        <img src="assets/img/chapitres/desktop/1/Layer 5.png" class="parallax-layer layer-background"
+          data-parallax-depth="4" alt="" />
+
+        <!-- Back elements -->
+        <img src="assets/img/chapitres/desktop/1/Layer 4.png" class="parallax-layer layer-mountains"
+          data-parallax-depth="8" alt="" />
+
+        <!-- Middle elements -->
+        <img src="assets/img/chapitres/desktop/1/Layer 3.png" class="parallax-layer layer-city" data-parallax-depth="12"
+          alt="" />
+
+        <!-- Main subject -->
+        <img src="assets/img/chapitres/desktop/1/Layer 2.png" class="parallax-layer layer-mountain"
+          data-parallax-depth="16" alt="" />
+
+        <!-- Foreground elements -->
+        <img src="assets/img/chapitres/desktop/1/Layer 1.png" class="parallax-layer layer-foreground"
+          data-parallax-depth="20" alt="" />
+      </div>
+    </section>
+
+    <!-- CHAPITRE 2 — L'ENVOYEE DIVINE -->
+    <section class="chapitre" id="lenvoyee-divine">
+      <div class="divine-layout">
+        <h1>chapitre 2</h1>
+        <div class="divine-row divine-row-right">
+          <p class="text-left">
+            elle leur a appris comment éplucher le chanvre et filer la soie :
+            filer du fil et tisser du tissu..
+          </p>
+          <img src="assets/img/chapitres/desktop/2/cadre1.png" class="recolte" alt="" />
+        </div>
+
+        <div class="divine-row divine-row-left">
+          <img src="assets/img/chapitres/desktop/2/cadre2.png" class="vetements" alt="" />
+          <p class="text-right">
+            Et cultiver des céréales et des haricots : millet, riz et bien
+            plus encore.
           </p>
         </div>
-      </section>
-
-      <section class="background-gradient"></section>
-
-      <section class="chapitre" id="le-royaume-sous-la-lune">
-        <div class="parallax-container">
-          <div class="royaume-texts">
-            <p>
-              Baignée par sa lumière, il y avait une ancienne nation appelée
-              xxxxx.
-            </p>
-            <p>Xxx était le foyer d'un envoyé divin</p>
-            <p>qui offrait les bienfaits de la nature à la terre.</p>
+      </div>
+    </section>
+    <!-- CHAPITRE 3 : LE CATACLYSME -->
+    <section class="chapitre" id="le-cataclysme">
+      <h2>Le cataclysme</h2>
+      <div class="cataclysm-scene">
+        <div class="moon-scene">
+          <div class="moon-red-background" aria-hidden="true"></div>
+          <img class="moon-light" src="assets/img/chapitres/desktop/3/Light-behind mon.png" alt="" />
+          <div class="moon">
+            <img class="moon-art" src="assets/img/chapitres/desktop/3/Moon.png" alt="La lune" />
+            <img class="moon-shadow" src="assets/img/chapitres/desktop/3/Shadow moon.png" alt="" />
+            <img class="moon-cracked" src="assets/img/chapitres/desktop/3/moonCrack.PNG" alt="" />
+            <div class="moon-fragments" aria-hidden="true">
+              <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack1.PNG" alt="" />
+              <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack2.PNG" alt="" />
+              <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack3.PNG" alt="" />
+              <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack4.PNG" alt="" />
+              <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack5.PNG" alt="" />
+              <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack.PNG" alt="" />
+            </div>
           </div>
-          <!-- Background -->
-          <img
-            src="assets/img/chapitres/desktop/1/Layer 5.png"
-            class="parallax-layer layer-background"
-            data-parallax-depth="4"
-            alt=""
-          />
-
-          <!-- Back elements -->
-          <img
-            src="assets/img/chapitres/desktop/1/Layer 4.png"
-            class="parallax-layer layer-mountains"
-            data-parallax-depth="8"
-            alt=""
-          />
-
-          <!-- Middle elements -->
-          <img
-            src="assets/img/chapitres/desktop/1/Layer 3.png"
-            class="parallax-layer layer-city"
-            data-parallax-depth="12"
-            alt=""
-          />
-
-          <!-- Main subject -->
-          <img
-            src="assets/img/chapitres/desktop/1/Layer 2.png"
-            class="parallax-layer layer-mountain"
-            data-parallax-depth="16"
-            alt=""
-          />
-
-          <!-- Foreground elements -->
-          <img
-            src="assets/img/chapitres/desktop/1/Layer 1.png"
-            class="parallax-layer layer-foreground"
-            data-parallax-depth="20"
-            alt=""
-          />
+          <p class="cataclysm-caption moon-caption">Mais un jour, le destin du royaume bascula. Haut dans le ciel, une
+            fissure déchira la surface de la lune.</p>
+          <p class="cataclysm-caption moon-break-caption">L’envoyée leva les yeux et la vit se briser, ses fragments
+            s’éparpillant dans une lumière inquiétante. Bientôt, le ciel vira au rouge.</p>
         </div>
-      </section>
+        <div class="meteor-scene">
+          <img class="meteor meteor-1" src="assets/img/chapitres/desktop/3/feux1.png" alt="" />
+          <img class="meteor meteor-2" src="assets/img/chapitres/desktop/3/feux2.png" alt="" />
+          <img class="meteor meteor-3" src="assets/img/chapitres/desktop/3/feux3.png" alt="" />
+          <img class="meteor meteor-4" src="assets/img/chapitres/desktop/3/feux4.png" alt="" />
+          <img class="meteor meteor-5" src="assets/img/chapitres/desktop/3/feux5.png" alt="" />
+          <img class="meteor meteor-6" src="assets/img/chapitres/desktop/3/feux6.png" alt="" />
+          <img class="meteor-observer" src="assets/img/chapitres/desktop/3/characterOnRock.png"
+            alt="Le personnage observe les boules de feu depuis un rocher" />
+          <div class="meteor-flash"></div>
+          <p class="cataclysm-caption">Des boules de feu traversèrent les nuages et s’abattirent sur la nation. Depuis
+            son rocher, elle regarda les villages disparaître sous les impacts.</p>
+        </div>
+        <div class="lightning-scene">
+          <img class="lightning lightning-left" src="assets/img/chapitres/desktop/3/Lightning1.png" alt="" />
+          <img class="lightning lightning-right" src="assets/img/chapitres/desktop/3/Lightning2.png" alt="" />
+          <img class="lightning" src="assets/img/chapitres/desktop/3/Lightning3.png" alt="" />
+          <img class="lightning" src="assets/img/chapitres/desktop/3/Lightning.png" alt="" />
+          <div class="lightning-flash"></div>
+        </div>
+        <div class="fire-scene">
+          <img class="village" src="assets/img/chapitres/desktop/3/houses.PNG" alt="Les maisons du village" />
+          <img class="fire-wall" src="assets/img/chapitres/desktop/3/BigFire.png" alt="" />
+          <div class="fire-glow"></div>
+          <p class="cataclysm-caption">Les flammes gagnèrent les rues, puis les maisons, sans épargner les foyers
+            qu’elle connaissait si bien. Autour d’elle, les habitants fuyaient. Devant la destruction de son peuple,
+            l’envoyée comprit qu’elle devait agir.</p>
+        </div>
+      </div>
+    </section>
+    <!-- CHAPITRE 4 — LE DERNIER REFUGE -->
+    <section class="chapitre" id="le-dernier-refuge">
+      <div class="refuge-stage">
+        <div class="chapter-title">
+          <h2>Le dernier refuge</h2>
+        </div>
+        <p class="refuge-caption">Incapable de supporter davantage la souffrance des habitants, l’envoyée descendit
+          parmi les ruines. Elle rassembla les survivants qu’elle rencontrait et les abrita du feu, utilisant ses
+          pouvoirs pour leur ouvrir un passage. Derrière eux, leur ancienne vie disparaissait dans la fumée. Devant eux
+          s’étendait une terre inconnue.</p>
+        <p class="refuge-caption">L’envoyée prit la tête du groupe et les guida à travers les montagnes, jusqu’à un
+          endroit où ils pourraient enfin se reposer. Là, ils trouveraient de quoi reconstruire leurs maisons et
+          reprendre leurs cultures. Elle savait pourtant que cette décision aurait un prix. En les sauvant, elle avait
+          défié la volonté du ciel.</p>
 
-      <!-- CHAPITRE 2 — L'ENVOYEE DIVINE -->
-      <section class="chapitre" id="lenvoyee-divine">
-        <div class="divine-layout">
-          <h1>chapitre 2</h1>
-          <div class="divine-row divine-row-right">
-            <p class="text-left">
-              elle leur a appris comment éplucher le chanvre et filer la soie :
-              filer du fil et tisser du tissu..
-            </p>
-            <img
-              src="assets/img/chapitres/desktop/2/cadre1.png"
-              class="recolte"
-              alt=""
-            />
+        <div class="refuge-scene-1">
+          <div class="refuge-landscape refuge-clouds">
+            <img src="assets/img/chapitres/desktop/4/clouds lines.webp" alt="" />
+            <img src="assets/img/chapitres/desktop/4/clouds lines.webp" alt="" />
           </div>
-
-          <div class="divine-row divine-row-left">
-            <img
-              src="assets/img/chapitres/desktop/2/cadre2.png"
-              class="vetements"
-              alt=""
-            />
-            <p class="text-right">
-              Et cultiver des céréales et des haricots : millet, riz et bien
-              plus encore.
-            </p>
+          <div class="refuge-landscape refuge-ground">
+            <img src="assets/img/chapitres/desktop/4/mountain lines.webp" alt="" />
+            <img src="assets/img/chapitres/desktop/4/mountain lines.webp" alt="" />
           </div>
         </div>
-      </section>
-      <!-- CHAPITRE 3 : LE CATACLYSME -->
-      <section class="chapitre" id="le-cataclysme">
-        <h2>Le cataclysme</h2>
-        <div class="cataclysm-scene">
-          <div class="moon-scene">
-            <div class="moon-red-background" aria-hidden="true"></div>
-            <img
-              class="moon-light"
-              src="assets/img/chapitres/desktop/3/Light-behind mon.png"
-              alt=""
-            />
-            <div class="moon">
-              <img
-                class="moon-art"
-                src="assets/img/chapitres/desktop/3/Moon.png"
-                alt="La lune"
-              />
-              <img
-                class="moon-shadow"
-                src="assets/img/chapitres/desktop/3/Shadow moon.png"
-                alt=""
-              />
-              <img
-                class="moon-cracked"
-                src="assets/img/chapitres/desktop/3/moonCrack.PNG"
-                alt=""
-              />
-              <div class="moon-fragments" aria-hidden="true">
-                <img
-                  class="moon-fragment"
-                  src="assets/img/chapitres/desktop/3/crack1.PNG"
-                  alt=""
-                />
-                <img
-                  class="moon-fragment"
-                  src="assets/img/chapitres/desktop/3/crack2.PNG"
-                  alt=""
-                />
-                <img
-                  class="moon-fragment"
-                  src="assets/img/chapitres/desktop/3/crack3.PNG"
-                  alt=""
-                />
-                <img
-                  class="moon-fragment"
-                  src="assets/img/chapitres/desktop/3/crack4.PNG"
-                  alt=""
-                />
-                <img
-                  class="moon-fragment"
-                  src="assets/img/chapitres/desktop/3/crack5.PNG"
-                  alt=""
-                />
-                <img
-                  class="moon-fragment"
-                  src="assets/img/chapitres/desktop/3/crack.PNG"
-                  alt=""
-                />
-              </div>
-            </div>
-            <p class="cataclysm-caption moon-caption">Mais un jour, le destin du royaume bascula. Haut dans le ciel, une fissure déchira la surface de la lune.</p>
-            <p class="cataclysm-caption moon-break-caption">L’envoyée leva les yeux et la vit se briser, ses fragments s’éparpillant dans une lumière inquiétante. Bientôt, le ciel vira au rouge.</p>
+
+        <div class="refuge-scene-2">
+          <div class="refuge-landscape refuge-clouds">
+            <img src="assets/img/chapitres/desktop/4/clouds lines.webp" alt="" />
+            <img src="assets/img/chapitres/desktop/4/clouds lines.webp" alt="" />
           </div>
-          <div class="meteor-scene">
-            <img
-              class="meteor meteor-1"
-              src="assets/img/chapitres/desktop/3/feux1.png"
-              alt=""
-            />
-            <img
-              class="meteor meteor-2"
-              src="assets/img/chapitres/desktop/3/feux2.png"
-              alt=""
-            />
-            <img
-              class="meteor meteor-3"
-              src="assets/img/chapitres/desktop/3/feux3.png"
-              alt=""
-            />
-            <img
-              class="meteor meteor-4"
-              src="assets/img/chapitres/desktop/3/feux4.png"
-              alt=""
-            />
-            <img
-              class="meteor meteor-5"
-              src="assets/img/chapitres/desktop/3/feux5.png"
-              alt=""
-            />
-            <img
-              class="meteor meteor-6"
-              src="assets/img/chapitres/desktop/3/feux6.png"
-              alt=""
-            />
-            <img
-              class="meteor-observer"
-              src="assets/img/chapitres/desktop/3/characterOnRock.png"
-              alt="Le personnage observe les boules de feu depuis un rocher"
-            />
-            <div class="meteor-flash"></div>
-            <p class="cataclysm-caption">Des boules de feu traversèrent les nuages et s’abattirent sur la nation. Depuis son rocher, elle regarda les villages disparaître sous les impacts.</p>
+          <div class="refuge-landscape refuge-ground">
+            <img src="assets/img/chapitres/desktop/4/mountain lines.webp" alt="" />
+            <img src="assets/img/chapitres/desktop/4/mountain lines.webp" alt="" />
           </div>
-          <div class="lightning-scene">
-            <img
-              class="lightning lightning-left"
-              src="assets/img/chapitres/desktop/3/Lightning1.png"
-              alt=""
-            />
-            <img
-              class="lightning lightning-right"
-              src="assets/img/chapitres/desktop/3/Lightning2.png"
-              alt=""
-            />
-            <img
-              class="lightning"
-              src="assets/img/chapitres/desktop/3/Lightning3.png"
-              alt=""
-            />
-            <img
-              class="lightning"
-              src="assets/img/chapitres/desktop/3/Lightning.png"
-              alt=""
-            />
-            <div class="lightning-flash"></div>
-          </div>
-          <div class="fire-scene">
-            <img
-              class="village"
-              src="assets/img/chapitres/desktop/3/houses.PNG"
-              alt="Les maisons du village"
-            />
-            <img
-              class="fire-wall"
-              src="assets/img/chapitres/desktop/3/BigFire.png"
-              alt=""
-            />
-            <div class="fire-glow"></div>
-            <p class="cataclysm-caption">Les flammes gagnèrent les rues, puis les maisons, sans épargner les foyers qu’elle connaissait si bien. Autour d’elle, les habitants fuyaient. Devant la destruction de son peuple, l’envoyée comprit qu’elle devait agir.</p>
-          </div>
+          <img class="goddess-guide-image" src="assets/img/chapitres/desktop/4/character-pointer.webp"
+            alt="La déesse indique la route" />
         </div>
-      </section>
-      <!-- CHAPITRE 4 — LE DERNIER REFUGE -->
-      <section class="chapitre" id="le-dernier-refuge">
-        <div class="refuge-stage">
-          <div class="chapter-title"><h2>Le dernier refuge</h2></div>
-          <p class="refuge-caption">Incapable de supporter davantage la souffrance des habitants, l’envoyée descendit parmi les ruines. Elle rassembla les survivants qu’elle rencontrait et les abrita du feu, utilisant ses pouvoirs pour leur ouvrir un passage. Derrière eux, leur ancienne vie disparaissait dans la fumée. Devant eux s’étendait une terre inconnue.</p>
-          <p class="refuge-caption">L’envoyée prit la tête du groupe et les guida à travers les montagnes, jusqu’à un endroit où ils pourraient enfin se reposer. Là, ils trouveraient de quoi reconstruire leurs maisons et reprendre leurs cultures. Elle savait pourtant que cette décision aurait un prix. En les sauvant, elle avait défié la volonté du ciel.</p>
-
-          <div class="refuge-scene-1">
-            <div class="refuge-landscape refuge-clouds">
-              <img
-                src="assets/img/chapitres/desktop/4/clouds lines.webp"
-                alt=""
-              />
-              <img
-                src="assets/img/chapitres/desktop/4/clouds lines.webp"
-                alt=""
-              />
-            </div>
-            <div class="refuge-landscape refuge-ground">
-              <img
-                src="assets/img/chapitres/desktop/4/mountain lines.webp"
-                alt=""
-              />
-              <img
-                src="assets/img/chapitres/desktop/4/mountain lines.webp"
-                alt=""
-              />
-            </div>
+      </div>
+    </section>
+    <!-- CHAPITRE 5 — LE PRIX À PAYER -->
+    <section class="chapitre" id="le-prix-a-payer">
+      <div class="punishment-main-scene">
+        <div class="punishment-stage">
+          <div class="punishment-stars">
+            <img class="punishment-character" src="assets/img/chapitres/desktop/3/characterOnRock.png"
+              alt="La déesse sur son rocher face aux divins" />
+            <header class="chapter-title">
+              <h2>Le prix à payer</h2>
+            </header>
+            <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileLeft.PNG" alt="" />
+            <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileBig.PNG" alt="" />
+            <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileRight.PNG" alt="" />
+            <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoilesSmoll.PNG" alt="" />
           </div>
-
-          <div class="refuge-scene-2">
-            <div class="refuge-landscape refuge-clouds">
-              <img
-                src="assets/img/chapitres/desktop/4/clouds lines.webp"
-                alt=""
-              />
-              <img
-                src="assets/img/chapitres/desktop/4/clouds lines.webp"
-                alt=""
-              />
-            </div>
-            <div class="refuge-landscape refuge-ground">
-              <img
-                src="assets/img/chapitres/desktop/4/mountain lines.webp"
-                alt=""
-              />
-              <img
-                src="assets/img/chapitres/desktop/4/mountain lines.webp"
-                alt=""
-              />
-            </div>
-            <img
-              class="goddess-guide-image"
-              src="assets/img/chapitres/desktop/4/character-pointer.webp"
-              alt="La déesse indique la route"
-            />
+          <div class="punishment-portrait">
+            <img class="punishment-art punishment-eye" src="assets/img/chapitres/desktop/5/eye.PNG"
+              alt="Le regard de la déesse" />
+            <img class="punishment-art punishment-tear-start" src="assets/img/chapitres/desktop/5/larmeEye.PNG"
+              alt="" />
+            <img class="punishment-art punishment-tears" src="assets/img/chapitres/desktop/5/larmes.PNG" alt="" />
+            <img class="punishment-art punishment-drop" src="assets/img/chapitres/desktop/5/goute.PNG" alt="" />
           </div>
+          <div class="darkness-overlay" aria-hidden="true"></div>
+          <p class="punishment-caption">Les divins avaient observé ses actes. Dans le ciel, leurs étoiles se
+            rassemblèrent au-dessus de l’envoyée, qui se tenait seule sur son rocher. Elle avait soustrait des vies au
+            destin qu’ils avaient imposé, et leur colère exigeait une punition.</p>
+          <p class="punishment-caption">L’envoyée leva les yeux vers eux. Une larme glissa sur son visage tandis que
+            leur jugement tombait. Pour avoir défié le ciel, elle serait enfermée dans une prison céleste, condamnée à
+            ne plus jamais voir la lumière du jour.</p>
+          <p class="punishment-caption">Son regard se ferma lentement. Autour d’elle, les étoiles s’effacèrent, et
+            l’obscurité engloutit les dernières couleurs du monde.</p>
         </div>
-      </section>
-      <!-- CHAPITRE 5 — LE PRIX À PAYER -->
-      <section class="chapitre" id="le-prix-a-payer">
-        <div class="punishment-main-scene">
-          <div class="punishment-stage">
-            <div class="punishment-stars">
-              <img
-                class="punishment-character"
-                src="assets/img/chapitres/desktop/3/characterOnRock.png"
-                alt="La déesse sur son rocher face aux divins"
-              />
-              <header class="chapter-title"><h2>Le prix à payer</h2></header>
-              <img
-                class="punishment-art punishment-star"
-                src="assets/img/chapitres/desktop/5/etoileLeft.PNG"
-                alt=""
-              />
-              <img
-                class="punishment-art punishment-star"
-                src="assets/img/chapitres/desktop/5/etoileBig.PNG"
-                alt=""
-              />
-              <img
-                class="punishment-art punishment-star"
-                src="assets/img/chapitres/desktop/5/etoileRight.PNG"
-                alt=""
-              />
-              <img
-                class="punishment-art punishment-star"
-                src="assets/img/chapitres/desktop/5/etoilesSmoll.PNG"
-                alt=""
-              />
-            </div>
-            <div class="punishment-portrait">
-              <img
-                class="punishment-art punishment-eye"
-                src="assets/img/chapitres/desktop/5/eye.PNG"
-                alt="Le regard de la déesse"
-              />
-              <img
-                class="punishment-art punishment-tear-start"
-                src="assets/img/chapitres/desktop/5/larmeEye.PNG"
-                alt=""
-              />
-              <img
-                class="punishment-art punishment-tears"
-                src="assets/img/chapitres/desktop/5/larmes.PNG"
-                alt=""
-              />
-              <img
-                class="punishment-art punishment-drop"
-                src="assets/img/chapitres/desktop/5/goute.PNG"
-                alt=""
-              />
-            </div>
-            <div class="darkness-overlay" aria-hidden="true"></div>
-            <p class="punishment-caption">Les divins avaient observé ses actes. Dans le ciel, leurs étoiles se rassemblèrent au-dessus de l’envoyée, qui se tenait seule sur son rocher. Elle avait soustrait des vies au destin qu’ils avaient imposé, et leur colère exigeait une punition.</p>
-            <p class="punishment-caption">L’envoyée leva les yeux vers eux. Une larme glissa sur son visage tandis que leur jugement tombait. Pour avoir défié le ciel, elle serait enfermée dans une prison céleste, condamnée à ne plus jamais voir la lumière du jour.</p>
-            <p class="punishment-caption">Son regard se ferma lentement. Autour d’elle, les étoiles s’effacèrent, et l’obscurité engloutit les dernières couleurs du monde.</p>
-          </div>
-        </div>
-      </section>
-      <!-- CHAPITRE 6 — lE SILENCE ETERNEL -->
-      <section class="chapitre" id="le-silence-eternel">
-        <img
-          src="assets/img/chapitres/desktop/6/trapped.png"
-          class="trapped"
-          alt=""
-        />
+      </div>
+    </section>
+    <!-- CHAPITRE 6 — lE SILENCE ETERNEL -->
+    <section class="chapitre" id="le-silence-eternel">
 
-        <p>Dans sa prison céleste, l’envoyée ne voyait plus les saisons passer.</p>
-        <p>Aucun matin ne venait interrompre la nuit, aucune voix ne lui parvenait depuis la terre. Elle demeurait seule, condamnée à réfléchir à ses actes pour l’éternité.</p>
-      </section>
+      <img src="assets/img/chapitres/desktop/6/chains.PNG" class="chains" />
 
-      <section class="scene2">
-        <img
-          src="assets/img/chapitres/desktop/6/triste.png"
-          class="triste"
-          alt=""
-        />
-        <p>Dans le silence, elle se souvenait des champs qu’elle avait aidé à cultiver, des étoffes tissées et des familles qu’elle avait guidées vers le refuge.</p>
-        <p>Elle ignorait ce qu’elles étaient devenues. Au cœur de l’obscurité, elle gardait en elle l’image d’un peuple qui avait eu une seconde chance.</p>
-      </section>
-    </main>
+      <img src="assets/img/chapitres/desktop/6/trapped.png" class="trapped" alt="" />
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
-    <script type="module" src="js/main.js"></script>
-  </body>
+      <p>Dans sa prison céleste, l’envoyée ne voyait plus les saisons passer.</p>
+      <p>Aucun matin ne venait interrompre la nuit, aucune voix ne lui parvenait depuis la terre. Elle demeurait seule,
+        condamnée à réfléchir à ses actes pour l’éternité.</p>
+    </section>
+
+    <section class="scene2">
+      <img src="assets/img/chapitres/desktop/6/triste.png" class="triste" alt="" />
+      <p>Dans le silence, elle se souvenait des champs qu’elle avait aidé à cultiver, des étoffes tissées et des
+        familles qu’elle avait guidées vers le refuge.</p>
+      <p>Elle ignorait ce qu’elles étaient devenues. Au cœur de l’obscurité, elle gardait en elle l’image d’un peuple
+        qui avait eu une seconde chance.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+
 </html>

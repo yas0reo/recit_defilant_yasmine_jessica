@@ -1,3 +1,18 @@
 #le-silence-eternel {
 	background-color: #100F15;
 }
+
+
+.scene2 {
+	background-color: #100F15;
+}
+
+
+.chains {
+	z-index: 1;
+}
+
+
+.trapped {
+	z-index: 2;
+}
