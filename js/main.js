@@ -3,6 +3,7 @@ import { animate as animateDivine } from "./chapitres/ch-02.js";
 import { animate as animateCataclysme } from "./chapitres/ch-03.js";
 import { animate as animateRefuge } from "./chapitres/ch-04.js";
 import { animate as animatePunition } from "./chapitres/ch-05.js";
+import { createNavigation } from "./navigation.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,3 +21,30 @@ for (const [id, animate] of chapitres) {
   const section = document.getElementById(id);
   if (section) animate(section);
 }
+
+createNavigation([
+  {
+    id: "le-royaume-sous-la-lune",
+    titre: "Le royaume sous la lune",
+  },
+  {
+    id: "lenvoyee-divine",
+    titre: "L’envoyée divine",
+  },
+  {
+    id: "le-cataclysme",
+    titre: "Le cataclysme",
+  },
+  {
+    id: "le-dernier-refuge",
+    titre: "Le dernier refuge",
+  },
+  {
+    id: "le-prix-a-payer",
+    titre: "Le prix à payer",
+  },
+  {
+    id: "le-silence-eternel",
+    titre: "Le silence éternel",
+  },
+]);
