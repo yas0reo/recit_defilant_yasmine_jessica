@@ -4,19 +4,19 @@
 @import url("chapitres/ch-4.css");
 @import url("chapitres/ch-5.css");
 @import url("chapitres/ch-6.css");
- 
+
 @font-face {
   font-family: "Spell of Asia";
   src: url("../assets/fonts/Spell of Asia.ttf") format("truetype");
   font-display: swap;
 }
- 
+
 @font-face {
   font-family: "Gyosho";
   src: url("../assets/fonts/Gyosho.ttf") format("truetype");
   font-display: swap;
 }
- 
+
 body {
   margin: 0;
   font-family: "Gyosho", serif;
@@ -27,7 +27,7 @@ body {
   margin: 0;
   padding-block: 0.75rem;
 }
- 
+
 .chapter-title {
   position: absolute;
   inset: 0;
@@ -36,7 +36,7 @@ body {
   place-items: center;
   pointer-events: none;
 }
- 
+
 .chapter-title h2 {
   font-family: "Spell of Asia", serif;
   font-size: clamp(2.5rem, 4vw, 3rem);
@@ -44,4 +44,60 @@ body {
   margin: 0;
   padding: 1rem;
   text-align: center;
+}
+
+[v-cloak] {
+  display: none;
+}
+
+.chapitres-nav {
+  position: fixed;
+  top: 50%;
+  right: 1rem;
+  z-index: 100;
+  max-width: 12rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  transform: translateY(-50%);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(24, 19, 44, 0.85);
+}
+
+.chapitres-nav ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #fff;
+}
+
+.chapitres-nav li + li {
+  margin-top: 0.6rem;
+}
+
+.chapitres-nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.chapitres-nav a.actif {
+  color: #f4df9e;
+  text-decoration: underline;
+}
+
+.chapitres-nav a:focus-visible {
+  outline: 2px solid #f4df9e;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .chapitres-nav {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+    max-width: 65vw;
+  }
+
+  .chapitres-nav li:has(a:not(.actif)) {
+    display: none;
+  }
 }
