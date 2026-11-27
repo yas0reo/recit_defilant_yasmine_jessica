@@ -7,6 +7,23 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <div id="navigation" v-cloak>
+      <nav class="chapitres-nav" aria-label="Navigation des chapitres">
+        <ol>
+          <li v-for="(chapter, index) in chapters" :key="chapter.id">
+            <a
+              :href="'#' + chapter.id"
+              :class="{ actif: index === activeChapterIndex }"
+              :aria-current="index === activeChapterIndex ? 'location' : null"
+              @click.prevent="goTo(chapter.id)"
+            >
+              {{ chapter.titre }}
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </div>
+
     <main id="recit">
       <!-- CHAPITRE 1 — LE ROYAUME SOUS LA LUNE -->
       <section class="intro">
@@ -334,18 +351,54 @@
         <div class="punishment-main-scene">
           <div class="punishment-stage">
             <div class="punishment-stars">
-              <img class="punishment-character" src="assets/img/chapitres/desktop/3/characterOnRock.png" alt="La déesse sur son rocher face aux divins" />
+              <img
+                class="punishment-character"
+                src="assets/img/chapitres/desktop/3/characterOnRock.png"
+                alt="La déesse sur son rocher face aux divins"
+              />
               <header class="chapter-title"><h2>Le prix à payer</h2></header>
-              <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileLeft.PNG" alt="" />
-              <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileBig.PNG" alt="" />
-              <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileRight.PNG" alt="" />
-              <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoilesSmoll.PNG" alt="" />
+              <img
+                class="punishment-art punishment-star"
+                src="assets/img/chapitres/desktop/5/etoileLeft.PNG"
+                alt=""
+              />
+              <img
+                class="punishment-art punishment-star"
+                src="assets/img/chapitres/desktop/5/etoileBig.PNG"
+                alt=""
+              />
+              <img
+                class="punishment-art punishment-star"
+                src="assets/img/chapitres/desktop/5/etoileRight.PNG"
+                alt=""
+              />
+              <img
+                class="punishment-art punishment-star"
+                src="assets/img/chapitres/desktop/5/etoilesSmoll.PNG"
+                alt=""
+              />
             </div>
             <div class="punishment-portrait">
-              <img class="punishment-art punishment-eye" src="assets/img/chapitres/desktop/5/eye.PNG" alt="Le regard de la déesse" />
-              <img class="punishment-art punishment-tear-start" src="assets/img/chapitres/desktop/5/larmeEye.PNG" alt="" />
-              <img class="punishment-art punishment-tears" src="assets/img/chapitres/desktop/5/larmes.PNG" alt="" />
-              <img class="punishment-art punishment-drop" src="assets/img/chapitres/desktop/5/goute.PNG" alt="" />
+              <img
+                class="punishment-art punishment-eye"
+                src="assets/img/chapitres/desktop/5/eye.PNG"
+                alt="Le regard de la déesse"
+              />
+              <img
+                class="punishment-art punishment-tear-start"
+                src="assets/img/chapitres/desktop/5/larmeEye.PNG"
+                alt=""
+              />
+              <img
+                class="punishment-art punishment-tears"
+                src="assets/img/chapitres/desktop/5/larmes.PNG"
+                alt=""
+              />
+              <img
+                class="punishment-art punishment-drop"
+                src="assets/img/chapitres/desktop/5/goute.PNG"
+                alt=""
+              />
             </div>
             <div class="darkness-overlay" aria-hidden="true"></div>
           </div>
@@ -371,6 +424,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
     <script type="module" src="js/main.js"></script>
   </body>
 </html>
