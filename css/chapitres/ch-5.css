@@ -80,3 +80,17 @@
     }
   }
 }
+
+#le-prix-a-payer .punishment-caption {
+  position: absolute;
+  top: 7%;
+  inset-inline: 0;
+  z-index: 3;
+  width: fit-content;
+  max-width: min(90%, 55rem);
+  margin: 0 auto;
+  padding: 0.5em 0.9em;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  text-align: center;
+  text-shadow: 0 1px 6px #24172e;
+}
