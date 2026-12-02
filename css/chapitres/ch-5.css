@@ -1,6 +1,6 @@
 #le-prix-a-payer {
   color: #fff;
-  background: #000;
+  background: #100F15;
 
   .punishment-main-scene {
     height: 600vh;
@@ -51,7 +51,7 @@
 
   .darkness-overlay {
     z-index: 2;
-    background: #000;
+    background: #100F15;
     pointer-events: none;
   }
 
