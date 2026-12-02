@@ -1,18 +1,103 @@
 #le-silence-eternel {
+	position: relative;
 	background-color: #100F15;
 }
 
+.silence-stage {
+	position: relative;
+	height: 100vh;
+	height: 100svh;
+	overflow: hidden;
+	background-color: #100F15;
+}
+
+.chapitre-section h1 {
+	margin: 0;
+	color: #fff;
+	font-size: clamp(2.5rem, 7vw, 5rem);
+	text-align: center;
+}
 
 .scene2 {
+	position: relative;
+	display: grid;
+	min-height: 100vh;
+	min-height: 100svh;
+	place-items: center;
+	box-sizing: border-box;
+	overflow: hidden;
 	background-color: #100F15;
+	color: #fff;
 }
 
+.chains,
+.trapped {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	transform: translate(-50%, -50%);
+}
 
 .chains {
+	z-index: 2;
+}
+
+.trapped {
 	z-index: 1;
 }
 
+.chapitre-section {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	pointer-events: none;
+}
 
-.trapped {
-	z-index: 2;
+.trapped-text {
+	position: absolute;
+	right: 8%;
+	bottom: 85%;
+	left: 8%;
+	z-index: 4;
+	margin: 0 auto;
+	max-width: 48rem;
+	font-size: 20px;
+	color: #fff;
+	text-align: center;
+}
+
+.triste {
+	display: block;
+	grid-area: 1 / 1;
+	justify-self: center;
+	align-self: center;
+	width: min(90vw, 42rem);
+	max-height: 65vh;
+	object-fit: contain;
+	transform-origin: center;
+}
+
+.scene2-text {
+	position: absolute;
+	right: 8%;
+	top: clamp(1.5rem, 5vh, 4rem);
+	left: 8%;
+	z-index: 1;
+	margin: 0 auto;
+	max-width: 48rem;
+	font-size: 20px;
+	text-align: center;
+}
+
+.scene2-text p {
+	margin: 0;
+}
+
+.scene2-text p + p {
+	margin-top: 1rem;
 }
