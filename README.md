@@ -1,4 +1,4 @@
-https://yas0reo.github.io/recit_defilant_yasmine_jessica/
+Liens du récit : https://yas0reo.github.io/recit_defilant_yasmine_jessica/
 
 # recitDefilant
 

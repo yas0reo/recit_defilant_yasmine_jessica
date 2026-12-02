@@ -62,4 +62,51 @@ https://www.figma.com/board/fB66VGG2JIyYgtb9sTI1PF/Brainstorm-figjam?node-id=0-1
    Commencer les animations des chapitres 4 et 5 et améliorer celles du chapitre 3 en plus de faire les illustrations
 
 5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
+
+   nope aucune chance, on fait tout a la main...
+
+
+### Les 5 questions du troisieme bloc
+
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+
+   J'ai fait la base des chapitres 3-4-5 avec not illustrations a la main et jai aussi rajouter le texte
+
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+
+   La syncronisation des imafges, textes et changements de scenes au scroll
+
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+   Organiser une timeline GSAP et scrolltelling..
+
+4. Quelle est ma prochaine étape concrète?
+
+   Tester et coriger le prototype
+
+5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
+
+   nope aucune chance, on fait tout a la main...
+
+
+### Les 5 questions du quatrieme bloc
+
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+
+   J'ai ameliorter le chapitre 3-4-5 et finis les illustrations
+
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+
+   Les problemes git-- 
+
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+   Comment bien merger entre plusieurs branches dans main..
+
+4. Quelle est ma prochaine étape concrète?
+
+   Coriger les derniers problemes de cadrage,lisibilité,sychronisations etc
+
+5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
+
    nope aucune chance, on fait tout a la main...
