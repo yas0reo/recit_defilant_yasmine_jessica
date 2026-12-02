@@ -10,6 +10,10 @@ export function animate(section) {
   const firstRow = content?.querySelector(".divine-row");
   const recolte = section.querySelector(".recolte");
   const vetements = section.querySelector(".vetements");
+  const goddessScene = section.querySelector(".godess-scene");
+  const goddess = section.querySelector(".divine-goddess-layer");
+  const goddessText = section.querySelector(".godess-texts");
+  const goddessParagraphs = goddessText?.querySelectorAll("p") ?? [];
 
   if (!titleScreen || !content || !firstRow || !recolte || !vetements) return;
 
@@ -59,6 +63,46 @@ export function animate(section) {
       },
       "<0.2",
     );
+
+  if (goddessScene && goddess && goddessParagraphs.length) {
+    gsap.set(goddess, {
+      autoAlpha: 0,
+      xPercent: -50,
+      yPercent: -50,
+      y: 60,
+      scale: 0.96,
+    });
+    gsap.set(goddessParagraphs, { autoAlpha: 0, y: 35 });
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: goddessScene,
+        start: "top 75%",
+        end: "bottom 20%",
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    })
+      .to(goddess, {
+        autoAlpha: 1,
+        xPercent: -50,
+        yPercent: -50,
+        y: 0,
+        scale: 1,
+        duration: 1,
+        ease: "power2.out",
+      })
+      .to(
+        goddessParagraphs[0],
+        { autoAlpha: 1, y: 0, duration: 0.8, ease: "power2.out" },
+        ">0.15",
+      )
+      .to(
+        goddessParagraphs[1],
+        { autoAlpha: 1, y: 0, duration: 0.8, ease: "power2.out" },
+        ">0.15",
+      );
+  }
 }
 
 
