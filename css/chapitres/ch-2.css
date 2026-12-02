@@ -1,8 +1,20 @@
 #lenvoyee-divine {
-  min-height: 100vh;
-  padding: 8vh 5vw;
   box-sizing: border-box;
   background: linear-gradient(to bottom, #2A5877 0%, #C3E4D7 100%);
+}
+
+.divine-title-screen {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.divine-title-screen h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  text-align: center;
 }
 
 .divine-layout {
@@ -10,13 +22,10 @@
   flex-direction: column;
   justify-content: center;
   gap: clamp(2rem, 6vh, 6rem);
-  min-height: 84vh;
-}
-
-.divine-layout > h1 {
-  margin: 0;
-  text-align: center;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 8vh 5vw;
+  box-sizing: border-box;
 }
 
 .divine-row {
@@ -28,6 +37,25 @@
 
 .divine-row-left {
   grid-template-columns: minmax(280px, 45%) minmax(0, 1fr);
+}
+
+.godess-scene {
+  height: 100vh;
+  height: 100svh;
+}
+
+.divine-goddess-layer {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 60%;
+  max-width: 65%;
+  object-fit: contain;
+  object-position: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .recolte {
@@ -61,6 +89,7 @@
   font-size: clamp(1.3rem, 2.6vw, 2.1rem);
   line-height: 1.5;
   text-align: center;
+  color: #fff;
 }
 
 .text-left {
