@@ -61,9 +61,9 @@
   .goddess-guide-image {
     height: auto;
     bottom: 10%;
-    left: 10%;
-    z-index: 5;
-    width: clamp(350px, 55vw, 750px);
+    left: 3%;
+    z-index: 1;
+    width: clamp(650px, 55vw, 1050px);
     max-width: none;
   }
 
