@@ -3,8 +3,8 @@
   background: #100F15;
 
   .punishment-main-scene {
-    height: 600vh;
-    height: 600dvh;
+    height: 2100vh;
+    height: 2100dvh;
   }
 
   .punishment-stage {
@@ -83,14 +83,45 @@
 
 #le-prix-a-payer .punishment-caption {
   position: absolute;
-  top: 7%;
-  inset-inline: 0;
+  bottom: 6%;
+  right: clamp(1rem, 4vw, 5rem);
   z-index: 3;
-  width: fit-content;
-  max-width: min(90%, 55rem);
-  margin: 0 auto;
+  box-sizing: border-box;
+  width: min(44%, 34rem);
+  max-height: 80%;
+  overflow-y: auto;
+  margin: 0;
   padding: 0.5em 0.9em;
   font-size: clamp(1rem, 1.8vw, 1.35rem);
-  text-align: center;
+  line-height: 1.6;
+  text-align: right;
   text-shadow: 0 1px 6px #24172e;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#le-prix-a-payer .punishment-caption > p {
+  margin: 0;
+}
+
+#le-prix-a-payer .punishment-caption > p + p {
+  margin-top: 0.6em;
+}
+
+@media (max-width: 768px) {
+  #le-prix-a-payer .punishment-caption {
+    bottom: 3%;
+    right: 1rem;
+    width: min(90%, 34rem);
+    line-height: 1.5;
+  }
+}
+
+#le-prix-a-payer .punishment-eye-caption {
+  top: 6%;
+  bottom: auto;
+  left: clamp(1rem, 4vw, 5rem);
+  right: auto;
+  text-align: left;
 }
