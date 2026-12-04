@@ -75,17 +75,34 @@
     }
   }
   .refuge-caption {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
     position: absolute;
-    top: 7%;
-    inset-inline: 0;
+    top: 10%;
+    right: clamp(1rem, 4vw, 5rem);
     z-index: 6;
-    width: fit-content;
-    max-width: min(90%, 55rem);
-    margin: 0 auto;
+    box-sizing: border-box;
+    width: min(42%, 34rem);
+    max-height: 80%;
+    overflow-y: auto;
+    margin: 0;
     padding: 0.5em 0.9em;
     border-radius: 0.5rem;
     font-size: clamp(1rem, 1.8vw, 1.35rem);
-    text-align: center;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .refuge-caption {
+      top: 5%;
+      right: 1rem;
+      width: min(90%, 34rem);
+      max-height: 65%;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -99,4 +116,12 @@
       min-height: 100vh;
     }
   }
+}
+
+#le-dernier-refuge .refuge-caption > p {
+  margin: 0;
+}
+
+#le-dernier-refuge .refuge-caption > p + p {
+  margin-top: 0.6em;
 }

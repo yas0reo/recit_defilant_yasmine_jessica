@@ -133,9 +133,22 @@
 
     <!-- CHAPITRE 3 : LE CATACLYSME -->
     <section class="chapitre" id="le-cataclysme">
-      <h2>Le cataclysme</h2>
       <div class="cataclysm-scene">
         <div class="moon-scene">
+          <header class="chapter-title">
+            <h2>Le cataclysme</h2>
+          </header>
+          <aside class="moon-dataviz" aria-labelledby="moon-data-title">
+            <h3 id="moon-data-title">Avant que la lumière ne se brise</h3>
+            <p class="moon-data-status" role="status">Observons la lumière de notre Lune…</p>
+            <div class="moon-data-result" hidden>
+              <p class="moon-data-value"></p>
+              <meter class="moon-data-meter" min="0" max="100" aria-label="Pourcentage du disque lunaire éclairé"></meter>
+              <p>du disque de notre Lune éclairé par le Soleil, à la date indiquée.</p>
+            </div>
+            <p>Pour le royaume, la lumière de la lune était une promesse de protection. Dans notre ciel, elle grandit et décroît au fil des nuits. Mais pour l’Envoyée, la nuit qui vient ne suivra aucun cycle…</p>
+            <a href="https://www.cyclecalcs.com/api.html" target="_blank" rel="noopener">Source — CycleCalcs</a>
+          </aside>
           <div class="moon-red-background" aria-hidden="true"></div>
           <img class="moon-light" src="assets/img/chapitres/desktop/3/Light-behind mon.png" alt="" />
           <div class="moon">
@@ -149,12 +162,17 @@
               <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack4.PNG" alt="" />
               <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack5.PNG" alt="" />
               <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack.PNG" alt="" />
+              <img class="moon-fragment" src="assets/img/chapitres/desktop/3/crack6.png" alt="" />
             </div>
           </div>
-          <p class="cataclysm-caption moon-caption">Mais un jour, le destin du royaume bascula. Haut dans le ciel, une
-            fissure déchira la surface de la lune.</p>
-          <p class="cataclysm-caption moon-break-caption">L’envoyée leva les yeux et la vit se briser, ses fragments
-            s’éparpillant dans une lumière inquiétante. Bientôt, le ciel vira au rouge.</p>
+          <div class="cataclysm-caption moon-caption">
+            <p>Mais un jour, le destin du royaume bascula.</p>
+            <p>Haut dans le ciel, une fissure déchira la surface de la lune.</p>
+          </div>
+          <div class="cataclysm-caption moon-break-caption">
+            <p>L’envoyée leva les yeux et la vit se briser, ses fragments s’éparpillant dans une lumière inquiétante.</p>
+            <p>Bientôt, le ciel vira au rouge.</p>
+          </div>
         </div>
         <div class="meteor-scene">
           <img class="meteor meteor-1" src="assets/img/chapitres/desktop/3/feux1.png" alt="" />
@@ -166,23 +184,29 @@
           <img class="meteor-observer" src="assets/img/chapitres/desktop/3/characterOnRock.png"
             alt="Le personnage observe les boules de feu depuis un rocher" />
           <div class="meteor-flash"></div>
-          <p class="cataclysm-caption">Des boules de feu traversèrent les nuages et s’abattirent sur la nation. Depuis
-            son rocher, elle regarda les villages disparaître sous les impacts.</p>
+          <div class="cataclysm-caption">
+            <p>Des boules de feu traversèrent les nuages et s’abattirent sur la nation.</p>
+            <p>Depuis son rocher, elle regarda les villages disparaître sous les impacts.</p>
+          </div>
         </div>
         <div class="lightning-scene">
           <img class="lightning lightning-left" src="assets/img/chapitres/desktop/3/Lightning1.png" alt="" />
           <img class="lightning lightning-right" src="assets/img/chapitres/desktop/3/Lightning2.png" alt="" />
           <img class="lightning" src="assets/img/chapitres/desktop/3/Lightning3.png" alt="" />
+
           <img class="lightning" src="assets/img/chapitres/desktop/3/Lightning.png" alt="" />
           <div class="lightning-flash"></div>
+
         </div>
         <div class="fire-scene">
           <img class="village" src="assets/img/chapitres/desktop/3/houses.PNG" alt="Les maisons du village" />
           <img class="fire-wall" src="assets/img/chapitres/desktop/3/BigFire.png" alt="" />
           <div class="fire-glow"></div>
-          <p class="cataclysm-caption">Les flammes gagnèrent les rues, puis les maisons, sans épargner les foyers
-            qu’elle connaissait si bien. Autour d’elle, les habitants fuyaient. Devant la destruction de son peuple,
-            l’Envoyée comprit qu’elle devait agir.</p>
+          <div class="cataclysm-caption">
+            <p>Les flammes gagnèrent les rues, puis les maisons, sans épargner les foyers qu’elle connaissait si bien.</p>
+            <p>Autour d’elle, les habitants fuyaient.</p>
+            <p>Devant la destruction de son peuple, l’Envoyée comprit qu’elle devait agir.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -192,14 +216,16 @@
         <div class="chapter-title">
           <h2>Le dernier refuge</h2>
         </div>
-        <p class="refuge-caption">Incapable de supporter davantage la souffrance des habitants, l’Envoyée descendit
-          parmi les ruines. Elle rassembla les survivants qu’elle rencontrait et les protégea du feu en utilisant ses
-          pouvoirs pour leur ouvrir un passage. Derrière eux, leur ancienne vie disparaissait dans la fumée. Devant eux,
-          s’étendait une terre inconnue.</p>
-        <p class="refuge-caption">L’Envoyée prit la tête du groupe et les guida à travers les montagnes, jusqu’à un
-          endroit où ils pourraient enfin se reposer. Là, ils trouveraient des matériaux reconstruire leurs maisons et
-          reprendre leurs cultures. Elle savait pourtant que cette décision aurait un prix. En les sauvant, elle avait
-          défié la volonté du ciel.</p>
+        <div class="refuge-caption">
+            <p>Incapable de supporter davantage la souffrance des habitants, l’Envoyée descendit parmi les ruines.</p>
+            <p>Elle rassembla les survivants qu’elle rencontrait et les protégea du feu en utilisant ses pouvoirs pour leur ouvrir un passage.</p>
+            <p>Derrière eux, leur ancienne vie disparaissait dans la fumée. Devant eux, s’étendait une terre inconnue.</p>
+          </div>
+        <div class="refuge-caption">
+            <p>L’Envoyée prit la tête du groupe et les guida à travers les montagnes, jusqu’à un endroit où ils pourraient enfin se reposer.</p>
+            <p>Là, ils trouveraient des matériaux reconstruire leurs maisons et reprendre leurs cultures.</p>
+            <p>Elle savait pourtant que cette décision aurait un prix. En les sauvant, elle avait défié la volonté du ciel.</p>
+          </div>
 
         <div class="refuge-scene-1">
           <div class="refuge-landscape refuge-clouds">
@@ -237,7 +263,7 @@
               <h2>Le prix à payer</h2>
             </header>
             <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileLeft.PNG" alt="" />
-            <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileBig.PNG" alt="" />
+            <img class="punishment-art punishment-star punishment-star-angry" src="assets/img/chapitres/desktop/5/etoileBig.PNG" alt="" />
             <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoileRight.PNG" alt="" />
             <img class="punishment-art punishment-star" src="assets/img/chapitres/desktop/5/etoilesSmoll.PNG" alt="" />
           </div>
@@ -250,14 +276,21 @@
             <img class="punishment-art punishment-drop" src="assets/img/chapitres/desktop/5/goute.PNG" alt="" />
           </div>
           <div class="darkness-overlay" aria-hidden="true"></div>
-          <p class="punishment-caption">Les divins avaient observé ses actes. Dans le ciel, leurs étoiles se
-            rassemblèrent au-dessus de l’Envoyée, qui se tenait seule sur son rocher. Elle avait soustrait des vies au
-            destin qu’ils avaient imposé et leur colère exigeait une punition.</p>
-          <p class="punishment-caption">L’Envoyée leva les yeux vers eux. Une larme glissa sur son visage tandis que
-            leur jugement tombait. Pour avoir défié le ciel, elle serait enfermée dans une prison céleste, condamnée à
-            ne plus jamais voir la lumière du jour.</p>
-          <p class="punishment-caption">Son regard se ferma lentement. Autour d’elle, les étoiles s’effacèrent, et
-            l’obscurité engloutit les dernières couleurs du monde.</p>
+          <div class="punishment-caption">
+            <p>Les divins avaient observé ses actes.</p>
+            <p>Dans le ciel, leurs étoiles se rassemblèrent au-dessus de l’Envoyée, qui se tenait seule sur son rocher.</p>
+            <p>Elle avait soustrait des vies au destin qu’ils avaient imposé et leur colère exigeait une punition.</p>
+          </div>
+          <div class="punishment-caption punishment-eye-caption">
+            <p>L’Envoyée leva les yeux vers eux.</p>
+            <p>Une larme glissa sur son visage tandis que leur jugement tombait.</p>
+          </div>
+          <div class="punishment-caption punishment-eye-caption">
+            <p>Pour avoir défié le ciel, elle serait enfermée dans une prison céleste, condamnée à ne plus jamais voir la lumière du jour.</p>
+          </div>
+          <div class="punishment-caption punishment-eye-caption">
+            <p>Autour d’elle, les étoiles s’effacèrent, et l’obscurité engloutit les dernières couleurs du monde.</p>
+          </div>
         </div>
       </div>
     </section>
