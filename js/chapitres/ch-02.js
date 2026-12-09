@@ -12,9 +12,6 @@ export function animate(section) {
   const vetements = section.querySelector(".vetements");
   const goddessScene = section.querySelector(".godess-scene");
   const goddess = section.querySelector(".divine-goddess-layer");
-  const goddessLayers = goddessScene
-    ? [...goddessScene.querySelectorAll(".goddess-layer")]
-    : [];
   const goddessText = section.querySelector(".godess-texts");
   const goddessParagraphs = goddessText?.querySelectorAll("p") ?? [];
 
@@ -36,9 +33,10 @@ export function animate(section) {
     .to(titleScreen, { autoAlpha: 0, duration: 0.6 })
     .to(content, { autoAlpha: 1, duration: 0.6 }, "<");
 
-  gsap.set(content, { autoAlpha: 0 });
+  gsap.set(recolte, { autoAlpha: 0, x: 400 });
+  gsap.set(vetements, { autoAlpha: 0, x: -420 });
 
-  gsap.timeline({
+  const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: firstRow,
       start: "top bottom",
@@ -46,54 +44,22 @@ export function animate(section) {
       scrub: true,
       invalidateOnRefresh: true,
     },
-  })
-    .to(titleScreen, { autoAlpha: 0, duration: 0.6 })
-    .to(content, { autoAlpha: 1, duration: 0.6 }, "<");
+  });
 
-  gsap.set(recolte, { autoAlpha: 0, x: 400 });
-  gsap.set(vetements, { autoAlpha: 0, x: -420 });
-
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    gsap.to([recolte, vetements], {
-      rotation: 360,
-      duration: 48,
-      ease: "none",
-      repeat: -1,
-      transformOrigin: "50% 50%",
-    });
-  }
-
-  [...content.querySelectorAll(".divine-row")].forEach((row) => {
-    const image = row.querySelector("img");
-    if (!image) return;
-
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: row,
-        start: "top bottom",
-        end: "bottom 15%",
-        scrub: 1.5,
-        invalidateOnRefresh: true,
-      },
-    }).to(image, {
+  timeline
+    .to(recolte, {
       autoAlpha: 1,
       x: 0,
       duration: 1,
       ease: "power3.out",
-    });
-  });
-
-  if (goddessScene && goddessLayers.length && goddessParagraphs.length) {
-    gsap.set(goddessLayers, { autoAlpha: 0, yPercent: 5, scale: 1.04 });
-    gsap.set(goddessParagraphs, { autoAlpha: 0, y: 35 });
-
-    const goddessTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: goddessScene,
-        start: "top 75%",
-        end: "bottom 10%",
-        scrub: 1.5,
-        invalidateOnRefresh: true,
+    })
+    .to(
+      vetements,
+      {
+        autoAlpha: 1,
+        x: 0,
+        duration: 1,
+        ease: "power3.out",
       },
       "<0.2",
     );
@@ -119,10 +85,11 @@ export function animate(section) {
     })
       .to(goddess, {
         autoAlpha: 1,
-        yPercent: 0,
+        xPercent: -50,
+        yPercent: -50,
+        y: 0,
         scale: 1,
-        duration: 0.7,
-        stagger: 0.4,
+        duration: 1,
         ease: "power2.out",
       })
       .to(
