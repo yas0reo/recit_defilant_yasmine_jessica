@@ -20,32 +20,38 @@
 .divine-layout {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(2rem, 6vh, 6rem);
+  justify-content: flex-start;
+  gap: 0;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 8vh 5vw;
   box-sizing: border-box;
 }
 
 .divine-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  width: 100%;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-left: calc(35% - 20vw);
 }
 
 .divine-row-left {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-left: -20%;
 }
 
 .goddess-scene {
+  position: relative;
+  left: 50%;
   width: 100vw;
   height: 100vh;
   height: 100svh;
   min-height: 100vh;
   min-height: 100svh;
-  margin-left: calc(50% - 50vw);
+  margin-left: 0;
+  transform: translateX(-50%);
 }
 
 .goddess-scene .goddess-layer {
@@ -85,19 +91,22 @@
 
 .recolte,
 .vetements {
-  width: 100%;
-  max-width: 38rem;
-  max-height: 78vh;
-  height: auto;
+  width: 50vw;
+  height: 100vh;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
 }
 
 .recolte {
   justify-self: end;
+  object-position: right center;
 }
 
 .vetements {
   justify-self: start;
+  object-position: left center;
 }
 
 .text-left,
@@ -178,8 +187,9 @@
 
   .recolte,
   .vetements {
-    width: min(84vw, 26rem);
-    max-height: 60vh;
+    width: 100vw;
+    height: 75vh;
+    max-height: none;
     justify-self: center;
   }
 }
