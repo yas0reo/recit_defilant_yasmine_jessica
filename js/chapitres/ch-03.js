@@ -1,6 +1,7 @@
 import { revealCaption } from "../caption.js";
 
 export function animate(section) {
+  initMoonData(section);
   const scene = section.querySelector(".cataclysm-scene");
 
   const moonScene = section.querySelector(".moon-scene");
@@ -63,10 +64,11 @@ export function animate(section) {
     autoAlpha: 0,
   });
 
-  gsap.set([moonShadow, moonLight, moonRedBackground], { opacity: 0 });
-  gsap.set(meteors, { opacity: 0 });
-  gsap.set(lightnings, { opacity: 0 });
-  gsap.set([meteorFlash, lightningFlash, fireGlow], { opacity: 0 });
+  gsap.set([
+    moonShadow, moonLight, moonRedBackground,
+    ...meteors, ...lightnings,
+    meteorFlash, lightningFlash, fireGlow,
+  ], { opacity: 0 });
   gsap.set(fireWall, {
     scaleY: 0,
     transformOrigin: "bottom center",

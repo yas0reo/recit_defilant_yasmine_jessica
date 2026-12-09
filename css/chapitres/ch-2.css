@@ -30,13 +30,13 @@
 
 .divine-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 45%);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
   width: 100%;
 }
 
 .divine-row-left {
-  grid-template-columns: minmax(280px, 45%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 }
 
 .godess-scene {
@@ -76,12 +76,31 @@
   height: auto;
   object-fit: contain;
 
+.goddess-yellowmoon-layer {
+  z-index: 2;
 }
 
+.goddess-god-layer {
+  z-index: 3;
+}
 
+.goddess-people2-layer {
+  z-index: 4;
+}
+
+.goddess-people1-layer {
+  z-index: 5;
+}
+
+.goddess-front-layer {
+  z-index: 7;
+}
+
+.recolte,
 .vetements {
-  width: 90vh;
-  max-height: 120vh;
+  width: 100%;
+  max-width: 38rem;
+  max-height: 78vh;
   height: auto;
   object-fit: contain;
 }
