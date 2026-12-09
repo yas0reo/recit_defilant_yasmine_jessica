@@ -94,7 +94,7 @@ export function animate(section) {
     moveY.forEach((move) => move(0));
   };
 
-  section.addEventListener("pointermove", (event) => {
+  const onPointerMove = (event) => {
     if (event.pointerType === "touch") return;
 
     const bounds = section.getBoundingClientRect();
@@ -106,7 +106,12 @@ export function animate(section) {
       moveX[index](positionX * depth);
       moveY[index](positionY * depth);
     });
-  });
+  };
 
+  section.addEventListener("pointermove", onPointerMove);
   section.addEventListener("pointerleave", reset);
+  return () => {
+    section.removeEventListener("pointermove", onPointerMove);
+    section.removeEventListener("pointerleave", reset);
+  };
 }

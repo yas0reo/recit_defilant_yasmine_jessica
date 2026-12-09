@@ -1,7 +1,6 @@
 import { revealCaption } from "../caption.js";
 
 export function animate(section) {
-  initMoonData(section);
   const scene = section.querySelector(".cataclysm-scene");
 
   const moonScene = section.querySelector(".moon-scene");
@@ -226,9 +225,12 @@ export function animate(section) {
     .to({}, { duration: 1 });
 }
 
-function initMoonData(section) {
+export function initMoonData(section) {
   const panel = section.querySelector(".moon-dataviz");
   if (!panel) return;
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
+    renderMoonData(panel, Number(panel.dataset.revealProgress || 0));
+  });
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
