@@ -75,8 +75,6 @@
     }
   }
   .refuge-caption {
-    opacity: 0;
-    visibility: hidden;
     pointer-events: none;
     user-select: none;
     -webkit-user-select: none;
@@ -121,17 +119,9 @@
 }
 
 #le-dernier-refuge .refuge-caption > p {
-  visibility: inherit;
   margin: 0;
 }
 
 #le-dernier-refuge .refuge-caption > p + p {
   margin-top: 0.6em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #le-dernier-refuge .refuge-caption {
-    opacity: 1;
-    visibility: visible;
-  }
 }

@@ -100,7 +100,6 @@
 }
 
 #le-prix-a-payer .punishment-caption > p {
-  visibility: inherit;
   margin: 0;
 }
 
@@ -123,11 +122,4 @@
   left: clamp(1rem, 4vw, 5rem);
   right: auto;
   text-align: left;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #le-prix-a-payer .punishment-caption {
-    opacity: 1;
-    visibility: visible;
-  }
 }

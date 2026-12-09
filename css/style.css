@@ -22,6 +22,11 @@ body {
   font-family: "Gyosho", serif;
 }
 
+.chapitre > h2 {
+  margin: 0;
+  padding-block: 0.75rem;
+}
+
 .chapter-title {
   position: absolute;
   inset: 0;
@@ -94,4 +99,145 @@ body {
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
+}
+
+/* Issue #33 — Lisibilité des textes sur les illustrations. */
+.intro .intro-text,
+.royaume-texts p,
+.divine-row .text-left,
+.divine-row .text-right,
+.godess-texts,
+.goddess-texts,
+#le-cataclysme .cataclysm-caption,
+#le-dernier-refuge .refuge-caption,
+#le-prix-a-payer .punishment-caption,
+.silence-stage .trapped-text,
+.scene2 .scene2-text {
+  box-sizing: border-box;
+  padding: 0.65em 0.9em;
+  border-radius: 0.6rem;
+  color: #fff;
+  text-shadow: 0 0 2px #000;
+}
+
+/* Issue #25 — Récit statique lorsque le mouvement réduit est demandé. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .intro-scene,
+  .godess-scene,
+  #le-cataclysme .cataclysm-scene,
+  #le-dernier-refuge .refuge-stage,
+  #le-prix-a-payer .punishment-main-scene,
+  #le-prix-a-payer .punishment-stage,
+  .silence-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .intro h1,
+  .intro .intro-text,
+  .royaume-texts,
+  .godess-texts,
+  .chapter-title,
+  .chapitre-section,
+  .trapped-text,
+  .scene2-text,
+  #le-cataclysme .cataclysm-caption,
+  #le-dernier-refuge .refuge-caption,
+  #le-prix-a-payer .punishment-caption {
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    width: min(90%, 55rem);
+    max-height: none;
+    margin: 1rem auto;
+  }
+
+  .intro .intro-text,
+  .intro-fish,
+  .royaume-texts p,
+  .royaume-texts h1,
+  #le-cataclysme .moon-dataviz,
+  #le-cataclysme .cataclysm-caption,
+  #le-cataclysme .moon-art,
+  #le-cataclysme .meteor,
+  #le-cataclysme .lightning,
+  #le-dernier-refuge .refuge-caption,
+  #le-dernier-refuge .goddess-guide-image,
+  #le-prix-a-payer .punishment-caption,
+  #le-prix-a-payer .punishment-portrait,
+  #le-prix-a-payer .punishment-star,
+  #le-prix-a-payer .punishment-tear-start {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .royaume-texts p, .royaume-texts h1 {
+    transform: none;
+  }
+
+  .divine-goddess-layer, .trapped {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: min(90%, 50rem);
+    height: 55svh;
+    margin: auto;
+    transform: none;
+  }
+
+  #le-cataclysme .moon-scene,
+  #le-cataclysme .meteor-scene,
+  #le-cataclysme .lightning-scene,
+  #le-cataclysme .fire-scene,
+  #le-dernier-refuge .refuge-scene-1,
+  #le-dernier-refuge .refuge-scene-2,
+  #le-prix-a-payer .punishment-stars,
+  #le-prix-a-payer .punishment-portrait {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 100svh;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #le-cataclysme .moon-dataviz {
+    position: relative;
+    inset: auto;
+    width: min(90%, 34rem);
+    max-height: none;
+    margin: 1rem auto;
+    transform: none;
+  }
+
+  #le-cataclysme .moon { margin: 1rem auto; }
+
+  #le-cataclysme .moon-shadow,
+  #le-cataclysme .moon-light,
+  #le-cataclysme .moon-red-background,
+  #le-cataclysme .moon-cracked,
+  #le-cataclysme .moon-fragments,
+  #le-cataclysme .meteor-flash,
+  #le-cataclysme .lightning-flash,
+  #le-cataclysme .fire-glow,
+  #le-prix-a-payer .punishment-tears,
+  #le-prix-a-payer .punishment-drop,
+  #le-prix-a-payer .darkness-overlay {
+    display: none;
+  }
+
+  #le-cataclysme .fire-wall { transform: none; }
+
+  .intro-scene, .silence-stage, .scene2 {
+    padding-block: 2rem;
+  }
 }

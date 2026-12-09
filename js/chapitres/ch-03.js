@@ -1,3 +1,5 @@
+import { revealCaption } from "../caption.js";
+
 export function animate(section) {
   initMoonData(section);
   const scene = section.querySelector(".cataclysm-scene");
@@ -225,9 +227,12 @@ export function animate(section) {
     .to({}, { duration: 1 });
 }
 
-function initMoonData(section) {
+export function initMoonData(section) {
   const panel = section.querySelector(".moon-dataviz");
   if (!panel) return;
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
+    renderMoonData(panel, Number(panel.dataset.revealProgress || 0));
+  });
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -286,21 +291,4 @@ function renderMoonData(panel, progress) {
   panel.querySelector(".moon-data-value").textContent =
     displayed.toLocaleString("fr-CA", { maximumFractionDigits: 1 }) + " %";
   panel.querySelector(".moon-data-meter").value = displayed;
-}
-
-// Les paragraphes apparaissent dans l’ordre, comme dans les premiers chapitres.
-function revealCaption(caption, { duration = 0.7, stagger = 0.9, hold = 0.7 } = {}) {
-  const paragraphs = caption?.querySelectorAll("p") ?? [];
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return gsap.timeline()
-    .fromTo(paragraphs,
-      { opacity: 0, y: reduced ? 0 : 28 },
-      {
-        opacity: 1,
-        y: 0,
-        duration,
-        stagger,
-        ease: "power2.out",
-      })
-    .to({}, { duration: hold });
 }

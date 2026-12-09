@@ -7,16 +7,15 @@ export function createMedia(chapter) {
 export function animate(section) {
   const titleScreen = section.querySelector(".divine-title-screen");
   const content = section.querySelector(".divine-layout");
+  const firstRow = content?.querySelector(".divine-row");
   const recolte = section.querySelector(".recolte");
   const vetements = section.querySelector(".vetements");
-  const goddessScene = section.querySelector(".goddess-scene");
-  const goddessLayers = goddessScene
-    ? [...goddessScene.querySelectorAll(".goddess-layer")]
-    : [];
-  const goddessText = section.querySelector(".goddess-texts");
+  const goddessScene = section.querySelector(".godess-scene");
+  const goddess = section.querySelector(".divine-goddess-layer");
+  const goddessText = section.querySelector(".godess-texts");
   const goddessParagraphs = goddessText?.querySelectorAll("p") ?? [];
 
-  if (!titleScreen || !content || !recolte || !vetements) return;
+  if (!titleScreen || !content || !firstRow || !recolte || !vetements) return;
 
   gsap.set(content, { autoAlpha: 0 });
 
@@ -24,10 +23,24 @@ export function animate(section) {
     scrollTrigger: {
       trigger: titleScreen,
       start: "top top",
-      end: "+=180%",
-      scrub: 1.5,
+      end: "+=100%",
+      scrub: true,
       pin: titleScreen,
       anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  })
+    .to(titleScreen, { autoAlpha: 0, duration: 0.6 })
+    .to(content, { autoAlpha: 1, duration: 0.6 }, "<");
+
+  gsap.set(content, { autoAlpha: 0 });
+
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: firstRow,
+      start: "top bottom",
+      end: "bottom 45%",
+      scrub: true,
       invalidateOnRefresh: true,
     },
   })
@@ -79,15 +92,35 @@ export function animate(section) {
         scrub: 1.5,
         invalidateOnRefresh: true,
       },
-    });
+      "<0.2",
+    );
 
-    goddessTimeline
-      .to(goddessLayers, {
+  if (goddessScene && goddess && goddessParagraphs.length) {
+    gsap.set(goddess, {
+      autoAlpha: 0,
+      xPercent: -50,
+      yPercent: -50,
+      y: 60,
+      scale: 0.96,
+    });
+    gsap.set(goddessParagraphs, { autoAlpha: 0, y: 35 });
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: goddessScene,
+        start: "top 75%",
+        end: "bottom 20%",
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    })
+      .to(goddess, {
         autoAlpha: 1,
-        yPercent: 0,
+        xPercent: -50,
+        yPercent: -50,
+        y: 0,
         scale: 1,
-        duration: 0.7,
-        stagger: 0.4,
+        duration: 1,
         ease: "power2.out",
       })
       .to(
@@ -100,35 +133,6 @@ export function animate(section) {
         { autoAlpha: 1, y: 0, duration: 0.8, ease: "power2.out" },
         ">0.15",
       );
-
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const moveX = goddessLayers.map((layer) =>
-        gsap.quickTo(layer, "x", { duration: 0.6, ease: "power3.out" }),
-      );
-      const moveY = goddessLayers.map((layer) =>
-        gsap.quickTo(layer, "y", { duration: 0.6, ease: "power3.out" }),
-      );
-      const reset = () => {
-        moveX.forEach((move) => move(0));
-        moveY.forEach((move) => move(0));
-      };
-
-      goddessScene.addEventListener("pointermove", (event) => {
-        if (event.pointerType === "touch") return;
-
-        const bounds = goddessScene.getBoundingClientRect();
-        const positionX = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const positionY = (event.clientY - bounds.top) / bounds.height - 0.5;
-
-        goddessLayers.forEach((layer, index) => {
-          const depth = Number(layer.dataset.parallaxDepth);
-          moveX[index](positionX * depth);
-          moveY[index](positionY * depth);
-        });
-      });
-
-      goddessScene.addEventListener("pointerleave", reset);
-    }
   }
 }
 

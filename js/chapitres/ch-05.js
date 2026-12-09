@@ -1,3 +1,5 @@
+import { revealCaption } from "../caption.js";
+
 export function animate(section) {
   const track = section.querySelector(".punishment-main-scene");
   const stars = section.querySelector(".punishment-stars");
