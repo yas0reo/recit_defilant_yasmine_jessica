@@ -64,10 +64,11 @@ export function animate(section) {
     autoAlpha: 0,
   });
 
-  gsap.set([moonShadow, moonLight, moonRedBackground], { opacity: 0 });
-  gsap.set(meteors, { opacity: 0 });
-  gsap.set(lightnings, { opacity: 0 });
-  gsap.set([meteorFlash, lightningFlash, fireGlow], { opacity: 0 });
+  gsap.set([
+    moonShadow, moonLight, moonRedBackground,
+    ...meteors, ...lightnings,
+    meteorFlash, lightningFlash, fireGlow,
+  ], { opacity: 0 });
   gsap.set(fireWall, {
     scaleY: 0,
     transformOrigin: "bottom center",
@@ -226,9 +227,12 @@ export function animate(section) {
     .to({}, { duration: 1 });
 }
 
-function initMoonData(section) {
+export function initMoonData(section) {
   const panel = section.querySelector(".moon-dataviz");
   if (!panel) return;
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
+    renderMoonData(panel, Number(panel.dataset.revealProgress || 0));
+  });
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;

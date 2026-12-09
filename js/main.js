@@ -1,7 +1,7 @@
 import { createProgressBar } from "./progression.js";
 import { animateIntro, animate as animateRoyaume } from "./chapitres/ch-01.js";
 import { animate as animateDivine } from "./chapitres/ch-02.js";
-import { animate as animateCataclysme } from "./chapitres/ch-03.js";
+import { animate as animateCataclysme, initMoonData } from "./chapitres/ch-03.js";
 import { animate as animateRefuge } from "./chapitres/ch-04.js";
 import { animate as animatePunition } from "./chapitres/ch-05.js";
 import { animate as animateSilence } from "./chapitres/ch-06.js";
@@ -10,7 +10,6 @@ import { createNavigation } from "./navigation.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
-animateIntro();
 
 const chapitres = [
   ["le-royaume-sous-la-lune", animateRoyaume],
@@ -21,10 +20,21 @@ const chapitres = [
   ["le-silence-eternel", animateSilence],
 ];
 
-for (const [id, animate] of chapitres) {
-  const section = document.getElementById(id);
-  if (section) animate(section);
-}
+const moonChapter = document.getElementById("le-cataclysme");
+if (moonChapter) initMoonData(moonChapter);
+
+// Les animations sont retirées et les styles rétablis si la préférence change.
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+  const cleanups = [];
+  animateIntro();
+  for (const [id, animate] of chapitres) {
+    const section = document.getElementById(id);
+    if (!section) continue;
+    const cleanup = animate(section);
+    if (typeof cleanup === "function") cleanups.push(cleanup);
+  }
+  return () => cleanups.forEach((cleanup) => cleanup());
+});
 
 createNavigation([
   {

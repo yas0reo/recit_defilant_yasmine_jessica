@@ -1,0 +1,11 @@
+{
+  "name": "recit-defilant",
+  "private": true,
+  "scripts": {
+    "images": "node optimiser-images.js",
+    "images-reduire": "node optimiser-images.js --reduire"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}
