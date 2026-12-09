@@ -45,10 +45,6 @@
     pointer-events: none;
   }
 
-  .punishment-portrait {
-    transform-origin: 60% 45%;
-  }
-
   .darkness-overlay {
     z-index: 2;
     background: #100F15;
@@ -82,6 +78,8 @@
 }
 
 #le-prix-a-payer .punishment-caption {
+  opacity: 0;
+  visibility: hidden;
   position: absolute;
   bottom: 6%;
   right: clamp(1rem, 4vw, 5rem);
@@ -102,6 +100,7 @@
 }
 
 #le-prix-a-payer .punishment-caption > p {
+  visibility: inherit;
   margin: 0;
 }
 
@@ -124,4 +123,11 @@
   left: clamp(1rem, 4vw, 5rem);
   right: auto;
   text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #le-prix-a-payer .punishment-caption {
+    opacity: 1;
+    visibility: visible;
+  }
 }

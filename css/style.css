@@ -22,11 +22,6 @@ body {
   font-family: "Gyosho", serif;
 }
 
-.chapitre > h2 {
-  margin: 0;
-  padding-block: 0.75rem;
-}
-
 .chapter-title {
   position: absolute;
   inset: 0;
@@ -100,4 +95,3 @@ body {
   transform-origin: left;
   pointer-events: none;
 }
- 

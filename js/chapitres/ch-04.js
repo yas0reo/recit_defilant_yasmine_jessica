@@ -1,5 +1,3 @@
-import { revealCaption } from "../caption.js";
-
 export function animate(section) {
   const stage = section.querySelector(".refuge-stage");
   const title = stage?.querySelector(".chapter-title");
@@ -43,4 +41,21 @@ export function animate(section) {
       { xPercent: 0 },
       { xPercent: -50, duration: reading.duration() },
       "walk");
+}
+
+// Les paragraphes apparaissent dans l’ordre, comme dans les premiers chapitres.
+function revealCaption(caption, { duration = 0.7, stagger = 0.9, hold = 0.7 } = {}) {
+  const paragraphs = caption?.querySelectorAll("p") ?? [];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return gsap.timeline()
+    .fromTo(paragraphs,
+      { opacity: 0, y: reduced ? 0 : 28 },
+      {
+        opacity: 1,
+        y: 0,
+        duration,
+        stagger,
+        ease: "power2.out",
+      })
+    .to({}, { duration: hold });
 }
