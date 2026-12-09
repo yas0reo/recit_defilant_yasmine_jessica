@@ -100,4 +100,22 @@ body {
   transform-origin: left;
   pointer-events: none;
 }
- 
+
+/* Issue #33 — Lisibilité des textes sur les illustrations. */
+.intro .intro-text,
+.royaume-texts p,
+.divine-row .text-left,
+.divine-row .text-right,
+.godess-texts,
+.goddess-texts,
+#le-cataclysme .cataclysm-caption,
+#le-dernier-refuge .refuge-caption,
+#le-prix-a-payer .punishment-caption,
+.silence-stage .trapped-text,
+.scene2 .scene2-text {
+  box-sizing: border-box;
+  padding: 0.65em 0.9em;
+  border-radius: 0.6rem;
+  color: #fff;
+  text-shadow: 0 0 2px #000;
+}
