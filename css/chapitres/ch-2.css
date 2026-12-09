@@ -54,37 +54,42 @@
   transform: translateX(-50%);
 }
 
-.godess-scene .parallax-layer {
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.goddess-scene .goddess-layer {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
   object-fit: cover;
   object-position: center;
-}
-
-.divine-goddess-layer {
-  position: absolute;
-  z-index: 7;
-  top: 20%;
-  left: 57%;
-  width: auto;
-  max-width: 65%;
-  height: 60%;
-  object-fit: contain;
-  object-position: center;
-  transform: translate(-50%, -50%);
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
-.recolte {
-  width: 110vh;
-  max-height: 90vh;
-  height: auto;
-  object-fit: contain;
-
+.goddess-back-layer {
+  z-index: 1;
 }
 
+.goddess-yellowmoon-layer {
+  z-index: 2;
+}
 
+.goddess-god-layer {
+  z-index: 3;
+}
+
+.goddess-people2-layer {
+  z-index: 4;
+}
+
+.goddess-people1-layer {
+  z-index: 5;
+}
+
+.goddess-front-layer {
+  z-index: 7;
+}
+
+.recolte,
 .vetements {
   width: 50vw;
   height: 100vh;
@@ -123,7 +128,7 @@
 }
 
 
-.parallax-container godess-texts {
+.goddess-scene .goddess-texts {
   display: flex;
   flex-direction: column;
   gap: clamp(1rem, 2.5vw, 2rem);
@@ -134,7 +139,7 @@
   color: #fff;
 }
 
-.godess-texts {
+.goddess-texts {
   position: absolute;
   right: 0;
   bottom: clamp(1.5rem, 5vh, 4rem);
@@ -151,7 +156,7 @@
   pointer-events: none;
 }
 
-.godess-texts p {
+.goddess-texts p {
   max-width: 44ch;
   margin: 0;
   font-size: clamp(1.1rem, 2.2vw, 1.75rem);
