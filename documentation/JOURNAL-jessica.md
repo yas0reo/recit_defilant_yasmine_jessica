@@ -57,22 +57,47 @@ non, je ne veux pas utiliser l'IA, je vais dessiner toute mes illustration et ca
 
 
 
+### Les 5 questions du troisieme bloc
 
-Il y a très longtemps, une lune se suspendait haut dans le ciel. 
-Baignée par sa lumière, il y avait une ancienne nation appelée xxxxx. 
-Xxx était le foyer d'un envoyé divin 
-qui offrait les bienfaits de la nature à la terre.
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
 
-Mais ensuite, dans un retournement du destin, 
-la lune se brisa. 
-Elle regarda sa nation tomber en ruines.
+   J'ai fait continuer a faire nos illustration en même tant de faire mes chapitres.
 
-Le feu n’épargnant aucune maison, 
-incapable de le supporter, l’envoyé abrita les gens qu’elle pouvait, 
-les guidant vers un nouvel endroit à appeler maison. 
-Par ses actions, elle défia la volonté du ciel… 
-les mettant en colère...
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
 
-L’envoyé de la lune fut alors jeté dans une prison céleste comme punition, 
-ne devant jamais voir la lumière du jour, 
-la laissant réfléchir à ses actes pour l’éternité…
+   Mes problèmes avec mes espaces entre mes sections/chapitres. j'ai rajouter un margin top pour monter le backgound et cela a marché.
+
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+   faire une barre de progression.
+
+4. Quelle est ma prochaine étape concrète?
+
+   finaliser mes chapitres, surtout chapitre 2 et extra illustrations
+
+5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
+
+on fait tout a la main comme toujours
+
+
+### Les 5 questions du quatrieme bloc
+
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+
+   J'ai ameliorter le chapitre 2 et finis les illustrations 
+
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+
+   Les problemes git merge.. on a arrangé nos problèmes de merge  dans le pull request, on peut modifier ce qu'on peut garder et effacer pour réussir a faire un pull request.
+
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+
+   Comment bien merger entre plusieurs branches dans main..
+
+4. Quelle est ma prochaine étape concrète?
+
+   Coriger les derniers problemes de cadrage,lisibilité,sychronisations etc
+
+5. Est-ce que j'ai utilisé l'IA pour un média? Si oui, lequel, avec quel outil, et qu'est-ce que j'ai préparé moi-même?
+
+on fait tout a la main...
