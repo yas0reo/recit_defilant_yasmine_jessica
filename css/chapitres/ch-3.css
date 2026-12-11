@@ -1,6 +1,9 @@
+/* CHAPITRE 3 — Le CSS prépare les tailles et les calques; le JS anime leurs propriétés.
+ * Les règles imbriquées dans cet ID restent limitées à ce chapitre (imbrication CSS native). */
 #le-cataclysme {
   color: #f5edff;
 
+  /* Ces calques occupent toute leur scène : absolute les superpose, inset: 0 colle les quatre bords. */
   .moon-red-background,
   .moon-light,
   .moon-shadow,
@@ -30,6 +33,7 @@
     height: 100%;
   }
 
+  /* Éléments invisibles au départ. pointer-events: none laisse les clics passer à travers. */
   .meteor,
   .meteor-flash,
   .lightning,
@@ -42,6 +46,7 @@
   .meteor,
   .meteor-observer,
   .lightning,
+  /* Le texte est superposé en haut. fit-content suit son contenu, max-width limite les lignes trop longues. */
   .cataclysm-caption {
     position: absolute;
   }
@@ -67,6 +72,7 @@
   .meteor-observer,
   .lightning,
   .village,
+  /* Les flammes sont aplaties au départ. Le JS augmente scaleY depuis leur base. */
   .fire-wall {
     display: block;
   }
@@ -79,6 +85,8 @@
     object-fit: contain;
   }
 
+  /* La lune sert de référence aux versions intacte, fissurée et aux fragments.
+   * min choisit la plus petite taille pour rester adaptée à l’écran. */
   .moon {
     position: relative;
     width: min(72vw, 48vh, 460px);
@@ -94,6 +102,8 @@
     visibility: visible;
   }
 
+  /* Même boîte pour les lunes superposées. contain conserve les proportions du dessin.
+   * Si les fichiers ont des marges transparentes différentes, le dessin peut sembler plus petit. */
   .moon-cracked,
   .moon-fragment {
     position: absolute;
@@ -112,11 +122,13 @@
     visibility: hidden;
   }
 
+  /* clamp fixe une taille minimale, une taille souple selon l’écran, puis une taille maximale. */
   .meteor {
     width: clamp(190px, 36vw, 520px);
     height: clamp(180px, 42vh, 440px);
   }
 
+  /* Les positions différentes répartissent les météores; leur trajet est ensuite ajouté par GSAP. */
   .meteor-1 {
     top: 10%;
     left: 10%;
@@ -147,6 +159,7 @@
     left: 32%;
   }
 
+  /* La déesse sur son rocher reste en bas à gauche; contain garde le dessin entier. */
   .meteor-observer {
     bottom: 0;
     left: 0;
@@ -181,6 +194,7 @@
     background: rgba(240, 220, 255, 0.75);
   }
 
+  /* Ordre local : village 1, lueur 2, flammes 3. cover remplit la boîte et peut rogner l’image. */
   .village {
     z-index: 1;
     object-fit: cover;
@@ -202,6 +216,7 @@
     transform-origin: bottom center;
   }
 
+  /* Le parent relatif sert de repère aux scènes absolues. overflow cache ce qui dépasse de l’écran. */
   .cataclysm-scene {
     position: relative;
     width: 100%;
@@ -218,6 +233,7 @@
     overflow: hidden;
   }
 
+  /* La première scène centre la lune avec grid; cover remplit le fond sans déformer ses proportions. */
   .moon-scene {
     z-index: 1;
     display: grid;
@@ -231,6 +247,7 @@
     z-index: 2;
   }
 
+  /* Le même décor rouge relie la cassure de la lune et la pluie de feu. */
   .moon-red-background,
   .meteor-scene {
     background: #561b2e
@@ -273,6 +290,8 @@
   }
 }
 
+/* Panneau API à gauche : top à 50%, puis translateY(-50%) pour centrer sa propre hauteur.
+ * Le défilement interne sert si le contenu dépasse sa hauteur maximale. */
 #le-cataclysme .moon-dataviz {
   position: absolute;
   inset: 50% auto auto clamp(0.75rem, 2vw, 2rem);
@@ -304,6 +323,7 @@
   color: inherit;
 }
 
+/* Sur petit écran, je déplace le panneau en bas et je réduis son encombrement. */
 @media (max-width: 768px) {
   #le-cataclysme .moon-dataviz {
     inset: auto auto 1rem 0.75rem;
@@ -323,6 +343,7 @@
   }
 }
 
+/* > vise les paragraphes enfants directs; p + p ajoute de l’espace seulement après le premier. */
 #le-cataclysme .cataclysm-caption > p {
   margin: 0;
 }

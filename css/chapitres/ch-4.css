@@ -1,3 +1,5 @@
+/* CHAPITRE 4 — Décor partagé, déesse et textes superposés. Le scroll est géré dans ch-04.js.
+ * Les sélecteurs imbriqués restent dans ce chapitre. */
 #le-dernier-refuge {
   overflow: hidden;
   background: #211b3b;
@@ -6,10 +8,13 @@
   .refuge-scene-1,
   .refuge-scene-2,
   .refuge-landscape,
+  /* clamp règle sa largeur entre 650 et 1050px; height: auto conserve ses proportions.
+   * max-width: none permet de dépasser la limite habituelle des images. */
   .goddess-guide-image {
     position: absolute;
   }
 
+  /* La scène fait une hauteur d’écran. relative sert de repère aux éléments absolute. */
   .refuge-stage {
     position: relative;
     height: 100vh;
@@ -24,6 +29,7 @@
     z-index: 1;
   }
 
+  /* Bande de décor deux fois plus large que la scène; flex aligne les images côte à côte. */
   .refuge-landscape {
     left: 0;
     display: flex;
@@ -31,6 +37,7 @@
     pointer-events: none;
   }
 
+  /* Chaque image prend la moitié de la bande, donc une largeur de scène. flex: 0 0 empêche son rétrécissement. */
   .refuge-landscape img {
     flex: 0 0 50%;
     width: 50%;
@@ -43,17 +50,20 @@
     height: 35%;
   }
 
+  /* contain conserve les proportions des nuages et les aligne en haut. */
   .refuge-clouds img {
     object-fit: contain;
     object-position: center top;
   }
 
+  /* Le sol a z-index: 2, la déesse 1 : dans ce contexte, les montagnes passent devant elle. */
   .refuge-ground {
     bottom: 0;
     height: 45%;
     z-index: 2;
   }
 
+  /* fill remplit toute la boîte, même si cela étire les proportions du dessin. */
   .refuge-ground img {
     object-fit: fill;
   }
@@ -67,6 +77,7 @@
     max-width: none;
   }
 
+  /* Version mobile : je remplace la grande largeur minimale par une taille liée à l’écran. */
   @media (max-width: 768px) {
     .goddess-guide-image {
       bottom: 12%;
@@ -74,6 +85,8 @@
       width: 95vw;
     }
   }
+  /* Les textes restent à droite. pointer-events et user-select empêchent clics et sélection.
+   * Attention : avec pointer-events: none, ce bloc ne se défile pas directement à la souris. */
   .refuge-caption {
     pointer-events: none;
     user-select: none;
@@ -105,6 +118,8 @@
     }
   }
 
+  /* Base de la version sans mouvement : les scènes reprennent leur place dans la page.
+   * Des règles communes de mouvement réduit se trouvent aussi dans style.css. */
   @media (prefers-reduced-motion: reduce) {
     .refuge-stage {
       height: auto;
@@ -118,6 +133,7 @@
   }
 }
 
+/* Pas de marge par défaut; p + p espace seulement deux paragraphes voisins. */
 #le-dernier-refuge .refuge-caption > p {
   margin: 0;
 }

@@ -1,12 +1,18 @@
+/* CHAPITRE 5 — Une longue zone de scroll et une scène sticky pour raconter le jugement.
+ * Le JS utilise cette distance pour répartir les animations et la lecture. */
 #le-prix-a-payer {
   color: #fff;
   background: #100F15;
 
+  /* 2100vh = 21 hauteurs d’écran : cela donne du temps pour lire.
+   * dvh suit la hauteur visible sur mobile; vh reste comme solution de repli. */
   .punishment-main-scene {
     height: 2100vh;
     height: 2100dvh;
   }
 
+  /* sticky reste en haut pendant le passage dans son parent, puis repart avec lui.
+   * isolation crée un contexte de superposition local pour les z-index. */
   .punishment-stage {
     position: sticky;
     top: 0;
@@ -17,14 +23,17 @@
     background: #301930;
   }
 
+  /* Les images et le voile sombre partagent la même boîte pour passer de l’une à l’autre en fondu. */
   .punishment-stars,
   .punishment-portrait,
   .punishment-art,
+  /* Le voile sombre passe devant les images (z-index: 2), mais les textes restent devant (3). */
   .darkness-overlay {
     position: absolute;
     inset: 0;
   }
 
+  /* cover remplit le cadre quitte à rogner; pointer-events: none rend les illustrations non cliquables. */
   .punishment-art {
     display: block;
     width: 100%;
@@ -33,6 +42,8 @@
     pointer-events: none;
   }
 
+  /* left place le point de départ à 50% du parent. translateX déplace ensuite de 102% de la largeur du personnage.
+   * Ce réglage ajuste visuellement le dessin et son rocher; ce n’est pas un centrage classique à -50%. */
   .punishment-character {
     position: absolute;
     bottom: 0;
@@ -51,6 +62,7 @@
     pointer-events: none;
   }
 
+  /* Cachés au départ : GSAP utilise autoAlpha pour gérer opacity ET visibility. */
   .punishment-portrait,
   .punishment-star,
   .punishment-tear-start,
@@ -61,6 +73,8 @@
     visibility: hidden;
   }
 
+  /* Sans mouvement, la grande hauteur de scroll disparaît et la scène redevient normale.
+   * style.css complète cette présentation statique pour tous les chapitres. */
   @media (prefers-reduced-motion: reduce) {
     .punishment-main-scene {
       height: auto;
@@ -77,6 +91,8 @@
   }
 }
 
+/* Texte en bas à droite, masqué jusqu’à son tour dans la timeline.
+ * Les tailles souples et la hauteur maximale limitent son encombrement. */
 #le-prix-a-payer .punishment-caption {
   opacity: 0;
   visibility: hidden;
@@ -99,6 +115,7 @@
   -webkit-user-select: none;
 }
 
+/* > vise les enfants directs; p + p ajoute une marge entre les paragraphes voisins. */
 #le-prix-a-payer .punishment-caption > p {
   margin: 0;
 }
@@ -107,6 +124,7 @@
   margin-top: 0.6em;
 }
 
+/* Sur mobile, le texte prend presque toute la largeur pour rester lisible. */
 @media (max-width: 768px) {
   #le-prix-a-payer .punishment-caption {
     bottom: 3%;
@@ -116,6 +134,7 @@
   }
 }
 
+/* Exception pour les textes de l’œil : en haut à gauche. auto annule les bords opposés. */
 #le-prix-a-payer .punishment-eye-caption {
   top: 6%;
   bottom: auto;
