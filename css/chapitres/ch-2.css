@@ -1,6 +1,6 @@
 #lenvoyee-divine {
   box-sizing: border-box;
-  background: linear-gradient(to bottom, #2A5877 0%, #C3E4D7 100%);
+  background: linear-gradient(to bottom, #2A5877 0%, #00312B 100%);
 }
 
 .divine-title-screen {
@@ -10,6 +10,15 @@
   place-items: center;
 }
 
+
+@media (prefers-reduced-motion: no-preference) {
+  #lenvoyee-divine {
+    margin-top: -5vh;
+    margin-top: -5svh;
+  }
+}
+
+
 .divine-title-screen h1 {
   margin: 0;
   color: #fff;
@@ -18,47 +27,83 @@
 }
 
 .divine-layout {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0;
-  min-height: 100vh;
-  min-height: 100svh;
+  display: block;
   box-sizing: border-box;
 }
 
-.divine-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
+.divine-horizontal-viewport {
+  position: relative;
   width: 100vw;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin-left: calc(35% - 20vw);
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
 }
 
-.divine-row-left {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  margin-left: -20%;
+.divine-horizontal-track {
+  display: flex;
+  width: 200vw;
+  height: 100%;
 }
+
+.divine-panel {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+}
+
+.divine-panel img {
+  position: absolute;
+  inset: 0;
+  width: min(90vw, 140rem);
+  height: 80vh;
+  height: 78svh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+
+.divine-panel-text {
+  position: absolute;
+  right: 6vw;
+  bottom: clamp(2rem, 8vh, 6rem);
+  left: 6vw;
+  z-index: 1;
+  max-width: 40rem;
+  margin: 0 auto;
+  color: #fff;
+  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(20, 30, 45, 0.75);
+  will-change: transform, opacity;
+}
+
+
 
 .goddess-scene {
   position: relative;
-  left: 50%;
   width: 100vw;
   height: 100vh;
   height: 100svh;
   min-height: 100vh;
   min-height: 100svh;
-  margin-left: 0;
-  transform: translateX(-50%);
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.goddess-scene::before {
+  content: none;
 }
 
 .goddess-scene .goddess-layer {
   position: absolute;
-  inset: -3%;
-  width: 106%;
-  height: 106%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center;
   pointer-events: none;
@@ -87,26 +132,6 @@
 
 .goddess-front-layer {
   z-index: 7;
-}
-
-.recolte,
-.vetements {
-  width: 50vw;
-  height: 100vh;
-  height: 100svh;
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-}
-
-.recolte {
-  justify-self: end;
-  object-position: right center;
-}
-
-.vetements {
-  justify-self: start;
-  object-position: left center;
 }
 
 .text-left,
@@ -179,17 +204,49 @@
 }
 
 @media (max-width: 700px) {
-  .divine-row,
-  .divine-row-left {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
+  .divine-panel img {
+    width: 94vw;
+    height: 70vh;
+    height: 70svh;
   }
 
-  .recolte,
-  .vetements {
-    width: 100vw;
-    height: 75vh;
-    max-height: none;
-    justify-self: center;
+  .divine-panel-text {
+    right: 5vw;
+    bottom: 5vh;
+    left: 5vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divine-horizontal-viewport {
+    height: auto;
+    overflow: visible;
+  }
+
+  .divine-horizontal-track {
+    display: block;
+    width: 100%;
+  }
+
+  .divine-panel {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+  }
+
+  .divine-panel img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: min(90vw, 75rem);
+    height: 70vh;
+    height: 70svh;
+    margin: 0 auto;
+  }
+
+  .divine-panel-text {
+    position: relative;
+    inset: auto;
+    padding: 1rem 5vw 3rem;
   }
 }

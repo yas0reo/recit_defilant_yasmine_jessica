@@ -1,8 +1,11 @@
+// Ce chapitre n'ajoute pas de contenu média généré automatiquement.
 export function createMedia(chapter) {
   return "";
 }
 
+// Anime la scène du silence, puis la scène suivante.
 export function animate(section) {
+  // Récupère les éléments de la scène du silence et de la scène qui la suit.
   const stage = section.querySelector(".silence-stage");
   const title = section.querySelector(".chapitre-section");
   const trapped = section.querySelector(".trapped");
@@ -12,6 +15,7 @@ export function animate(section) {
   const triste = scene2?.querySelector(".triste");
   const scene2Texts = scene2?.querySelectorAll(".scene2-text p");
 
+  // Arrête si la structure HTML attendue n'est pas présente.
   if (
     !stage ||
     !title ||
@@ -22,10 +26,13 @@ export function animate(section) {
     !triste ||
     !scene2Texts?.length
   ) return;
+  // Respecte le réglage système qui réduit les animations.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // Cache les éléments qui doivent apparaître pendant le défilement.
   gsap.set([trapped, chains, trappedText], { autoAlpha: 0 });
 
+  // Épingle la scène du silence et révèle ses éléments dans l'ordre.
   gsap.timeline({
     scrollTrigger: {
       trigger: stage,
@@ -43,6 +50,7 @@ export function animate(section) {
     .to(chains, { autoAlpha: 1, duration: 1 })
     .to(stage, { autoAlpha: 0, duration: 0.8 });
 
+  // Fait apparaître l'image triste en réduisant progressivement son agrandissement.
   gsap.timeline({
     scrollTrigger: {
       trigger: scene2,
@@ -58,6 +66,7 @@ export function animate(section) {
       { autoAlpha: 1, scale: 2, duration: 2, ease: "none" },
     );
 
+  // Épingle la deuxième scène pendant que ses paragraphes apparaissent l'un après l'autre.
   gsap.timeline({
     scrollTrigger: {
       trigger: scene2,
