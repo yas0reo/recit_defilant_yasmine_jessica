@@ -38,7 +38,7 @@ export function animateIntro() {
 
     // les animations du titre h1, poissons et paragraphes.
   })
-    .to(title, { y: 80, autoAlpha: 0, ease: "none" }, 0)
+    .to(title, { y: 60, autoAlpha: 0, ease: "none" }, 0)
     .to(fishRight, { opacity: 1, y: 0, ease: "none" }, 0.08)
     .to(fishLeft, { opacity: 1, y: 0, ease: "none" }, 0.08)
     .to(textItems[0], { opacity: 1, y: 0, ease: "none" }, 0.48)   // Commence à 48 % de la timeline.
@@ -52,7 +52,6 @@ export function createMedia(chapter) {
 }
 
 // ANIMATIONS DES SECTIONS
-
 // Anime les textes au défilement et déplace les couches selon la position du pointeur.
 export function animate(section) {
   // Récupère les couches avec parallaxe, le conteneur et les paragraphes.
@@ -63,7 +62,7 @@ export function animate(section) {
   );
 
   // Épingle le conteneur et révèle ses paragraphes les uns après les autres.
-  if (container && textItems.length) {
+  if (container && textItems.length) { //texts 
     gsap.set(textItems, { autoAlpha: 0, y: 26 });
 
     const timeline = gsap.timeline({
@@ -100,7 +99,7 @@ export function animate(section) {
     gsap.quickTo(layer, "x", { duration: 0.6, ease: "power3.out" }),
   );
   const moveY = layers.map((layer) =>
-    gsap.quickTo(layer, "y", { duration: 0.6, ease: "power3.out" }),
+    gsap.quickTo(layer, "y", { duration: 0.6, ease: "power3.out" }), // Rend le mouvement fluide en ralentissant progressivement.
   );
 
   // Replace toutes les couches à leur position initiale quand le pointeur quitte la section.

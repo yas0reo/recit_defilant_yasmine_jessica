@@ -49,7 +49,7 @@ export function animate(section) {
     .to(titleScreen, { autoAlpha: 0, duration: 0.6 })
     .to(content, { autoAlpha: 1, duration: 0.6 }, "<");
 
-  // Place les vêtements et les textes sous leur position finale avant leur entrée.
+  // Place vêtements et les textes sous leur position finale avant leur entrée.
   gsap.set(vetements, { autoAlpha: 0, yPercent: 110 });
   gsap.set(vetementsText, { autoAlpha: 0, y: 40 });
   gsap.set(recolteText, { autoAlpha: 0, y: 40 });
@@ -111,7 +111,7 @@ export function animate(section) {
     // Fait apparaître les couches l'une après l'autre, puis les paragraphes.
     goddessTimeline
       .to(goddessLayers, {
-        autoAlpha: 1,
+        autoAlpha:1,
         yPercent: 0,
         scale: 1,
         duration: 0.7,

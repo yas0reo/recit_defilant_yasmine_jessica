@@ -55,23 +55,25 @@ export function animate(section) {
     scrollTrigger: {
       trigger: scene2,
       start: "top 85%",
-      end: "bottom 20%",
+      end: "bottom 50%",
       scrub: true,
       invalidateOnRefresh: true,
     },
   })
+
     .fromTo(
       triste,
       { autoAlpha: 0, scale: 4 },
-      { autoAlpha: 1, scale: 2, duration: 2, ease: "none" },
+      { autoAlpha: 1, scale: 2, duration: 2, ease: "none" }, //reduit la taille
     );
-
+     
+  // ANIMATION DE LA DEUXIÈME SCÈNE
   // Épingle la deuxième scène pendant que ses paragraphes apparaissent l'un après l'autre.
   gsap.timeline({
     scrollTrigger: {
       trigger: scene2,
-      start: "top top",
-      end: "+=500%",
+      start: "top top", // Commence lorsque le haut de la scène atteint le haut de la fenêtre.
+      end: "+=500%", 
       scrub: true,
       pin: scene2,
       anticipatePin: 1,
@@ -79,7 +81,7 @@ export function animate(section) {
     },
   }).fromTo(
     scene2Texts,
-    { autoAlpha: 0, y: 10 },
+    { autoAlpha: 0, y: 10 }, // Les paragraphes commencent invisibles et 10 pixels plus bas.
     { autoAlpha: 1, y: 0, duration: 2, stagger: 2, ease: "none" },
   );
 }
