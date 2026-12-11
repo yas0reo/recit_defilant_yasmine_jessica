@@ -1,8 +1,14 @@
+/* =============================
+   CHAPITRE 6 — LE SILENCE ÉTERNEL
+============================= */
+
+/* Fond sombre du chapitre. */
 #le-silence-eternel {
 	position: relative;
 	background-color: #100F15;
 }
 
+/* Première scène pleine écran. */
 .silence-stage {
 	position: relative;
 	height: 100vh;
@@ -11,6 +17,7 @@
 	background-color: #100F15;
 }
 
+/* Titre principal de la scène. */
 .chapitre-section h1 {
 	margin: 0;
 	color: #fff;
@@ -18,18 +25,16 @@
 	text-align: center;
 }
 
-.scene2 {
-	position: relative;
+.chapitre-section {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
 	display: grid;
-	min-height: 100vh;
-	min-height: 100svh;
 	place-items: center;
-	box-sizing: border-box;
-	overflow: hidden;
-	background-color: #100F15;
-	color: #fff;
+	pointer-events: none;
 }
 
+/* Personnage emprisonné et chaînes superposées. */
 .chains,
 .trapped {
 	position: absolute;
@@ -49,26 +54,34 @@
 	z-index: 1;
 }
 
-.chapitre-section {
-	position: absolute;
-	inset: 0;
-	z-index: 3;
-	display: grid;
-	place-items: center;
-	pointer-events: none;
-}
-
+/* Texte accompagnant la prison céleste. */
 .trapped-text {
 	position: absolute;
 	right: 8%;
 	bottom: 85%;
 	left: 8%;
 	z-index: 4;
-	margin: 0 auto;
 	max-width: 48rem;
+	margin: 0 auto;
 	font-size: 20px;
 	color: #fff;
 	text-align: center;
+}
+
+/* =============================
+   DEUXIÈME SCÈNE
+============================= */
+
+.scene2 {
+	position: relative;
+	display: grid;
+	min-height: 100vh;
+	min-height: 100svh;
+	place-items: center;
+	box-sizing: border-box;
+	overflow: hidden;
+	background-color: #100F15;
+	color: #fff;
 }
 
 .triste {
@@ -82,14 +95,15 @@
 	transform-origin: center;
 }
 
+/* Paragraphes placés au-dessus de la seconde scène. */
 .scene2-text {
 	position: absolute;
 	right: 8%;
 	top: clamp(1.5rem, 5vh, 4rem);
 	left: 8%;
 	z-index: 1;
-	margin: 0 auto;
 	max-width: 48rem;
+	margin: 0 auto;
 	font-size: 20px;
 	text-align: center;
 }

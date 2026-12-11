@@ -1,15 +1,20 @@
+/* =============================
+   CHAPITRE 2 — L'ENVOYÉE DIVINE
+============================= */
+
+/* Fond général du chapitre. */
 #lenvoyee-divine {
   box-sizing: border-box;
   background: linear-gradient(to bottom, #2A5877 0%, #00312B 100%);
 }
 
+/* Écran-titre plein écran centré. */
 .divine-title-screen {
   display: grid;
   min-height: 100vh;
   min-height: 100svh;
   place-items: center;
 }
-
 
 @media (prefers-reduced-motion: no-preference) {
   #lenvoyee-divine {
@@ -18,7 +23,6 @@
   }
 }
 
-
 .divine-title-screen h1 {
   margin: 0;
   color: #fff;
@@ -26,10 +30,9 @@
   text-align: center;
 }
 
-.divine-layout {
-  display: block;
-  box-sizing: border-box;
-}
+/* =============================
+   DÉFILEMENT HORIZONTAL
+============================= */
 
 .divine-horizontal-viewport {
   position: relative;
@@ -39,6 +42,7 @@
   overflow: hidden;
 }
 
+/* Deux panneaux placés côte à côte. */
 .divine-horizontal-track {
   display: flex;
   width: 200vw;
@@ -81,23 +85,20 @@
   will-change: transform, opacity;
 }
 
-
+/* =============================
+   SCÈNE DE LA DÉESSE
+============================= */
 
 .goddess-scene {
   position: relative;
   width: 100vw;
   height: 100vh;
   height: 100svh;
-  min-height: 100vh;
-  min-height: 100svh;
   margin-left: calc(50% - 50vw);
   overflow: hidden;
 }
 
-.goddess-scene::before {
-  content: none;
-}
-
+/* Couches empilées pour la parallaxe. */
 .goddess-scene .goddess-layer {
   position: absolute;
   inset: 0;
@@ -110,60 +111,31 @@
   will-change: transform, opacity;
 }
 
-.goddess-back-layer {
-  z-index: 1;
+.goddess-back-layer { 
+  z-index: 1; 
 }
 
-.goddess-yellowmoon-layer {
+.goddess-yellowmoon-layer { 
   z-index: 2;
+ }
+
+.goddess-god-layer { 
+  z-index: 3; 
 }
 
-.goddess-god-layer {
-  z-index: 3;
+.goddess-people2-layer { 
+  z-index: 4; 
 }
 
-.goddess-people2-layer {
-  z-index: 4;
+.goddess-people1-layer { 
+  z-index: 5; 
 }
 
-.goddess-people1-layer {
-  z-index: 5;
+.goddess-front-layer { 
+  z-index: 7; 
 }
 
-.goddess-front-layer {
-  z-index: 7;
-}
-
-.text-left,
-.text-right {
-  max-width: 40rem;
-  margin: 0 auto;
-  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
-  line-height: 1.5;
-  text-align: center;
-  color: #fff;
-}
-
-.text-left {
-  justify-self: center;
-}
-
-.text-right {
-  justify-self: center;
-}
-
-
-.goddess-scene .goddess-texts {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 2.5vw, 2rem);
-  margin: 0 auto;
-  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
-  line-height: 1.5;
-  text-align: center;
-  color: #fff;
-}
-
+/* Textes au premier plan de la scène. */
 .goddess-texts {
   position: absolute;
   right: 0;
@@ -189,19 +161,9 @@
   text-shadow: 0 2px 14px rgba(20, 30, 45, 0.75);
 }
 
-.chapter-transition {
-  position: relative;
-  z-index: 30;
-  height: 50vh;
-  margin: -105px 0 0;
-  background: linear-gradient(
-    to bottom,
-    #2A5877  0%,
-    #4a84a8  35%,
-    #19244b 68%,
-    #121A37 100%
-  );
-}
+/* =============================
+   ADAPTATIONS RESPONSIVE
+============================= */
 
 @media (max-width: 700px) {
   .divine-panel img {

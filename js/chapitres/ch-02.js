@@ -1,10 +1,5 @@
 // Chapitre 2
 
-// Ce chapitre n'ajoute pas de contenu média généré automatiquement.
-export function createMedia(chapter) {
-  return "";
-}
-
 // Anime l'introduction divine, le défilement horizontal et la scène de la déesse.
 export function animate(section) {
   // Récupère les écrans et les éléments qui seront animés.
@@ -15,15 +10,15 @@ export function animate(section) {
   const vetementsPanel = section.querySelector(".divine-panel-vetements");
   const recoltePanel = section.querySelector(".divine-panel-recolte");
   const vetements = vetementsPanel?.querySelector(".vetements");
-  const recolte = recoltePanel?.querySelector(".recolte");
   const recolteText = recoltePanel?.querySelector(".divine-panel-text");
   const vetementsText = vetementsPanel?.querySelector(".divine-panel-text");
   const goddessScene = section.querySelector(".goddess-scene");
   const goddessLayers = goddessScene
     ? [...goddessScene.querySelectorAll(".goddess-layer")]
     : [];
-  const goddessText = section.querySelector(".goddess-texts");
-  const goddessParagraphs = goddessText?.querySelectorAll("p") ?? [];
+  const goddessParagraphs = goddessScene
+    ? [...goddessScene.querySelectorAll(".goddess-texts p")]
+    : [];
 
   // Arrête l'animation si les éléments essentiels du chapitre sont absents.
   if (
@@ -32,10 +27,8 @@ export function animate(section) {
     !horizontalViewport ||
     !horizontalTrack ||
     !vetements ||
-    !recolte ||
     !vetementsText ||
-    !recolteText ||
-    !recoltePanel
+    !recolteText
   ) return;
 
   // Cache le contenu jusqu'à ce que l'écran-titre commence à disparaître.
@@ -47,7 +40,7 @@ export function animate(section) {
       trigger: titleScreen,
       start: "top top",
       end: "+=180%",
-      scrub: 1.5,
+      scrub: 1.2, // Contrôle la vitesse du défilement.
       pin: titleScreen,
       anticipatePin: 1,
       invalidateOnRefresh: true,
@@ -97,7 +90,7 @@ export function animate(section) {
     .to({}, { duration: 0.5 });
 
   // Anime les couches de la déesse, puis fait apparaître ses paragraphes.
-  if (goddessScene && goddessLayers.length && goddessParagraphs.length) {
+  if (goddessScene && goddessLayers.length && goddessParagraphs.length >= 2) {
     // Prépare les couches et les textes dans leur état initial, avant leur apparition.
     gsap.set(goddessLayers, { autoAlpha: 0, yPercent: 5, scale: 1.04 });
     gsap.set(goddessParagraphs, { autoAlpha: 0, y: 35 });
@@ -136,43 +129,43 @@ export function animate(section) {
         ">0.15",
       );
 
-    // Ajoute un léger mouvement de parallaxe à la souris, sauf pour les appareils tactiles.
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // Crée des déplacements fluides pour chaque couche.
-      const moveX = goddessLayers.map((layer) =>
-        gsap.quickTo(layer, "x", { duration: 0.6, ease: "power3.out" }),
-      );
-      const moveY = goddessLayers.map((layer) =>
-        gsap.quickTo(layer, "y", { duration: 0.6, ease: "power3.out" }),
-      );
-      const reset = () => {
-        moveX.forEach((move) => move(0));
-        moveY.forEach((move) => move(0));
-      };
+    // Crée des déplacements fluides pour chaque couche.
+    const moveX = goddessLayers.map((layer) =>
+      gsap.quickTo(layer, "x", { duration: 0.6, ease: "power3.out" }),
+    );
+    const moveY = goddessLayers.map((layer) =>
+      gsap.quickTo(layer, "y", { duration: 0.6, ease: "power3.out" }),
+    );
 
-      // Calcule la position de la souris et déplace chaque couche selon sa profondeur.
-      const handlePointerMove = (event) => {
-        if (event.pointerType === "touch") return;
+    // Replace toutes les couches à leur position initiale.
+    const reset = () => {
+      moveX.forEach((move) => move(0));
+      moveY.forEach((move) => move(0));
+    };
 
-        const bounds = goddessScene.getBoundingClientRect();
-        const positionX = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const positionY = (event.clientY - bounds.top) / bounds.height - 0.5;
+    // Calcule la position de la souris et déplace chaque couche selon sa profondeur.
+    const handlePointerMove = (event) => {
+      if (event.pointerType === "touch") return;
 
-        goddessLayers.forEach((layer, index) => {
-          const depth = Number(layer.dataset.parallaxDepth);
-          moveX[index](positionX * depth);
-          moveY[index](positionY * depth);
-        });
-      };
+      const bounds = goddessScene.getBoundingClientRect();
+      const positionX = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const positionY = (event.clientY - bounds.top) / bounds.height - 0.5;
 
-      goddessScene.addEventListener("pointermove", handlePointerMove);
-      goddessScene.addEventListener("pointerleave", reset);
-      // Retire les écouteurs lorsque l'animation du chapitre est nettoyée.
-      return () => {
-        goddessScene.removeEventListener("pointermove", handlePointerMove);
-        goddessScene.removeEventListener("pointerleave", reset);
-      };
-    }
+      goddessLayers.forEach((layer, index) => {
+        const depth = Number(layer.dataset.parallaxDepth);
+        moveX[index](positionX * depth);
+        moveY[index](positionY * depth);
+      });
+    };
+
+    goddessScene.addEventListener("pointermove", handlePointerMove);
+    goddessScene.addEventListener("pointerleave", reset);
+
+    // Retire les écouteurs lorsque l'animation du chapitre est nettoyée.
+    return () => {
+      goddessScene.removeEventListener("pointermove", handlePointerMove);
+      goddessScene.removeEventListener("pointerleave", reset);
+    };
   }
 }
 

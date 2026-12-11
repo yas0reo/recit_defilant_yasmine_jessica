@@ -1,7 +1,13 @@
+/* =============================
+   CHAPITRE 1 — INTRODUCTION
+============================= */
+
+/* Conserve une hauteur minimale pour le chapitre. */
 #le-royaume-sous-la-lune {
   min-height: 100vh;
 }
 
+/* Écran d'introduction plein écran. */
 .intro {
   position: relative;
   min-height: 100vh;
@@ -18,23 +24,20 @@
   isolation: isolate;
 }
 
+/* Décor principal : lune et bambous. */
 .intro-moon,
 .intro-bamboo {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
 .intro-moon {
   z-index: 1;
-  object-fit: contain;
-  width: 70%;
-  height: 50%;
   left: 15%;
   top: 25%;
-  padding: 0;
-  object-position: center;
+  width: 70%;
+  height: 50%;
+  object-fit: contain;
 }
 
 .intro-bamboo {
@@ -43,9 +46,9 @@
   width: 108%;
   height: 116%;
   object-fit: cover;
-  object-position: center;
 }
 
+/* Poissons animés au défilement. */
 .intro-fish {
   position: absolute;
   z-index: 3;
@@ -66,6 +69,7 @@
   bottom: 20%;
 }
 
+/* Titre placé au centre de la scène. */
 .intro h1 {
   position: absolute;
   z-index: 3;
@@ -81,6 +85,7 @@
   text-shadow: 0 4px 24px rgba(16, 16, 45, 0.6);
 }
 
+/* Paragraphes révélés pendant l'introduction. */
 .intro-text {
   position: absolute;
   z-index: 5;
@@ -105,18 +110,21 @@
   top: 80%;
 }
 
+/* Transition entre l'introduction et la section suivante. */
 .intro + .background-gradient {
   margin-top: -5px;
 }
 
 .background-gradient {
-  position: relative;
-  display: block;
   width: 100%;
   min-height: 30vh;
   margin-bottom: -5px;
   background: linear-gradient(180deg, #30305e 0%, #CCD6A7 100%);
 }
+
+/* =============================
+   SECTION AVEC PARALLAXE
+============================= */
 
 .parallax-container {
   position: relative;
@@ -126,7 +134,8 @@
   touch-action: pan-y;
 }
 
-.parallax-container::before {
+/* Estompe uniquement le haut de la scène du royaume. */
+#le-royaume-sous-la-lune .parallax-container::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -140,11 +149,10 @@
   );
 }
 
-
-
+/* Textes racontant l'histoire du royaume. */
 .royaume-texts {
   position: absolute;
-  inset: 0;
+  inset: -500px 0 0;
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -153,32 +161,23 @@
   gap: clamp(0.9rem, 2vh, 1.4rem);
   width: min(88vw, 900px);
   margin: 0 auto;
-  top: -500px;
   text-align: center;
   pointer-events: none;
 }
 
-.royaume-texts h1,
 .royaume-texts p {
+  max-width: 42ch;
   margin: 0;
   color: #f4ead5;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  line-height: 1.55;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
   opacity: 0;
   transform: translateY(26px);
   will-change: opacity, transform;
 }
 
-.royaume-texts h1 {
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  text-transform: uppercase;
-}
-
-.royaume-texts p {
-  max-width: 42ch;
-  font-size: clamp(1.25rem, 2.6vw, 2rem);
-  line-height: 1.55;
-}
-
+/* Couches illustrées déplacées selon la profondeur. */
 .parallax-layer {
   position: absolute;
   inset: -1%;
@@ -190,23 +189,9 @@
   will-change: transform;
 }
 
-.layer-background {
-  z-index: 1;
-}
-
-.layer-mountains {
-  z-index: 2;
-}
-
-.layer-city {
-  z-index: 3;
-}
-
-.layer-mountain {
-  z-index: 4;
-}
-
-.layer-foreground {
-  z-index: 5;
-}
+.layer-background { z-index: 1; }
+.layer-mountains { z-index: 2; }
+.layer-city { z-index: 3; }
+.layer-mountain { z-index: 4; }
+.layer-foreground { z-index: 5; }
 
