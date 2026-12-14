@@ -46,7 +46,7 @@ export function animate(section) {
   if (title) timeline.to(title, { autoAlpha: 0, duration: 0.6 });
   // Réglages de revealCaption : durée d’entrée, décalage entre paragraphes, pause finale.
   // Avec scrub, ces durées répartissent la distance de scroll plutôt que des secondes fixes.
-  const readingPace = { duration: 1, stagger: 3, hold: 1.5 };
+  const readingPace = { duration: 0.7, stagger: 0.9, hold: 0.7 };
   // Cette sous-timeline contient la lecture devant les divins et l’apparition de la déesse.
   const divineReading = revealCaption(captions[0], readingPace);
   if (character) {

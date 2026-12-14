@@ -51,16 +51,16 @@ body {
 
 .chapitres-nav {
   position: fixed;
-  top: 50%;
-  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
   z-index: 100;
-  max-width: 12rem;
+  max-width: 10rem;
   max-height: 80vh;
   overflow-y: auto;
-  transform: translateY(-50%);
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
   background: rgba(24, 19, 44, 0.85);
+  font-size: 0.8rem;
 }
 
 .chapitres-nav ol {
@@ -70,7 +70,7 @@ body {
 }
 
 .chapitres-nav li + li {
-  margin-top: 0.6rem;
+  margin-top: 0.35rem;
 }
 
 .chapitres-nav a {

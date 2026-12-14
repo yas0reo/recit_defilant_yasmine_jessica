@@ -23,11 +23,11 @@ export function animate(section) {
   // Sous-timeline de lecture : un bloc apparaît, ses paragraphes montent, puis il laisse place au suivant.
   // Les animations sur {} sont des pauses de lecture dans la progression du scroll.
   const reading = gsap.timeline()
-    .to(captions[0], { autoAlpha: 1, duration: 0.2 })
+    .set(captions[0], { autoAlpha: 1 })
     .add(revealCaption(captions[0]))
     .to({}, { duration: 2 })
     .to(captions[0], { autoAlpha: 0, duration: 0.3 })
-    .to(captions[1], { autoAlpha: 1, duration: 0.2 })
+    .set(captions[1], { autoAlpha: 1 })
     .add(revealCaption(captions[1]))
     .to({}, { duration: 2 });
 
