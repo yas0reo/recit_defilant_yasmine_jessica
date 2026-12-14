@@ -144,12 +144,12 @@ Médias animables choisis :
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
-| Semaine | [Prénom] | [Prénom] |
+| Semaine | Yasmine | Jessica |
 | ------- | -------- | -------- |
-| 23 oct. | yasmine  | jessica  |
-| 28 oct. |          |          |
-| 4 nov.  |          |          |
-| 11 nov. |          |          |
+| 23 oct. | Finaliser la direction artistique  | Finaliser le storyboard, préparer les illustrations  |
+| 28 oct. |  Intégrer les chapitres 3, 4 et 5         |  Intégrer les chapitres 1, 2 et 6        |
+| 4 nov.  |    commencer les animations GSAP/CSS      |  commencer les animations GSAP/CSS        |
+| 11 nov. |      modifier des animations et ajoue de vue.js  |   modifier des illustrations, animations et ajoue de vue.js      |
 
 ## 10. Les risques et le plan B
 
