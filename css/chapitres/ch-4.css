@@ -96,9 +96,7 @@
     right: clamp(1rem, 4vw, 5rem);
     z-index: 6;
     box-sizing: border-box;
-    width: min(42%, 34rem);
-    max-height: 80%;
-    overflow-y: auto;
+    width: min(40%, 35rem);
     margin: 0;
     padding: 0.5em 0.9em;
     border-radius: 0.5rem;
@@ -111,8 +109,7 @@
     .refuge-caption {
       top: 5%;
       right: 1rem;
-      width: min(90%, 34rem);
-      max-height: 65%;
+      width: min(90%, 40rem);
       font-size: 1rem;
       line-height: 1.5;
     }

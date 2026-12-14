@@ -101,9 +101,7 @@
   right: clamp(1rem, 4vw, 5rem);
   z-index: 3;
   box-sizing: border-box;
-  width: min(44%, 34rem);
-  max-height: 80%;
-  overflow-y: auto;
+    width: min(70%, 37rem);
   margin: 0;
   padding: 0.5em 0.9em;
   font-size: clamp(1rem, 1.8vw, 1.35rem);
