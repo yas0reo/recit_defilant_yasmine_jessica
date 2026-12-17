@@ -90,7 +90,11 @@ export function animate(section) {
     .to({}, { duration: 1.5 }, "divinesRead")
     // Petit rapprochement des étoiles, puis fondu vers le portrait : aucun zoom de l’œil ici.
     .to(stars, { scale: 1.15, duration: 1.5 })
-    .to(stars, { autoAlpha: 0, duration: 0.8 })
+    .to(stars, {
+      // Sur mobile, je conserve la composition dans la largeur de l’écran.
+      scale: () => (window.matchMedia("(max-width: 768px)").matches ? 1 : 1.15),
+      duration: 1.5,
+    })
     .to(portrait, { autoAlpha: 1, duration: 0.8 }, "<")
     .set(captions[0], { autoAlpha: 0 })
     .set(captions[1], { autoAlpha: 1 })

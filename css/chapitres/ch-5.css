@@ -140,3 +140,48 @@
   right: auto;
   text-align: left;
 }
+
+/* Mobile : les textes des divins restent en haut à droite, hors du visuel tourné. */
+@media (max-width: 768px) {
+  #le-prix-a-payer .punishment-caption:not(.punishment-eye-caption) {
+    top: 1rem;
+    bottom: auto;
+    right: 1rem;
+    text-align: right;
+  }
+}
+ 
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* Même format de composition que les météores : toute la largeur, hauteur proportionnelle. */
+  #le-prix-a-payer .punishment-stars {
+    inset: 50% 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1920 / 1800;
+    translate: 0 -50%;
+  }
+ 
+  #le-prix-a-payer .punishment-star {
+    object-fit: contain;
+  }
+ 
+  #le-prix-a-payer .punishment-character {
+    left: 50%;
+    width: 65%;
+    max-height: 55%;
+    transform: translateX(-50%);
+  }
+ 
+  /* On inverse largeur et hauteur AVANT la rotation.
+   * Après 90°, l’œil remplit l’écran; toutes les images de larme tournent avec lui.
+   * translate/rotate restent indépendants des transformations ajoutées par GSAP. */
+  #le-prix-a-payer .punishment-portrait {
+    inset: 50% auto auto 50%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    translate: -50% -50%;
+    rotate: 90deg;
+    transform-origin: center;
+  }
+}

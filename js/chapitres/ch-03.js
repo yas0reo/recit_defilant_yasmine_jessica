@@ -29,7 +29,9 @@ export function animate(section) {
   const lightningFlash = section.querySelector(".lightning-flash");
 
   const fireScene = section.querySelector(".fire-scene");
-  const fireWall = section.querySelector(".fire-wall");
+  const fireLayers = section.querySelectorAll(
+    ".flames-layer, .flamesLayer, .flames-layers",
+  );
   const fireGlow = section.querySelector(".fire-glow");
 
   // Sécurité : si une image ou une scène essentielle manque, je quitte la fonction.
@@ -51,7 +53,6 @@ export function animate(section) {
     !lightnings.length ||
     !lightningFlash ||
     !fireScene ||
-    !fireWall ||
     !fireGlow
   )
     return;
@@ -79,11 +80,12 @@ export function animate(section) {
   gsap.set([
     moonShadow, moonLight, moonRedBackground,
     ...meteors, ...lightnings,
-    meteorFlash, lightningFlash, fireGlow,
+    meteorFlash, lightningFlash,
   ], { opacity: 0 });
-  // scaleY: 0 écrase les flammes verticalement. L’origine en bas les fera pousser du sol.
-  gsap.set(fireWall, {
-    scaleY: 0,
+  gsap.set(fireGlow, { opacity: 0 });
+  gsap.set(fireLayers, {
+    opacity: 1,
+    yPercent: 100,
     transformOrigin: "bottom center",
   });
 
@@ -180,8 +182,11 @@ export function animate(section) {
       meteors,
       { x: -250, y: -300, opacity: 0 },
       {
-        x: () => Math.min(450, section.clientWidth * 0.35),
-        y: () => Math.min(550, meteorScene.clientHeight * 0.6),
+        x: (i, meteor) =>
+          meteorScene.clientWidth * 0.68 - meteor.offsetLeft - meteor.offsetWidth / 2,
+        y: (i, meteor) =>
+          meteorScene.clientHeight / 2 - meteor.offsetTop - meteor.offsetHeight / 2
+          + Math.min(160, meteorScene.clientHeight * 0.56),
         opacity: 1,
         duration: 2,
         stagger: 0.2,
@@ -240,21 +245,15 @@ export function animate(section) {
       "<",
     );
 
-  // Dernière scène : les flammes grandissent et la lueur arrive en même temps.
+  // Dernière scène : chaque couche monte depuis le bas avec un léger décalage.
   timeline
-    .to(fireWall, {
-      scaleY: 1,
+    .to(fireLayers, {
+      yPercent: 0,
       duration: 3,
-      ease: "none",
+      stagger: 0.45,
+      ease: "power2.out",
     })
-    .to(
-      fireGlow,
-      {
-        opacity: 1,
-        duration: 2,
-      },
-      "<",
-    )
+    .to(fireGlow, { opacity: 1, duration: 2 }, "<")
     .add(revealCaption(fireScene.querySelector(".cataclysm-caption")), "<")
     .to({}, { duration: 1 });
 }
@@ -294,7 +293,7 @@ async function loadMoonData(panel) {
     const requestedAt = new Date().toISOString();
     const response = await fetch(
       "https://www.cyclecalcs.com/v2/moon?at=" +
-        encodeURIComponent(requestedAt),
+      encodeURIComponent(requestedAt),
       { signal: controller.signal },
     );
     // fetch ne signale pas tout seul une réponse HTTP en erreur : je vérifie response.ok.
@@ -307,10 +306,10 @@ async function loadMoonData(panel) {
     }
     percent = value;
     at = requestedAt;
-  // Si le réseau ou les données échouent, je garde le relevé de secours et je l’indique.
+    // Si le réseau ou les données échouent, je garde le relevé de secours et je l’indique.
   } catch {
     offline = true;
-  // finally passe dans les deux cas : je supprime le minuteur devenu inutile.
+    // finally passe dans les deux cas : je supprime le minuteur devenu inutile.
   } finally {
     clearTimeout(timeout);
   }

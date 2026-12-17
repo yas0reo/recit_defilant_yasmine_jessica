@@ -68,21 +68,45 @@
     object-fit: fill;
   }
 
-  .goddess-guide-image {
+  .goddess-guide-image,
+  .mini-person-image {
+    position: absolute;
     height: auto;
-    bottom: 10%;
-    left: 3%;
-    z-index: 1;
-    width: clamp(650px, 55vw, 1050px);
+    bottom: -6%;
+    width: clamp(1300px, 135vw, 2300px);
     max-width: none;
+  }
+
+  .goddess-guide-image {
+    left: -12%;
+    z-index: 1;
+  }
+
+  .mini-person-image {
+    left: 5%;
+    z-index: 3;
   }
 
   /* Version mobile : je remplace la grande largeur minimale par une taille liée à l’écran. */
   @media (max-width: 768px) {
     .goddess-guide-image {
-      bottom: 12%;
-      left: 5%;
-      width: 95vw;
+      bottom: 8%;
+      left: -50%;
+      width: 185vw;
+      max-width: none;
+    }
+
+    .mini-person-image {
+      bottom: 8%;
+      left: -8%;
+      width: 340vw;
+      max-width: none;
+    }
+
+    .refuge-clouds {
+      top: 50%;
+      height: 30%;
+      transform: translateY(-50%);
     }
   }
   /* Les textes restent à droite. pointer-events et user-select empêchent clics et sélection.
