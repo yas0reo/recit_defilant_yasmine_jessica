@@ -32,6 +32,5 @@ Un récit sur un thème de votre choix, par exemple :
 - une fiction (un conte, une légende, une histoire inventée).
 
 
-
-**Crédits**
-Jessica Théorêt, Yasmine Onekeo
+# Crédits 
+illustrations: Jessica Théorêt, Yasmine Onekeo
