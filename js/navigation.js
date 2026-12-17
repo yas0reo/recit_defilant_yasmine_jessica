@@ -9,7 +9,13 @@ export function createNavigation(chapters) {
 
     methods: {
       goTo(id) {
-        const section = document.getElementById(id);
+        const chapter = this.chapters.find((item) => item.id === id);
+        if (chapter?.targetId === "intro") {
+          window.scrollTo(0, 0);
+          return;
+        }
+
+        const section = document.getElementById(chapter?.targetId || id);
         if (!section) return;
 
         const reduced = window.matchMedia(

@@ -39,6 +39,7 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
 createNavigation([
   {
     id: "le-royaume-sous-la-lune",
+    targetId: "intro",
     titre: "Le royaume sous la lune",
   },
   {

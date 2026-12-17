@@ -13,7 +13,7 @@
     <nav class="chapitres-nav" aria-label="Navigation des chapitres">
       <ol>
         <li v-for="(chapter, index) in chapters" :key="chapter.id">
-          <a :href="'#' + chapter.id" :class="{ actif: index === activeChapterIndex }"
+          <a :href="'#' + (chapter.targetId || chapter.id)" :class="{ actif: index === activeChapterIndex }"
             :aria-current="index === activeChapterIndex ? 'location' : null" @click.prevent="goTo(chapter.id)">
             {{ chapter.titre }}
           </a>
@@ -28,7 +28,7 @@
 
   <main id="recit">
     <!-- CHAPITRE 1 — LE ROYAUME SOUS LA LUNE -->
-    <section class="intro">
+    <section class="intro" id="intro">
       <div class="intro-scene">
         <img src="assets/img/chapitres/desktop/1/Moon 1.png" class="intro-moon" alt="" />
         <img src="assets/img/chapitres/desktop/1/bamboos.png" class="intro-bamboo" alt="" />

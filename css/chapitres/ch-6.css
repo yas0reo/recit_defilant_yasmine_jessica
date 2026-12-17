@@ -21,6 +21,7 @@
 .chapitre-section h1 {
 	margin: 0;
 	color: #fff;
+	font-family: "Spell of Asia", serif;
 	font-size: clamp(2.5rem, 7vw, 5rem);
 	text-align: center;
 }
