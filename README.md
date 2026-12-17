@@ -30,3 +30,8 @@ Un récit sur un thème de votre choix, par exemple :
 - un explicatif (comment fonctionne quelque chose);
 
 - une fiction (un conte, une légende, une histoire inventée).
+
+
+
+**Crédits**
+Jessica Théorêt, Yasmine Onekeo
