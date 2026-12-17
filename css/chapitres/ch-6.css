@@ -58,8 +58,8 @@
 /* Texte accompagnant la prison céleste. */
 .trapped-text {
 	position: absolute;
+	top: 8%;
 	right: 8%;
-	bottom: 85%;
 	left: 8%;
 	z-index: 4;
 	max-width: 48rem;

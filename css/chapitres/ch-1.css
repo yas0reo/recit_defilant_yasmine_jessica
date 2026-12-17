@@ -152,21 +152,24 @@
 /* Textes racontant l'histoire du royaume. */
 .royaume-texts {
   position: absolute;
-  inset: -500px 0 0;
+  inset: 0;
   z-index: 20;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  gap: clamp(0.9rem, 2vh, 1.4rem);
-  width: min(88vw, 900px);
+  gap: clamp(0.25rem, 0.8vh, 0.6rem);
+  width: min(92vw, 1200px);
+  box-sizing: border-box;
+  padding: clamp(2rem, 8vh, 5rem) 0 1rem;
   margin: 0 auto;
   text-align: center;
   pointer-events: none;
 }
 
 .royaume-texts p {
-  max-width: 42ch;
+  width: 100%;
+  max-width: none;
   margin: 0;
   color: #f4ead5;
   font-size: clamp(1.25rem, 2.6vw, 2rem);
