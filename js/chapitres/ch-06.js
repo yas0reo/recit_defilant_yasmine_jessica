@@ -37,7 +37,8 @@ export function animate(section) {
     scrollTrigger: {
       trigger: stage,
       start: "top top",
-      end: "+=400%",
+      end: () =>
+        window.matchMedia("(max-width: 700px)").matches ? "+=250%" : "+=400%",
       scrub: true,
       pin: stage,
       anticipatePin: 1,
@@ -73,7 +74,8 @@ export function animate(section) {
     scrollTrigger: {
       trigger: scene2,
       start: "top top", // Commence lorsque le haut de la scène atteint le haut de la fenêtre.
-      end: "+=500%", 
+      end: () =>
+        window.matchMedia("(max-width: 700px)").matches ? "+=300%" : "+=500%",
       scrub: true,
       pin: scene2,
       anticipatePin: 1,

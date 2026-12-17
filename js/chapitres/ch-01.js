@@ -29,7 +29,8 @@ export function animateIntro() {
     scrollTrigger: {
       trigger: intro,
       start: "top top",
-      end: "+=260%",  // Augmenter cette valeur = animation plus longue pendant le défilement. / Diminuer cette valeur = animation plus courte.
+      end: () =>
+        window.matchMedia("(max-width: 700px)").matches ? "+=180%" : "+=260%",
       scrub: true,
       pin: true,  // Garde la section intro fixe à l'écran pendant l'animation.
       anticipatePin: 1,
@@ -69,7 +70,8 @@ export function animate(section) {
       scrollTrigger: {
         trigger: container,
         start: "top top",
-        end: "+=280%",
+        end: () =>
+          window.matchMedia("(max-width: 700px)").matches ? "+=200%" : "+=280%",
         scrub: true,
         pin: true,
         anticipatePin: 1,

@@ -39,7 +39,8 @@ export function animate(section) {
     scrollTrigger: {
       trigger: titleScreen,
       start: "top top",
-      end: "+=180%",
+      end: () =>
+        window.matchMedia("(max-width: 700px)").matches ? "+=130%" : "+=180%",
       scrub: 1.2, // Contrôle la vitesse du défilement.
       pin: titleScreen,
       anticipatePin: 1,
@@ -59,7 +60,8 @@ export function animate(section) {
     scrollTrigger: {
       trigger: horizontalViewport,
       start: "top top",
-      end: () => `+=${window.innerHeight * 3}`,
+      end: () =>
+        `+=${window.innerHeight * (window.matchMedia("(max-width: 700px)").matches ? 2 : 3)}`,
       scrub: 1.2,
       pin: horizontalViewport,
       anticipatePin: 1,
@@ -100,7 +102,8 @@ export function animate(section) {
       scrollTrigger: {
         trigger: goddessScene,
         start: "top top",
-        end: () => `+=${window.innerHeight * 4.5}`,
+        end: () =>
+          `+=${window.innerHeight * (window.matchMedia("(max-width: 700px)").matches ? 3 : 4.5)}`,
         scrub: 1.5,
         pin: goddessScene,
         anticipatePin: 1,
