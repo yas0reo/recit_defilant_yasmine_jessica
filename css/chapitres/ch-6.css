@@ -115,3 +115,35 @@
 .scene2-text p + p {
 	margin-top: 1rem;
 }
+
+/* Écran final : le mot disparaît lorsque l'on quitte la dernière scène. */
+.fin-section {
+	display: grid;
+	min-height: 100vh;
+	min-height: 100svh;
+	place-items: center;
+	background-color: #100F15;
+	color: #fff;
+}
+
+.fin-text {
+	margin: 0;
+	font-family: "Spell of Asia", serif;
+	font-size: clamp(3rem, 10vw, 7rem);
+}
+
+@supports (animation-timeline: view()) {
+	.fin-text {
+		animation-name: fin-fade-out;
+		animation-duration: 1s;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+		animation-timeline: view();
+		animation-range: exit 70% 100%;
+	}
+}
+
+@keyframes fin-fade-out {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
